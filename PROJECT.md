@@ -30,8 +30,9 @@ Renderer quiz page built and previewable (`renderer/web/`, `renderer/preview.py`
 - No Node.js / npm
 
 ## Visual theme
-Dark modern: near-black background, white bold Montserrat (bundled, SIL OFL), electric-yellow
-accent (countdown ring and correct-answer highlight), orange-red ring in the last 3 seconds.
+Dark modern: near-black background, white bold Montserrat (bundled, SIL OFL) with Noto Sans
+(bundled) as fallback for symbols Montserrat lacks, electric-yellow accent (countdown ring and
+correct-answer highlight), orange-red ring in the last 3 seconds.
 Colors and fonts are CSS variables in `renderer/web/style.css`.
 
 ## Key commands

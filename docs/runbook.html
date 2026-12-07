@@ -51,8 +51,8 @@
   <ol>
     <li>In a Claude Code session, ask for any topic and size, e.g. <em>"Draft a quiz on the planets of the Solar System, 10 questions."</em></li>
     <li>Claude logs an issue, researches the topic, and drafts <code>content/data/&lt;slug&gt;.json</code>.
-        Every question gets a <code>source</code> link where its answer can be verified, and the correct answers
-        are spread across A–D.</li>
+        Every question gets a <code>source</code> link where its answer can be verified, the correct answers
+        are spread across A–D, and numbers are kept together with their units (non-breaking space).</li>
     <li>Claude runs the validator and fixes anything it reports.</li>
     <li><strong>You fact-check:</strong> open each question's <code>source</code> link and confirm the correct answer
         (<code>correctIndex</code>: 0 = A, 1 = B, 2 = C, 3 = D) and that the wrong choices really are wrong.
@@ -63,6 +63,10 @@
         <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.</li>
     <li>Merge the pull request once you are satisfied every answer is correct.</li>
   </ol>
+  <p><strong>Symbols and formulas</strong> can be typed directly as Unicode characters: Greek letters (θ λ ω Δ Ω),
+     superscripts and subscripts (mc², Fe²⁺, H₂O), °, ×, √, ≈, currency (€ ₹ £). The bundled fonts cover them.
+     To keep a number with its unit on the same line (e.g. "500 nm"), put a non-breaking space between them:
+     in JSON write <code>500 nm</code>.</p>
 
   <h2>Previewing a quiz</h2>
   <p>See exactly what the video will look like, in your browser, before rendering it.</p>

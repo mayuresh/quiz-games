@@ -52,7 +52,7 @@
     <tr><td>Timeline <em>(built)</em></td><td><code>renderer/web/timeline.js</code></td><td>JavaScript</td><td>The single source of truth for timing: intro, per-question phases, outro, total duration, and tick/reveal sound times.</td></tr>
     <tr><td>Quiz page <em>(built)</em></td><td><code>renderer/web/index.html</code>, <code>quiz.js</code>, <code>style.css</code></td><td>HTML/CSS/JS</td><td>Draws any moment of the quiz via <code>Quiz.renderFrame(t)</code>, as a pure function of <code>t</code>. Fits long text once per question at load. Exposes <code>Quiz.load</code>, <code>Quiz.duration</code>, <code>Quiz.events</code>, <code>Quiz.whenReady</code>.</td></tr>
     <tr><td>Preview controls <em>(built)</em></td><td><code>renderer/web/preview.js</code></td><td>JavaScript</td><td>Play/pause, scrub bar, scene jumps, orientation switch. Active only with <code>?preview=1</code>; the only code allowed to use the real clock.</td></tr>
-    <tr><td>Font <em>(built)</em></td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Montserrat (SIL Open Font License, licence file alongside), bundled so frames look identical on every machine.</td></tr>
+    <tr><td>Fonts <em>(built)</em></td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Montserrat for all text, plus Noto Sans as a fallback for characters Montserrat lacks (Greek letters, some superscripts). Both SIL Open Font License, licence files alongside, bundled so frames look identical on every machine.</td></tr>
     <tr><td>Local server <em>(built)</em></td><td><code>renderer/server.py</code></td><td>Python</td><td>Serves the project folder on <code>127.0.0.1</code> at a random port, because fonts and quiz JSON don't load reliably from <code>file://</code>. Used by preview, renderer and tests.</td></tr>
     <tr><td>Preview command <em>(built)</em></td><td><code>renderer/preview.py</code></td><td>Python</td><td>Validates a quiz, then opens it in your browser with the preview controls.</td></tr>
     <tr><td>Renderer script</td><td><code>renderer/render.py</code></td><td>Python</td><td>Loads the page with Playwright at the chosen viewport, steps time frame-by-frame, screenshots each frame, builds audio track, calls ffmpeg.</td></tr>
@@ -76,6 +76,7 @@
     <tr><th>Dependency</th><th>Used for</th></tr>
     <tr><td>Playwright for Python + Chromium</td><td>Headless browser to render and screenshot frames, and to run the page tests</td></tr>
     <tr><td>Montserrat font (SIL OFL)</td><td>All text in the video; bundled in the repo</td></tr>
+    <tr><td>Noto Sans font (SIL OFL)</td><td>Fallback for symbols Montserrat lacks; bundled in the repo</td></tr>
     <tr><td>ffmpeg</td><td>Assembling frames and audio into MP4</td></tr>
     <tr><td>jsonschema</td><td>Validating quiz files</td></tr>
     <tr><td>pytest</td><td>Tests</td></tr>
