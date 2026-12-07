@@ -10,7 +10,8 @@ with the location of the problem, e.g. "questions[3].choices".
 
 Checks:
   1. content/schema.json  - structure (id, fields, types, exactly 4 choices, ...)
-  2. extra_checks()       - rules JSON Schema cannot express (duplicates)
+  2. extra_checks()       - rules JSON Schema cannot express (duplicates,
+                            sources outside the quiz's allowedSources)
   3. a quiz.json's id must match its folder name (content/quizzes/<ID>/quiz.json)
   4. --all also checks the library: quiz-index.csv vs folders (content/quiz_ids.py)
 
@@ -60,6 +61,8 @@ def _friendly_message(error) -> str:
     if error.validator == "pattern":
         if path and path[-1] == "source":
             return "must be a web link starting with http:// or https://"
+        if len(path) == 2 and path[0] == "allowedSources":
+            return "must be a document URL starting with http:// or https://, without a #fragment"
         if path == ["id"]:
             return "must be a quiz ID like AAA-0001 (three capital letters, hyphen, four digits, not 0000)"
         return "must not be blank"
@@ -80,7 +83,14 @@ def extra_checks(quiz: dict) -> list[str]:
     """Checks that only make sense once the structure is valid."""
     errors = []
     seen_questions: dict[str, int] = {}
+    allowed = quiz.get("allowedSources")
     for i, q in enumerate(quiz["questions"]):
+        # Exact document match (fragment such as #page=3 removed), so look-alike URLs don't pass.
+        if allowed is not None and q["source"].split("#", 1)[0] not in allowed:
+            errors.append(
+                f"questions[{i}].source: not one of this quiz's allowedSources ({q['source']})"
+            )
+
         normalised = [_normalise(c) for c in q["choices"]]
         if len(set(normalised)) != len(normalised):
             errors.append(f"questions[{i}].choices: two or more choices are the same")
