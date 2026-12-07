@@ -41,6 +41,7 @@
     <tr><td>C7</td><td><code>content/validate.py</code> reports problems in plain English with their location: wrong structure, misspelled fields, duplicate choices within a question, duplicate questions. An invalid quiz in the library fails the test suite. <em>(built, #7)</em></td></tr>
     <tr><td>C9</td><td>Every quiz has a unique ID in the format <code>AAA-1234</code>, issued sequentially from <code>AAA-0001</code> to <code>ZZZ-9999</code> and never reused. Each quiz lives in a folder named by its ID with a README describing it; <code>quiz-index.csv</code> at the root maps IDs to titles. Commands accept the ID, and everything produced for a quiz carries it. The ID never appears in the video. <em>(built, #13; render outputs pending)</em></td></tr>
     <tr><td>C10</td><td>A quiz can be restricted to specific documents (e.g. one chapter of a textbook) by listing them in <code>allowedSources</code>. The validator then rejects any question whose <code>source</code> is not one of those documents (a <code>#page=N</code> link to a page inside one is fine). <em>(built, #19)</em></td></tr>
+    <tr><td>C11</td><td>A quiz can have an optional <code>subtitle</code> (e.g. book and chapter) so the title stays short. The validator warns, without failing, when a title is over 40 characters or a subtitle over 50, because longer text crowds the intro card. <em>(built, #23)</em></td></tr>
     <tr><td>C8</td><td>As-of rule: questions prefer facts that don't change; a time-dependent question states its date ("As of 2026, …"). The validator warns (without failing) about time-sensitive wording such as "current" or "latest" without "as of". <em>(built, #16)</em></td></tr>
   </table>
 
@@ -53,7 +54,7 @@
     <tr><td>V4</td><td>A tick sound plays once per countdown second and a sting plays on reveal. Sounds are generated in code (no licensed audio). No background music for now. <em>(sound times built, #11; audio pending)</em></td></tr>
     <tr><td>V5</td><td>Rendering is deterministic: the same input always produces the same frames, in any capture order, with audio exactly in sync. <em>(frames built and tested, #11)</em></td></tr>
     <tr><td>V6</td><td>Visual theme: dark modern (near-black background, white bold Montserrat, electric-yellow accent, orange-red timer in the last 3 s), easy to tune. <em>(built, #11)</em></td></tr>
-    <tr><td>V7</td><td>The video opens with a ~3 s intro card (quiz title and question count) and closes with a ~3 s "Thanks for playing!" card. <em>(built, #11)</em></td></tr>
+    <tr><td>V7</td><td>The video opens with a ~3 s intro card (quiz title, subtitle if set, and question count) and closes with a ~3 s "Thanks for playing!" card. <em>(built, #11)</em></td></tr>
     <tr><td>V8</td><td>A quiz can be previewed in the browser before rendering, with play/pause, scrubbing, scene jumps and both orientations. <em>(built, #11)</em></td></tr>
   </table>
 

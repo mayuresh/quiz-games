@@ -78,7 +78,10 @@
         <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.<br>
         Lines starting with <code>!</code> under <code>OK</code> are <em>warnings</em>, e.g. a question that says "current"
         without "As of &lt;year&gt;". They don't block the quiz; check whether the fact could change and add a date if so.
-        (Some are harmless, like electric "current".)</li>
+        (Some are harmless, like electric "current".)<br>
+        A title over 40 characters (or a subtitle over 50) also gets a warning, because it wraps to many lines
+        on the intro card. Keep the title short and put details such as the book or chapter in
+        <code>"subtitle"</code>, which is shown smaller under the title.</li>
     <li>Merge the pull request once you are satisfied every answer is correct.</li>
   </ol>
   <p><strong>Symbols and formulas</strong> can be typed directly as Unicode characters: Greek letters (θ λ ω Δ Ω),

@@ -70,6 +70,54 @@ def test_intro_shows_title_then_question_then_outro(open_page, sample_quiz):
     assert opacity(page, "outro") == 1 and opacity(page, "question") == 0
 
 
+def visible(page, element_id):
+    return page.evaluate("id => getComputedStyle(document.getElementById(id)).display !== 'none'", element_id)
+
+
+def test_subtitle_shown_on_intro_only_when_set(open_page, sample_quiz):
+    page = open_page()
+    assert "subtitle" not in sample_quiz
+    render(page, 1.5)
+    assert not visible(page, "intro-subtitle")
+
+    quiz = dict(sample_quiz, subtitle="NCERT Class 12 Physics · Chapter 1")
+    page.evaluate("q => Quiz.load(q, 'horizontal')", quiz)
+    render(page, 1.5)
+    assert visible(page, "intro-subtitle")
+    assert page.text_content("#intro-subtitle") == quiz["subtitle"]
+    assert page.text_content("#outro-sub") == quiz["title"], "outro shows the title only"
+
+    page.evaluate("q => Quiz.load(q, 'horizontal')", sample_quiz)  # reloading without one hides it again
+    render(page, 1.5)
+    assert not visible(page, "intro-subtitle")
+
+
+@pytest.mark.parametrize("orientation,title_lines,subtitle_lines", [("horizontal", 2, 1), ("vertical", 3, 2)])
+def test_length_limits_keep_intro_card_tidy(open_page, sample_quiz, orientation, title_lines, subtitle_lines):
+    """The validator's MAX_TITLE/MAX_SUBTITLE were measured from these line counts.
+    If the intro styling changes and this fails, re-measure and update the limits."""
+    from content.validate import MAX_SUBTITLE, MAX_TITLE
+
+    words = "Electric Charges and Fields of the Solar System Movies Physics Quiz Planets".split()
+
+    def text_of(length):
+        text = ""
+        for w in words * 3:
+            if len(text) + len(w) + 1 > length:
+                break
+            text = f"{text} {w}".strip()
+        return text
+
+    page = open_page(orientation)
+    quiz = dict(sample_quiz, title=text_of(MAX_TITLE), subtitle=text_of(MAX_SUBTITLE))
+    page.evaluate("([q, o]) => Quiz.load(q, o)", [quiz, orientation])
+    render(page, 1.5)
+    lines = page.evaluate("""() => ['intro-title', 'intro-subtitle'].map(id => {
+        const e = document.getElementById(id);
+        return Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); })""")
+    assert lines[0] <= title_lines and lines[1] <= subtitle_lines, lines
+
+
 def test_counter_and_text_follow_the_current_question(open_page, sample_quiz):
     page = open_page()
     render(page, q_start(0) + 5)

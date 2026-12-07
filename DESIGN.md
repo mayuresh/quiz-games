@@ -75,6 +75,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 - `id` is required and must match the quiz's folder name.
 - `image` is optional (path/URL) per question.
 - `source` is required: a web link where the owner can verify the correct answer. Not shown in the video.
+- `subtitle` is optional: shown smaller under the title on the intro card (not the outro), e.g. book and chapter. The validator warns when the title is over 40 characters or the subtitle over 50 (measured: ≤2/3 title lines and ≤1/2 subtitle lines, horizontal/vertical); a renderer test keeps those limits true if the styling changes.
 - `allowedSources` is optional: a list of document URLs. When present, every question's `source` must be one of them (a `#page=N` fragment is allowed), so a quiz restricted to one book can't cite anything else. Not shown in the video.
 - `countdownSeconds` is optional (3–60), defaults to 10.
 - Exactly 4 choices; `correctIndex` 0–3 (A–D). Unknown/misspelled fields are rejected.
@@ -97,7 +98,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 - **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
 - **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Fonts bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine: **Montserrat** for all text, with **Noto Sans** as a fallback for characters Montserrat lacks (most Greek letters, superscript ⁺ ⁻), so science/maths quizzes never fall back to a system font. Both load before text is measured. A test asks Chromium which fonts it actually used and fails if any system font appears. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.
 - **Pacing / timeline** (seconds):
-  - Intro card 3 s: "Quiz time", quiz title, question count.
+  - Intro card 3 s: "Quiz time", quiz title, optional subtitle, question count.
   - Per question: fade-in 0.5 → countdown `countdownSeconds` (default 10, ticks once per second) → reveal 3 (correct tile turns yellow with a small pop, others dim; reveal sting) → fade-out 0.5. "Question N / total" at the top.
   - Outro card 3 s: "Thanks for playing!" + quiz title.
   - Sample quiz: 3 + 10 × 14 + 3 = **146 s**.
@@ -128,6 +129,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 22. One folder per quiz named by the ID alone, with a README inside; root-level `quiz-index.csv` maps IDs to titles. (Issue #13)
 23. Commands and output names use the ID; the ID never appears in the video. (Issue #13)
 24. A quiz can be restricted to named documents (e.g. one textbook chapter) with `allowedSources`; the validator enforces it by exact document match. (Issue #19)
+25. Titles stay short (warning over 40 characters); context such as book/chapter goes in an optional `subtitle` on the intro card (warning over 50). Warnings, not errors, since longer text still renders. (Issue #23)
 
 ## Open items
 None.
