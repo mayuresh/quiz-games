@@ -13,6 +13,16 @@
   font-style: normal;
 }
 
+/* Fallback for characters Montserrat lacks (most Greek letters, superscript + and -).
+   Only used for those characters; everything else stays Montserrat. */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("fonts/NotoSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-style: normal;
+}
+
 :root {
   --bg: #0b0d12;
   --bg-glow: #1b2233;
@@ -23,7 +33,7 @@
   --tile: #171b25;
   --tile-border: #2b3242;
   --on-accent: #11131a;     /* text on the yellow tile */
-  --font: "Montserrat", system-ui, sans-serif;
+  --font: "Montserrat", "Noto Sans", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
