@@ -89,6 +89,17 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
   line-height: 1.05;
 }
 .vertical #intro h1, .vertical #outro h1 { font-size: 100px; }
+#intro-subtitle {
+  margin-top: 32px;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  opacity: 0.85;
+  text-wrap: balance;
+}
+#intro-subtitle[hidden] { display: none; }
+.vertical #intro-subtitle { font-size: 48px; }
 .rule {
   width: 160px;
   height: 10px;

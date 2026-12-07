@@ -17,6 +17,11 @@
       "type": "string",
       "pattern": "\\S"
     },
+    "subtitle": {
+      "description": "Optional. Shown smaller under the title on the intro card, e.g. the book and chapter. Keeps the title short.",
+      "type": "string",
+      "pattern": "\\S"
+    },
     "allowedSources": {
       "description": "Optional. The only documents this quiz may cite: every question's source must be one of these URLs (a #page=N fragment is allowed). Not shown in the video.",
       "type": "array",

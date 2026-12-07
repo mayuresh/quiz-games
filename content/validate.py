@@ -18,6 +18,8 @@ Checks:
 Valid files can also get warnings (they do not fail validation):
   - time_sensitive_warnings() - wording like "current" or "latest" without
     "as of <date>"; such facts can go out of date after the video is published.
+  - length_warnings()         - a title or subtitle long enough to crowd the
+    intro card (limits MAX_TITLE, MAX_SUBTITLE).
 """
 
 from __future__ import annotations
@@ -140,6 +142,30 @@ def time_sensitive_warnings(quiz: dict) -> list[str]:
     return warnings
 
 
+# Longest title/subtitle that stays tidy on the intro card, measured by rendering
+# (issue #23): a 40-character title takes at most 2 lines horizontally and 3
+# vertically; a 50-character subtitle 1 line horizontally and 2 vertically.
+MAX_TITLE = 40
+MAX_SUBTITLE = 50
+
+
+def length_warnings(quiz: dict) -> list[str]:
+    """Titles/subtitles long enough to crowd the intro card. Longer text still renders."""
+    warnings = []
+    for field, limit in (("title", MAX_TITLE), ("subtitle", MAX_SUBTITLE)):
+        text = quiz.get(field, "")
+        if len(text) > limit:
+            hint = " Move details such as book or chapter into 'subtitle'." if field == "title" else ""
+            warnings.append(
+                f"{field}: {len(text)} characters; over {limit} it wraps to many lines on the intro card.{hint}"
+            )
+    return warnings
+
+
+def all_warnings(quiz: dict) -> list[str]:
+    return length_warnings(quiz) + time_sensitive_warnings(quiz)
+
+
 def _read_quiz(path: Path):
     # utf-8-sig also accepts the invisible byte-order mark some Windows editors add.
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -167,7 +193,7 @@ def _report(label: str, path: Path) -> bool:
             print(f"      - {err}")
         return False
     print(f"OK    {label}")
-    for warning in time_sensitive_warnings(_read_quiz(path)):
+    for warning in all_warnings(_read_quiz(path)):
         print(f"      ! {warning}")
     return True
 
