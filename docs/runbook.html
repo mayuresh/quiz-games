@@ -22,8 +22,8 @@
   <h1>Runbook</h1>
   <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
 
-  <p class="warn"><strong>Provisional.</strong> The renderer is not built yet. Commands below are the planned
-     ones; confirm and correct them when the code is scaffolded.</p>
+  <p class="warn"><strong>Partly provisional.</strong> Setup, quiz creation, validation and tests are real.
+     The render commands are planned only; confirm and correct them when the renderer is built.</p>
 
   <h2>This system is not a server</h2>
   <p>Quiz Games is a command-line pipeline run on demand. There is nothing to start, stop, or keep running,
@@ -31,19 +31,41 @@
 
   <h2>One-time machine setup</h2>
   <ol>
-    <li>Install <strong>Python 3</strong> (version to be pinned at scaffolding).</li>
-    <li>Install <strong>ffmpeg</strong> and make sure <code>ffmpeg -version</code> works in a new terminal (it must be on PATH).</li>
+    <li>Install <strong>Python 3.13</strong>.</li>
+    <li>Install <strong>ffmpeg</strong> and make sure <code>ffmpeg -version</code> works in a new terminal (it must be on PATH). <em>Needed for rendering only.</em></li>
     <li>Install <strong>git</strong> and the <strong>GitHub CLI</strong>, then log in: <code>gh auth login -h github.com -p https -w</code>
         (run it in a normal terminal window, not inside Claude Code).</li>
     <li>Clone the repo: <code>gh repo clone mayuresh/quiz-games</code></li>
-    <li>In the project folder: <code>pip install -r requirements.txt</code></li>
-    <li>Download the headless browser: <code>playwright install chromium</code></li>
+    <li>In the project folder, create the project's private Python environment:<br>
+        <code>python -m venv .venv</code></li>
+    <li>Install the Python packages into it:<br>
+        <code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></li>
+    <li><em>(Once the renderer exists)</em> download the headless browser: <code>playwright install chromium</code></li>
+  </ol>
+  <p>Commands below use <code>.\.venv\Scripts\python.exe</code> so they always use the project's environment.
+     If you prefer, run <code>.\.venv\Scripts\activate</code> once per terminal and then just type <code>python</code>.</p>
+
+  <h2>Creating a quiz</h2>
+  <p>A manual, Claude-assisted process. Every quiz goes through a pull request like any other change.</p>
+  <ol>
+    <li>In a Claude Code session, ask for a topic and size, e.g. <em>"Draft a quiz on 90s Bollywood movies, 10 questions."</em></li>
+    <li>Claude logs an issue, researches the topic, and drafts <code>content/data/&lt;slug&gt;.json</code>.
+        Every question gets a <code>source</code> link where its answer can be verified, and the correct answers
+        are spread across A–D.</li>
+    <li>Claude runs the validator and fixes anything it reports.</li>
+    <li><strong>You fact-check:</strong> open each question's <code>source</code> link and confirm the correct answer
+        (<code>correctIndex</code>: 0 = A, 1 = B, 2 = C, 3 = D) and that the wrong choices really are wrong.
+        Edit the JSON directly in any text editor.</li>
+    <li>Validate again after editing:<br>
+        <code>.\.venv\Scripts\python.exe content\validate.py content\data\&lt;slug&gt;.json</code><br>
+        <code>OK</code> means it is ready; <code>FAIL</code> lists each problem and where it is, e.g.
+        <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.</li>
+    <li>Merge the pull request once you are satisfied every answer is correct.</li>
   </ol>
 
-  <h2>Making a video</h2>
+  <h2>Making a video <em>(provisional)</em></h2>
   <ol>
-    <li>Ask Claude to draft a quiz on a topic; it is saved as <code>content/data/&lt;quiz&gt;.json</code>.</li>
-    <li>Review every question and answer in that file and fix anything wrong.</li>
+    <li>Start from a quiz that passed validation and your fact-check.</li>
     <li>Render the horizontal version:<br>
         <code>python renderer/render.py content/data/&lt;quiz&gt;.json --orientation horizontal</code></li>
     <li>Render the vertical version:<br>
@@ -52,11 +74,14 @@
   </ol>
 
   <h2>Running tests</h2>
-  <p><code>pytest</code> from the project folder. Run before merging any change.</p>
+  <p><code>.\.venv\Scripts\python.exe -m pytest</code> from the project folder. Run before merging any change.
+     This also validates every quiz in <code>content/data/</code>, so a broken quiz fails the tests.</p>
 
   <h2>Troubleshooting</h2>
   <table>
     <tr><th>Symptom</th><th>Likely cause / fix</th></tr>
+    <tr><td><code>No module named 'jsonschema'</code> (or <code>pytest</code>)</td><td>You used the system Python instead of the project's. Use <code>.\.venv\Scripts\python.exe</code>, or create the environment (setup steps 5–6).</td></tr>
+    <tr><td>Validator says <code>not valid JSON</code></td><td>Usually a missing or extra comma, or a missing quote, near the line it names. Check the line just before it too.</td></tr>
     <tr><td><code>ffmpeg</code> not found</td><td>ffmpeg is not on PATH. Reinstall or add its <code>bin</code> folder to PATH, then open a new terminal.</td></tr>
     <tr><td>Playwright says the browser is missing</td><td>Run <code>playwright install chromium</code>.</td></tr>
     <tr><td><code>gh</code> commands fail with "token is invalid"</td><td>Log in again: <code>gh auth login -h github.com -p https -w</code> in a separate terminal.</td></tr>

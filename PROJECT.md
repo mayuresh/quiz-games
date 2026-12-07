@@ -10,7 +10,7 @@ One video = a whole quiz (multiple questions back-to-back), rendered in both
 16:9 (horizontal/TV) and 9:16 (vertical/mobile) from the same content file.
 
 ## Status
-Design agreed and all open items resolved (see DESIGN.md). Implementation not started yet.
+Design agreed (see DESIGN.md). Content module tooling built: `content/schema.json`, `content/validate.py`, tests. Renderer not started.
 
 ## Structure
 | Module | Folder | Purpose |
@@ -33,15 +33,17 @@ Dark modern: near-black background, white bold sans-serif, electric-yellow accen
 fonts are CSS variables in `renderer/web/style.css`.
 
 ## Key commands
-> Provisional — confirm once the renderer is scaffolded.
-- Install:  `pip install -r requirements.txt` then `playwright install chromium`
-- Test:     `pytest`
-- Render:   `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`
+All Python runs in the project virtual environment `.venv` (git-ignored). Claude should call
+`.\.venv\Scripts\python.exe` directly rather than relying on activation.
+- Set up:    `python -m venv .venv` then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`
+- Test:      `.\.venv\Scripts\python.exe -m pytest`
+- Validate:  `.\.venv\Scripts\python.exe content\validate.py content\data\<quiz>.json`
+- Render:    *(provisional)* `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`, plus `playwright install chromium` at setup
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)
-- Python 3 (version TBD at scaffolding)
-- ffmpeg on PATH
+- Python 3.13 (Windows `py` launcher also has 3.12; the venv uses 3.13)
+- ffmpeg on PATH (needed for the renderer)
 
 ## Git / GitHub
 - Uses the full CLAUDE.md workflow: issues → feature branches → PRs → main.
@@ -50,6 +52,7 @@ fonts are CSS variables in `renderer/web/style.css`.
 ## Constraints and quirks
 - Rendered videos (`renderer/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
-- Trivia accuracy matters: content files are always reviewed by the user before rendering.
+- Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
+- Tests live in `tests/` mirroring the source folders (e.g. `tests/content/test_validate.py`); `pytest.ini` puts the project root on the import path.
 - Scene timing lives only in the page (`quiz.js` exposes `getDuration()` etc.); `render.py` reads it rather than duplicating it.
 - Living documents are in `docs/` (start at `docs/index.html`). The renderer is a command-line pipeline, not a server, so the runbook covers setup and rendering rather than start/stop/deploy.

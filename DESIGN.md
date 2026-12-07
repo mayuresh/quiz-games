@@ -1,6 +1,6 @@
 # Quiz Video Generator — Design
 
-Status: design agreed and all open items resolved; implementation not started yet.
+Status: design agreed and all open items resolved. Content module tooling (schema + validator) built; renderer not started.
 
 ## Concept
 Automated pipeline that turns a topic into a quiz video: question → 4 choices → countdown timer → answer reveal. One video = a full quiz (multiple questions back-to-back), not one video per question.
@@ -13,6 +13,7 @@ quiz-games/
     data/
       bollywood-90s.json        # one file per quiz
     schema.json                 # JSON Schema for validation
+    validate.py                 # CLI: schema + duplicate checks, plain-English errors
   renderer/                     # Module 2: video rendering
     web/
       index.html                # the quiz player page
@@ -44,13 +45,20 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
       "question": "Which 1995 film starred Shah Rukh Khan and Kajol?",
       "image": null,
       "choices": ["Darr", "Dilwale Dulhania Le Jayenge", "Baazigar", "Karan Arjun"],
-      "correctIndex": 1
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
     }
   ]
 }
 ```
 - `image` is optional (path/URL) per question.
-- `countdownSeconds` defaults to 10, overridable per quiz.
+- `source` is required: a web link where the owner can verify the correct answer. Not shown in the video.
+- `countdownSeconds` is optional (3–60), defaults to 10.
+- Exactly 4 choices; `correctIndex` 0–3 (A–D). Unknown/misspelled fields are rejected.
+
+**Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions) and prints plain-English errors. A pytest test validates every file in `content/data/`, so an invalid quiz cannot be merged.
+
+**Research workflow (manual for now):** ask Claude in a session for a topic and question count → Claude researches, drafts `content/data/<slug>.json` with a source per question, runs the validator → owner checks every answer against its source and edits the JSON → merge via PR. Documented in `docs/runbook.html`; may become a `/make-quiz` skill once the workflow has been tried on a few quizzes.
 
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
@@ -73,6 +81,9 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 9. Content review: plain JSON/CSV hand-editing, no fancy review UI.
 10. Renderer and tooling language: **Python** (Playwright for Python, pytest). Chosen for long-term maintainability because the owner is most comfortable in Python; only the in-browser quiz page is JavaScript. No Node.js/npm needed. (Issue #3)
 11. Visual theme: **dark modern** — near-black background, white bold sans-serif, electric-yellow accent; bundled font; tunable via CSS variables. (Issue #3)
+12. Every question carries a required `source` link for fact-checking. (Issue #7)
+13. Quizzes are edited as JSON only — no CSV/Excel round-trip. (Issue #7)
+14. The research workflow stays a documented manual process for now; a `/make-quiz` skill may come later. Image sourcing is deferred (copyright questions). (Issue #7)
 
 ## Open items
 None.
