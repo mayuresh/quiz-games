@@ -30,6 +30,7 @@
   const el = {
     intro: $("intro"),
     introTitle: $("intro-title"),
+    introSubtitle: $("intro-subtitle"),
     introCount: $("intro-count"),
     question: $("question"),
     counter: $("counter"),
@@ -154,6 +155,9 @@
     timeline = global.QuizTimeline.build(quiz);
 
     el.introTitle.textContent = quiz.title;
+    // Optional subtitle: shown under the title on the intro card only.
+    el.introSubtitle.textContent = quiz.subtitle || "";
+    el.introSubtitle.hidden = !quiz.subtitle;
     const n = quiz.questions.length;
     el.introCount.textContent = n + (n === 1 ? " question" : " questions");
     el.outroSub.textContent = quiz.title;
@@ -185,7 +189,9 @@
     if (s.kind === "intro") {
       const end = timeline.introEnd;
       el.intro.style.opacity = String(Math.min(clamp01(s.local / 0.5), clamp01((end - s.local) / 0.5)));
-      el.introTitle.style.transform = `translateY(${(1 - easeOut(s.local / 0.8)) * 40}px)`;
+      const slide = `translateY(${(1 - easeOut(s.local / 0.8)) * 40}px)`;
+      el.introTitle.style.transform = slide;
+      el.introSubtitle.style.transform = slide;
     } else {
       el.intro.style.opacity = "0";
     }

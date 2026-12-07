@@ -1,4 +1,4 @@
-"""Tests for content/validate.py and content/schema.json (issues #7, #13, #16)."""
+"""Tests for content/validate.py and content/schema.json (issues #7, #13, #16, #19, #23)."""
 
 import copy
 import json
@@ -6,7 +6,15 @@ import json
 import pytest
 
 from content.quiz_ids import ROOT, library_errors, quizzes_dir
-from content.validate import main, time_sensitive_warnings, validate_file, validate_quiz
+from content.validate import (
+    MAX_SUBTITLE,
+    MAX_TITLE,
+    length_warnings,
+    main,
+    time_sensitive_warnings,
+    validate_file,
+    validate_quiz,
+)
 
 VALID_QUIZ = {
     "id": "TST-0001",
@@ -236,6 +244,37 @@ def test_without_allowed_sources_any_source_is_fine():
 ])
 def test_malformed_allowed_sources_are_rejected(bad, expected):
     assert expected in validate_quiz(quiz(allowedSources=bad))
+
+
+# --- subtitle and length warnings (issue #23) --------------------------------
+
+def test_subtitle_is_optional_and_accepted():
+    assert validate_quiz(quiz(subtitle="NCERT Class 12 Physics · Chapter 1")) == []
+
+
+@pytest.mark.parametrize("bad", ["   ", 12])
+def test_blank_or_non_text_subtitle_is_rejected(bad):
+    assert any(e.startswith("subtitle:") for e in validate_quiz(quiz(subtitle=bad)))
+
+
+def test_title_and_subtitle_at_the_limit_get_no_warning():
+    q = quiz(title="T" * MAX_TITLE, subtitle="S" * MAX_SUBTITLE)
+    assert length_warnings(q) == []
+
+
+def test_long_title_and_subtitle_get_warnings_not_errors():
+    q = quiz(title="T" * (MAX_TITLE + 1), subtitle="S" * (MAX_SUBTITLE + 1))
+    warnings = length_warnings(q)
+    assert warnings[0].startswith(f"title: {MAX_TITLE + 1} characters") and "'subtitle'" in warnings[0]
+    assert warnings[1].startswith(f"subtitle: {MAX_SUBTITLE + 1} characters")
+    assert validate_quiz(q) == []
+
+
+def test_cli_shows_length_warning(tmp_path, capsys):
+    f = tmp_path / "long.json"
+    f.write_text(json.dumps(quiz(title="A very long quiz title that goes on and on and on")), encoding="utf-8")
+    assert main([str(f)]) == 0
+    assert "! title: 49 characters" in capsys.readouterr().out
 
 
 # --- quiz IDs (issue #13) ----------------------------------------------------

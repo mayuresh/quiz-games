@@ -46,7 +46,7 @@
   <h2>Components</h2>
   <table>
     <tr><th>Component</th><th>Location</th><th>Language</th><th>Responsibility</th></tr>
-    <tr><td>Quiz library <em>(built)</em></td><td><code>content/quizzes/&lt;ID&gt;/</code></td><td>JSON + Markdown</td><td>One folder per quiz, named by its ID (e.g. <code>AAA-0001</code>): <code>quiz.json</code> (id, title, optional allowedSources, settings, questions each with a source link) and <code>README.md</code> (description, notes).</td></tr>
+    <tr><td>Quiz library <em>(built)</em></td><td><code>content/quizzes/&lt;ID&gt;/</code></td><td>JSON + Markdown</td><td>One folder per quiz, named by its ID (e.g. <code>AAA-0001</code>): <code>quiz.json</code> (id, title, optional subtitle, optional allowedSources, settings, questions each with a source link) and <code>README.md</code> (description, notes).</td></tr>
     <tr><td>Quiz index <em>(built)</em></td><td><code>quiz-index.csv</code> (repo root)</td><td>CSV</td><td>Every ID ever issued, with title, created date and status (<code>active</code> / <code>retired</code>). Retired rows are kept so IDs are never reused.</td></tr>
     <tr><td>ID logic <em>(built)</em></td><td><code>content/quiz_ids.py</code></td><td>Python</td><td>The ID format and sequence (AAA-0001 … ZZZ-9999), reading/writing the index, finding a quiz by ID, and whole-library consistency checks.</td></tr>
     <tr><td>New quiz command <em>(built)</em></td><td><code>content/new_quiz.py</code></td><td>Python</td><td>The only way to issue an ID: creates the folder, starter <code>quiz.json</code>, <code>README.md</code> and index row.</td></tr>
