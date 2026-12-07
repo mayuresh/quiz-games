@@ -5,9 +5,12 @@ import json
 import pytest
 from playwright.sync_api import sync_playwright
 
+from content.validate import validate_file
 from renderer.server import ROOT, page_url, start_server
 
-SAMPLE_QUIZ = ROOT / "content" / "data" / "bollywood-90s.json"
+# Tests use their own fixed quiz, never real content, so real quizzes can be
+# edited or deleted freely. The tests rely on it having 10 questions.
+SAMPLE_QUIZ = ROOT / "tests" / "fixtures" / "sample-quiz.json"
 VIEWPORTS = {"horizontal": (1920, 1080), "vertical": (1080, 1920)}
 
 
@@ -28,7 +31,10 @@ def browser():
 
 @pytest.fixture(scope="session")
 def sample_quiz():
-    return json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    assert validate_file(SAMPLE_QUIZ) == [], "the test fixture quiz itself must be valid"
+    quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    assert len(quiz["questions"]) == 10, "renderer tests assume a 10-question fixture"
+    return quiz
 
 
 @pytest.fixture

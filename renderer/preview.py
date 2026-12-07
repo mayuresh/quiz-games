@@ -1,7 +1,6 @@
 """Preview a quiz in your web browser, with play/pause and a scrub bar.
 
 Usage:
-    python renderer/preview.py                                  # the 90s Bollywood quiz
     python renderer/preview.py content/data/<quiz>.json
     python renderer/preview.py content/data/<quiz>.json --orientation vertical
 
@@ -22,12 +21,10 @@ sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 from content.validate import validate_file  # noqa: E402
 from renderer.server import page_url, start_server  # noqa: E402
 
-DEFAULT_QUIZ = ROOT / "content" / "data" / "bollywood-90s.json"
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Preview a quiz in the browser.")
-    parser.add_argument("quiz", nargs="?", default=str(DEFAULT_QUIZ), help="quiz JSON file")
+    parser.add_argument("quiz", help="quiz JSON file")
     parser.add_argument("--orientation", choices=["horizontal", "vertical"], default="horizontal")
     args = parser.parse_args(argv)
 

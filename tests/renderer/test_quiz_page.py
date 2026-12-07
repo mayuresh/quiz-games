@@ -1,6 +1,7 @@
 """Tests for the quiz page: renderer/web/{timeline,quiz}.js (issue #11).
 
-Timing for the sample quiz (10 questions, 10 s countdown):
+Uses the fixture quiz tests/fixtures/sample-quiz.json, never real content.
+Timing for it (10 questions, 10 s countdown):
   intro 0-3 | question i starts at 3 + 14*i:
       fade-in 0.5 | countdown 10 | reveal 3 | fade-out 0.5
   | outro 143-146
@@ -131,15 +132,15 @@ def test_long_text_shrinks_to_fit(open_page, sample_quiz, orientation):
     quiz = copy.deepcopy(sample_quiz)
     q = quiz["questions"][0]
     q["question"] = (
-        "In the 1995 romantic drama that went on to become one of the longest-running films "
-        "in the history of Indian cinema, which city does Simran's family live in before they "
-        "travel back to Punjab for her arranged wedding?"
+        "Which planet in our Solar System, despite being only the second-closest to the Sun, "
+        "has the hottest average surface temperature because its thick carbon dioxide "
+        "atmosphere traps heat in a runaway greenhouse effect?"
     )
     q["choices"] = [
-        "London, England, United Kingdom",
-        "Toronto, Ontario, Canada",
-        "New York City, New York, USA",
-        "Sydney, New South Wales, Australia",
+        "Venus, the second planet from the Sun",
+        "Mercury, the closest planet to the Sun",
+        "Mars, the fourth planet from the Sun",
+        "Jupiter, the largest planet in the system",
     ]
     page.evaluate("([q, o]) => Quiz.load(q, o)", [quiz, orientation])
     render(page, q_start(0) + 5)

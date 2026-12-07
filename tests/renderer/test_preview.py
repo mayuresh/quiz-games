@@ -5,7 +5,7 @@ import json
 from renderer.preview import main as preview_main
 from renderer.server import ROOT, page_url
 
-SAMPLE_QUIZ = ROOT / "content" / "data" / "bollywood-90s.json"
+SAMPLE_QUIZ = ROOT / "tests" / "fixtures" / "sample-quiz.json"
 
 
 def open_preview(browser, base_url, orientation="horizontal"):
@@ -67,6 +67,15 @@ def test_preview_plays_in_real_time(browser, base_url):
     shown = float(page.input_value("#pv-scrub"))
     assert 0.3 < shown < 2.0
     page.close()
+
+
+def test_preview_script_requires_a_quiz(capsys):
+    import pytest
+
+    with pytest.raises(SystemExit) as exit_info:
+        preview_main([])
+    assert exit_info.value.code == 2  # argparse usage error
+    assert "quiz" in capsys.readouterr().err
 
 
 def test_preview_script_refuses_an_invalid_quiz(tmp_path, capsys):
