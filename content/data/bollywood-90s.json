@@ -1,0 +1,76 @@
+{
+  "title": "Bollywood Movies of the 90s",
+  "settings": { "countdownSeconds": 10 },
+  "questions": [
+    {
+      "question": "Which film has been showing at Mumbai's Maratha Mandir cinema since 1995?",
+      "image": null,
+      "choices": ["Dilwale Dulhania Le Jayenge", "Raja Hindustani", "Karan Arjun", "Dil To Pagal Hai"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
+    },
+    {
+      "question": "Who directed Kuch Kuch Hota Hai (1998)?",
+      "image": null,
+      "choices": ["Aditya Chopra", "Yash Chopra", "Karan Johar", "Sooraj Barjatya"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai"
+    },
+    {
+      "question": "Which actress starred opposite Salman Khan in Hum Aapke Hain Koun..! (1994)?",
+      "image": null,
+      "choices": ["Juhi Chawla", "Madhuri Dixit", "Karisma Kapoor", "Kajol"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!"
+    },
+    {
+      "question": "Who composed the music for Rangeela (1995)?",
+      "image": null,
+      "choices": ["Jatin–Lalit", "Anu Malik", "Nadeem–Shravan", "A. R. Rahman"],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Rangeela_(1995_film)"
+    },
+    {
+      "question": "Which actor played the gangster Bhiku Mhatre in Satya (1998)?",
+      "image": null,
+      "choices": ["Manoj Bajpayee", "J. D. Chakravarthy", "Saurabh Shukla", "Paresh Rawal"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Satya_(1998_film)"
+    },
+    {
+      "question": "The 1997 war film Border is based on which battle?",
+      "image": null,
+      "choices": ["Battle of Asal Uttar", "Battle of Basantar", "Battle of Longewala", "Battle of Tololing"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Border_(1997_film)"
+    },
+    {
+      "question": "Shilpa Shetty made her acting debut in which Abbas–Mustan thriller?",
+      "image": null,
+      "choices": ["Darr", "Baazigar", "Anjaam", "Deewana"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Baazigar"
+    },
+    {
+      "question": "The song \"Chaiyya Chaiyya\", filmed on top of a moving train, is from which film?",
+      "image": null,
+      "choices": ["Taal", "Bombay", "Pardes", "Dil Se.."],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Chaiyya_Chaiyya"
+    },
+    {
+      "question": "Who directed Hum Dil De Chuke Sanam (1999)?",
+      "image": null,
+      "choices": ["Yash Chopra", "Subhash Ghai", "Sanjay Leela Bhansali", "Mani Ratnam"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Hum_Dil_De_Chuke_Sanam"
+    },
+    {
+      "question": "Which 1994 comedy starred Aamir Khan and Salman Khan together?",
+      "image": null,
+      "choices": ["Hum Hain Rahi Pyar Ke", "Andaz Apna Apna", "Judwaa", "Ishq"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Andaz_Apna_Apna"
+    }
+  ]
+}

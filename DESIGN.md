@@ -91,5 +91,5 @@ None.
 ## Next steps
 1. Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.
 2. Scaffold `renderer/render.py` (Playwright + ffmpeg pipeline).
-3. Generate a first real quiz content file via Module 1 workflow to use as test data.
+3. ~~Generate a first real quiz content file via Module 1 workflow to use as test data.~~ Done: `content/data/bollywood-90s.json` (#8).
 4. Render first test video in both orientations, review, iterate on style.
