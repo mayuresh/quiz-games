@@ -52,4 +52,4 @@ fonts are CSS variables in `renderer/web/style.css`.
 - Sounds are synthesized in code — no licensed audio assets.
 - Trivia accuracy matters: content files are always reviewed by the user before rendering.
 - Scene timing lives only in the page (`quiz.js` exposes `getDuration()` etc.); `render.py` reads it rather than duplicating it.
-- docs/*.html living documents (CLAUDE.md Section 6) not created yet.
+- Living documents are in `docs/` (start at `docs/index.html`). The renderer is a command-line pipeline, not a server, so the runbook covers setup and rendering rather than start/stop/deploy.

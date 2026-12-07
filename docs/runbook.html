@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runbook — Quiz Games</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 8px; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 2em; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background: #f5f5f5; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+    .meta { color: #666; font-size: 0.9em; margin-bottom: 2em; }
+    nav a { margin-right: 16px; }
+    .warn { background: #fff8e1; border-left: 4px solid #f0b400; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">All docs</a></nav>
+  <h1>Runbook</h1>
+  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
+
+  <p class="warn"><strong>Provisional.</strong> The renderer is not built yet. Commands below are the planned
+     ones; confirm and correct them when the code is scaffolded.</p>
+
+  <h2>This system is not a server</h2>
+  <p>Quiz Games is a command-line pipeline run on demand. There is nothing to start, stop, or keep running,
+     and nothing is deployed. "Running" it means rendering a video from a quiz file.</p>
+
+  <h2>One-time machine setup</h2>
+  <ol>
+    <li>Install <strong>Python 3</strong> (version to be pinned at scaffolding).</li>
+    <li>Install <strong>ffmpeg</strong> and make sure <code>ffmpeg -version</code> works in a new terminal (it must be on PATH).</li>
+    <li>Install <strong>git</strong> and the <strong>GitHub CLI</strong>, then log in: <code>gh auth login -h github.com -p https -w</code>
+        (run it in a normal terminal window, not inside Claude Code).</li>
+    <li>Clone the repo: <code>gh repo clone mayuresh/quiz-games</code></li>
+    <li>In the project folder: <code>pip install -r requirements.txt</code></li>
+    <li>Download the headless browser: <code>playwright install chromium</code></li>
+  </ol>
+
+  <h2>Making a video</h2>
+  <ol>
+    <li>Ask Claude to draft a quiz on a topic; it is saved as <code>content/data/&lt;quiz&gt;.json</code>.</li>
+    <li>Review every question and answer in that file and fix anything wrong.</li>
+    <li>Render the horizontal version:<br>
+        <code>python renderer/render.py content/data/&lt;quiz&gt;.json --orientation horizontal</code></li>
+    <li>Render the vertical version:<br>
+        <code>python renderer/render.py content/data/&lt;quiz&gt;.json --orientation vertical</code></li>
+    <li>Videos appear in <code>renderer/output/</code>. They are not backed up by git: copy any you want to keep elsewhere.</li>
+  </ol>
+
+  <h2>Running tests</h2>
+  <p><code>pytest</code> from the project folder. Run before merging any change.</p>
+
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>Symptom</th><th>Likely cause / fix</th></tr>
+    <tr><td><code>ffmpeg</code> not found</td><td>ffmpeg is not on PATH. Reinstall or add its <code>bin</code> folder to PATH, then open a new terminal.</td></tr>
+    <tr><td>Playwright says the browser is missing</td><td>Run <code>playwright install chromium</code>.</td></tr>
+    <tr><td><code>gh</code> commands fail with "token is invalid"</td><td>Log in again: <code>gh auth login -h github.com -p https -w</code> in a separate terminal.</td></tr>
+  </table>
+</body>
+</html>
