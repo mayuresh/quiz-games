@@ -78,8 +78,13 @@ def test_preview_script_requires_a_quiz(capsys):
     assert "quiz" in capsys.readouterr().err
 
 
+def test_preview_script_reports_unknown_quiz_id(capsys):
+    assert preview_main(["ZZZ-9999"]) == 1
+    assert "No quiz with ID ZZZ-9999" in capsys.readouterr().out
+
+
 def test_preview_script_refuses_an_invalid_quiz(tmp_path, capsys):
     bad = tmp_path / "bad.json"
-    bad.write_text(json.dumps({"title": "x", "questions": []}), encoding="utf-8")
+    bad.write_text(json.dumps({"id": "TST-0001", "title": "x", "questions": []}), encoding="utf-8")
     assert preview_main([str(bad)]) == 1
     assert "not a valid quiz" in capsys.readouterr().out

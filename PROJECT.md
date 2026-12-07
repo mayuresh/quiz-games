@@ -10,7 +10,7 @@ One video = a whole quiz (multiple questions back-to-back), rendered in both
 16:9 (horizontal/TV) and 9:16 (vertical/mobile) from the same content file.
 
 ## Status
-Content module complete (schema, validator, first quiz `content/data/bollywood-90s.json`).
+Content module complete (schema, validator, quiz IDs, first quiz `AAA-0001`).
 Renderer quiz page built and previewable (`renderer/web/`, `renderer/preview.py`). Video capture
 (`render.py`, audio, ffmpeg) not started.
 
@@ -41,10 +41,13 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Set up:    `python -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`,
              then `.\.venv\Scripts\python.exe -m playwright install chromium`
 - Test:      `.\.venv\Scripts\python.exe -m pytest` (renderer tests drive headless Chromium, ~15 s)
-- Validate:  `.\.venv\Scripts\python.exe content\validate.py content\data\<quiz>.json`
-- Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <quiz.json> [--orientation vertical]`
+- New quiz:  `.\.venv\Scripts\python.exe content\new_quiz.py "<title>" --description "<one or two sentences>"`
+             (the ONLY way to issue a quiz ID; never pick or edit IDs by hand)
+- Validate:  `.\.venv\Scripts\python.exe content\validate.py <ID>` or `--all` (every quiz + index)
+- Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <ID> [--orientation vertical]`
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
-- Render:    *(provisional)* `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`
+- Render:    *(provisional)* `python renderer/render.py <ID> --orientation horizontal|vertical`
+             → `renderer/output/<ID>/<ID>-horizontal.mp4`
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)
@@ -59,6 +62,10 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Rendered videos (`renderer/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
+- Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `content/quizzes/<ID>/` (`quiz.json` + `README.md`)
+  and is listed in root `quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
+  never delete the row. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
+  The ID never appears in the video. Everything produced for a quiz carries its ID.
 - The system is topic-agnostic: never hardcode or default to a particular quiz or subject. Tests use fixtures in `tests/fixtures/`, never files in `content/`.
 - Tests live in `tests/` mirroring the source folders (e.g. `tests/content/test_validate.py`); `pytest.ini` puts the project root on the import path.
 - Scene timing lives only in `renderer/web/timeline.js` (exposed as `Quiz.duration` / `Quiz.events`); `render.py` reads it rather than duplicating it.

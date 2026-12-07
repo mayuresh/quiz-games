@@ -1,4 +1,5 @@
 {
+  "id": "TST-0001",
   "title": "Test Quiz: General Knowledge",
   "settings": { "countdownSeconds": 10 },
   "questions": [

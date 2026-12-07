@@ -1,6 +1,6 @@
 # Quiz Video Generator — Design
 
-Status: content module complete (tooling + first quiz). Renderer quiz page built and previewable in the browser (#11); video capture (`render.py`, audio, ffmpeg) not started.
+Status: content module complete (tooling, quiz IDs, first quiz AAA-0001). Renderer quiz page built and previewable in the browser (#11); video capture (`render.py`, audio, ffmpeg) not started.
 
 ## Concept
 Automated pipeline that turns a topic into a quiz video: question → 4 choices → countdown timer → answer reveal. One video = a full quiz (multiple questions back-to-back), not one video per question.
@@ -9,11 +9,16 @@ Automated pipeline that turns a topic into a quiz video: question → 4 choices 
 
 ```
 quiz-games/
+  quiz-index.csv                # every quiz ID ever issued: id, title, created, status
   content/                      # Module 1: quiz content
-    data/
-      bollywood-90s.json        # one file per quiz
+    quizzes/
+      AAA-0001/                 # one folder per quiz, named by its ID alone
+        quiz.json               # the quiz (carries the same id)
+        README.md               # description and notes
     schema.json                 # JSON Schema for validation
-    validate.py                 # CLI: schema + duplicate checks, plain-English errors
+    quiz_ids.py                 # ID format/sequence, index, library consistency checks
+    new_quiz.py                 # CLI: issue the next ID, create folder + README + index row
+    validate.py                 # CLI: by ID, by file, or --all; plain-English errors
   renderer/                     # Module 2: video rendering
     web/
       index.html                # the quiz player page (one video frame = #stage)
@@ -29,19 +34,31 @@ quiz-games/
     preview.py                  # CLI: validate a quiz and open it in the browser
     render.py                   # Playwright (Python) capture + ffmpeg assembly
     output/
-      bollywood-90s-horizontal.mp4
-      bollywood-90s-vertical.mp4
+      AAA-0001/                 # everything produced for a quiz carries its ID
+        AAA-0001-horizontal.mp4
+        AAA-0001-vertical.mp4
   tests/                        # pytest tests
+    fixtures/sample-quiz.json   # test-only quiz (id TST-0001), never real content
   requirements.txt              # Python dependencies
   README.md
 ```
 
 ## Module 1 — Content generation
-Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, astronomy, physics, politics, ...). Workflow: user names a topic and question count → Claude researches via web search and reliable references suited to the topic → drafts a JSON file into `content/data/` → user hand-edits/approves in the JSON before it's used for rendering. Could later be packaged as a slash-command/skill.
+Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, astronomy, physics, politics, ...). Workflow: user names a topic and question count → Claude researches via web search and reliable references suited to the topic → drafts the quiz in its ID folder → user hand-edits/approves in the JSON before it's used for rendering. Could later be packaged as a slash-command/skill.
+
+**Quiz IDs (issue #13):**
+- Format `AAA-1234`: three capital letters, hyphen, four digits. Sequence `AAA-0001` … `AAA-9999`, `AAB-0001` … `ZZZ-9999`; `-0000` is never used.
+- Issued only by `content/new_quiz.py "<title>"`, which takes the next ID after the highest ever issued, creates `content/quizzes/<ID>/` with `quiz.json` (id + title, no questions yet) and `README.md`, and appends a row to `quiz-index.csv`.
+- **Never reused:** a deleted quiz's folder is removed but its index row stays with status `retired`.
+- Folder names are the ID alone; `README.md` inside describes the quiz; `quiz-index.csv` at the repo root maps IDs to titles.
+- Commands take the ID: `validate.py AAA-0001`, `preview.py AAA-0001` (and later `render.py AAA-0001`). Outputs go in `renderer/output/<ID>/` with the ID in each file name.
+- **The ID never appears in the video.**
+- Library checks (`validate.py --all`, and the test suite): every folder has an active index row and vice versa, quiz.json `id` matches its folder, titles match the index, READMEs exist, no duplicate or malformed IDs.
 
 **Schema per quiz file:**
 ```json
 {
+  "id": "AAA-0001",
   "title": "Bollywood Movies of the 90s",
   "settings": { "countdownSeconds": 10 },
   "questions": [
@@ -55,16 +72,17 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
   ]
 }
 ```
+- `id` is required and must match the quiz's folder name.
 - `image` is optional (path/URL) per question.
 - `source` is required: a web link where the owner can verify the correct answer. Not shown in the video.
 - `countdownSeconds` is optional (3–60), defaults to 10.
 - Exactly 4 choices; `correctIndex` 0–3 (A–D). Unknown/misspelled fields are rejected.
 
-**Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions) and prints plain-English errors. A pytest test validates every file in `content/data/`, so an invalid quiz cannot be merged.
+**Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions) and prints plain-English errors. The test suite validates every quiz in `content/quizzes/` and the library as a whole, so an invalid quiz or inconsistent index cannot be merged.
 
 **As-of rule:** questions prefer facts that don't change; a question that depends on time (office-holders, records, rankings, prices…) states its date, e.g. "As of 2026, …". `validate.py` prints a warning (not an error) for time-sensitive wording ("current", "now", "today", "latest", "incumbent", …) without "as of".
 
-**Research workflow (manual for now):** ask Claude in a session for a topic and question count → Claude researches, drafts `content/data/<slug>.json` with a source per question (following the as-of rule), runs the validator → owner checks every answer against its source and edits the JSON → merge via PR. Documented in `docs/runbook.html`; may become a `/make-quiz` skill once the workflow has been tried on a few quizzes.
+**Research workflow (manual for now):** ask Claude in a session for a topic and question count → Claude runs `new_quiz.py` to get the next ID, researches, fills in `content/quizzes/<ID>/quiz.json` with a source per question (following the as-of rule) and writes the README, runs the validator → owner checks every answer against its source and edits the JSON → merge via PR. Documented in `docs/runbook.html`; may become a `/make-quiz` skill once the workflow has been tried on a few quizzes.
 
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
@@ -73,7 +91,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 - **Page API** (`window.Quiz`): `load(quiz, orientation)` → `{duration, events}`; `renderFrame(t)`; `whenReady()` (resolves once the `?quiz=` file, font and images are loaded). The page is served over a local http server (`renderer/server.py`) because fonts/JSON don't load reliably from `file://`.
 - **Determinism rules**: no wall clock, no CSS transitions/animations; `renderFrame(t)` sets every visual property on every call. Text sizes are fitted once per question at load (largest size that fits, shrinking for long text), never per frame. Tested by drawing frames forwards and backwards and comparing screenshots (≤2/255 tolerance for Chromium anti-aliasing noise).
 - **Test data**: renderer tests use their own fixture `tests/fixtures/sample-quiz.json` (10 general-knowledge questions), never real content, so real quizzes can be edited or deleted freely.
-- **Preview**: `python renderer/preview.py <quiz> [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
+- **Preview**: `python renderer/preview.py <ID or file> [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
 - **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.py` twice (or with a flag) to get both MP4s.
 - **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
 - **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Fonts bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine: **Montserrat** for all text, with **Noto Sans** as a fallback for characters Montserrat lacks (most Greek letters, superscript ⁺ ⁻), so science/maths quizzes never fall back to a system font. Both load before text is measured. A test asks Chromium which fonts it actually used and fails if any system font appears. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.
@@ -105,6 +123,9 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 18. Noto Sans (SIL OFL) bundled as fallback font, so any topic's symbols (Greek, superscripts, ...) render in bundled fonts. Montserrat stays the main font. (Issue #14)
 19. Quizzes can be on any topic; nothing in the system is topic-specific. (Issue #13 discussion)
 20. As-of rule for time-sensitive facts, with a validator warning as a safety net. (Issue #16)
+21. Every quiz has a unique, never-reused ID `AAA-1234`, issued sequentially by `new_quiz.py`. (Issue #13)
+22. One folder per quiz named by the ID alone, with a README inside; root-level `quiz-index.csv` maps IDs to titles. (Issue #13)
+23. Commands and output names use the ID; the ID never appears in the video. (Issue #13)
 
 ## Open items
 None.
@@ -112,5 +133,5 @@ None.
 ## Next steps
 1. ~~Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.~~ Done: quiz page + preview (#11).
 2. Build `renderer/render.py`: capture frames, synthesize tick/reveal sounds, assemble MP4 with ffmpeg (needs ffmpeg installed).
-3. ~~Generate a first real quiz content file via Module 1 workflow to use as test data.~~ Done: `content/data/bollywood-90s.json` (#8).
+3. ~~Generate a first real quiz content file via Module 1 workflow to use as test data.~~ Done: `AAA-0001` (#8; moved into the ID system in #13).
 4. Render first test video in both orientations, review, iterate on style.

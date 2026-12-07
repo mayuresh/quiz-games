@@ -48,9 +48,17 @@
 
   <h2>Creating a quiz</h2>
   <p>A manual, Claude-assisted process. Every quiz goes through a pull request like any other change.</p>
+  <p>Every quiz has an <strong>ID</strong> like <code>AAA-0001</code> (three capital letters, hyphen, four digits), issued in sequence
+     <code>AAA-0001</code> … <code>AAA-9999</code>, <code>AAB-0001</code> … <code>ZZZ-9999</code>. You use the ID to refer to the quiz
+     in every command. It never appears in the video.
+     The list of all quizzes is <code>quiz-index.csv</code> at the project root (opens in Excel, shows as a table on GitHub).</p>
   <ol>
     <li>In a Claude Code session, ask for any topic and size, e.g. <em>"Draft a quiz on the planets of the Solar System, 10 questions."</em></li>
-    <li>Claude logs an issue, researches the topic, and drafts <code>content/data/&lt;slug&gt;.json</code>.
+    <li>Claude logs an issue and creates the quiz, which issues the next ID:<br>
+        <code>.\.venv\Scripts\python.exe content\new_quiz.py "Planets of the Solar System" --description "..."</code><br>
+        This creates <code>content/quizzes/&lt;ID&gt;/quiz.json</code> and <code>README.md</code> and adds the quiz to
+        <code>quiz-index.csv</code>. Claude tells you the ID.</li>
+    <li>Claude researches the topic and fills in the questions and the README.
         Every question gets a <code>source</code> link where its answer can be verified, the correct answers
         are spread across A–D, and numbers are kept together with their units (non-breaking space).</li>
     <li><strong>As-of rule:</strong> questions use facts that don't change. If a question depends on time
@@ -62,7 +70,7 @@
         (<code>correctIndex</code>: 0 = A, 1 = B, 2 = C, 3 = D) and that the wrong choices really are wrong.
         Edit the JSON directly in any text editor.</li>
     <li>Validate again after editing:<br>
-        <code>.\.venv\Scripts\python.exe content\validate.py content\data\&lt;slug&gt;.json</code><br>
+        <code>.\.venv\Scripts\python.exe content\validate.py &lt;ID&gt;</code> &nbsp;(or <code>--all</code> for every quiz and the index)<br>
         <code>OK</code> means it is ready; <code>FAIL</code> lists each problem and where it is, e.g.
         <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.<br>
         Lines starting with <code>!</code> under <code>OK</code> are <em>warnings</em>, e.g. a question that says "current"
@@ -73,13 +81,22 @@
   <p><strong>Symbols and formulas</strong> can be typed directly as Unicode characters: Greek letters (θ λ ω Δ Ω),
      superscripts and subscripts (mc², Fe²⁺, H₂O), °, ×, √, ≈, currency (€ ₹ £). The bundled fonts cover them.
      To keep a number with its unit on the same line (e.g. "500 nm"), put a non-breaking space between them:
-     in JSON write <code>500 nm</code>.</p>
+     in JSON write <code>500&#92;u00a0nm</code>.</p>
+
+  <h3>Renaming or deleting a quiz</h3>
+  <ul>
+    <li><strong>Rename:</strong> change <code>"title"</code> in the quiz's <code>quiz.json</code> <em>and</em> in <code>quiz-index.csv</code>.
+        The validator reports it if the two differ.</li>
+    <li><strong>Delete:</strong> delete the quiz's folder and change its status in <code>quiz-index.csv</code> from
+        <code>active</code> to <code>retired</code>. Never delete the row: it is what stops the ID from being issued again.</li>
+    <li>Never change a quiz's ID or create quiz folders by hand; always use <code>new_quiz.py</code>.</li>
+  </ul>
 
   <h2>Previewing a quiz</h2>
   <p>See exactly what the video will look like, in your browser, before rendering it.</p>
   <ol>
     <li>Run:<br>
-        <code>.\.venv\Scripts\python.exe renderer\preview.py content\data\&lt;quiz&gt;.json</code><br>
+        <code>.\.venv\Scripts\python.exe renderer\preview.py &lt;ID&gt;</code> &nbsp;e.g. <code>renderer\preview.py AAA-0001</code><br>
         Add <code>--orientation vertical</code> for the 9:16 version.</li>
     <li>Your browser opens the quiz. The bar at the bottom has play/pause, a scrub bar, previous/next scene
         buttons and a 16:9 / 9:16 switch.<br>
@@ -99,15 +116,17 @@
   <ol>
     <li>Start from a quiz that passed validation and your fact-check.</li>
     <li>Render the horizontal version:<br>
-        <code>python renderer/render.py content/data/&lt;quiz&gt;.json --orientation horizontal</code></li>
+        <code>python renderer/render.py &lt;ID&gt; --orientation horizontal</code></li>
     <li>Render the vertical version:<br>
-        <code>python renderer/render.py content/data/&lt;quiz&gt;.json --orientation vertical</code></li>
-    <li>Videos appear in <code>renderer/output/</code>. They are not backed up by git: copy any you want to keep elsewhere.</li>
+        <code>python renderer/render.py &lt;ID&gt; --orientation vertical</code></li>
+    <li>Videos appear in <code>renderer/output/&lt;ID&gt;/</code>, named with the ID (e.g. <code>AAA-0001-horizontal.mp4</code>).
+        They are not backed up by git: copy any you want to keep elsewhere.</li>
   </ol>
 
   <h2>Running tests</h2>
   <p><code>.\.venv\Scripts\python.exe -m pytest</code> from the project folder. Run before merging any change.
-     This also validates every quiz in <code>content/data/</code>, so a broken quiz fails the tests.</p>
+     This also validates every quiz in <code>content/quizzes/</code> and checks <code>quiz-index.csv</code> against the folders,
+     so a broken quiz or an out-of-date index fails the tests.</p>
 
   <h2>Troubleshooting</h2>
   <table>
