@@ -1,0 +1,261 @@
+/*
+ * Dark modern theme (DESIGN.md decision 11).
+ * Tune the look here: colours and font are variables.
+ *
+ * Rule: no CSS transitions or animations. All motion is computed from the
+ * time value in quiz.js, so frame-by-frame capture is deterministic.
+ */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --bg: #0b0d12;
+  --bg-glow: #1b2233;
+  --text: #ffffff;
+  --muted: #9aa3b2;
+  --accent: #ffd60a;        /* electric yellow: timer + correct answer */
+  --urgent: #ff6b4a;        /* timer ring in the last 3 seconds */
+  --tile: #171b25;
+  --tile-border: #2b3242;
+  --on-accent: #11131a;     /* text on the yellow tile */
+  --font: "Montserrat", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
+
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, var(--bg-glow) 0%, var(--bg) 70%);
+  color: var(--text);
+  font-family: var(--font);
+  transform-origin: 0 0;
+}
+#stage.horizontal { width: 1920px; height: 1080px; }
+#stage.vertical   { width: 1080px; height: 1920px; }
+
+#stage > section {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+/* ---------- intro / outro ---------- */
+
+#intro, #outro {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 140px;
+}
+.vertical #intro, .vertical #outro { padding: 0 80px; }
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+/* Balanced wrapping avoids a lonely last word ("...of the / 90s"). */
+#intro h1, #outro h1, #q-text, .label { text-wrap: balance; }
+
+#intro h1, #outro h1 {
+  margin: 0;
+  font-size: 112px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+.vertical #intro h1, .vertical #outro h1 { font-size: 100px; }
+.rule {
+  width: 160px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--accent);
+  margin: 52px auto 0;
+}
+#intro-count, #outro-sub {
+  margin-top: 44px;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- question ---------- */
+
+#question { padding: 72px 120px 96px; gap: 40px; }
+.vertical #question { padding: 120px 72px 140px; }
+
+header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 170px;
+}
+.vertical header { flex-direction: column; justify-content: flex-start; height: auto; gap: 36px; }
+
+#counter {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#counter b { color: var(--text); font-weight: 800; }
+
+#timer { position: relative; width: 170px; height: 170px; flex: none; }
+.vertical #timer { width: 220px; height: 220px; }
+#timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+#timer circle { fill: none; stroke-width: 10; }
+#timer .track { stroke: #262c3a; }
+#timer .progress { stroke: var(--accent); stroke-linecap: round; }
+#timer.urgent .progress { stroke: var(--urgent); }
+#timer-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  font-weight: 800;
+}
+.vertical #timer-num { font-size: 84px; }
+#timer.urgent #timer-num { color: var(--urgent); }
+
+#q-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#q-image {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 55%;
+  max-width: 100%;
+  align-self: center;
+  object-fit: contain;
+  border-radius: 16px;
+}
+#q-image[hidden] { display: none; }
+#q-text-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#q-text {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#choices {
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.vertical #choices { grid-template-columns: 1fr; gap: 26px; }
+
+#choices li {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 36px;
+  background: var(--tile);
+  border: 3px solid var(--tile-border);
+  border-radius: 24px;
+}
+.letter {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--tile-border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  font-weight: 800;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.label { font-weight: 700; line-height: 1.15; }
+
+#choices li.correct {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+#choices li.correct .letter { background: var(--on-accent); color: var(--accent); }
+#choices li.dim { opacity: 0.35; }
+
+#error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 80px;
+  color: var(--urgent);
+  font-size: 40px;
+  text-align: center;
+  background: var(--bg);
+}
+#error[hidden] { display: none; }
+
+/* ---------- preview mode only ---------- */
+
+body.preview #preview-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #1c1f26;
+  color: #ddd;
+  font: 14px system-ui, sans-serif;
+}
+#preview-bar[hidden] { display: none; }
+#preview-bar button, #preview-bar select {
+  background: #2c313c;
+  color: #eee;
+  border: 1px solid #3c4250;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+#pv-scrub { flex: 1; accent-color: #ffd60a; }
+#pv-time { font-variant-numeric: tabular-nums; min-width: 130px; text-align: right; }

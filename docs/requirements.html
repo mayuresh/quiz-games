@@ -21,17 +21,18 @@
   <h1>Requirements</h1>
   <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
 
-  <p><strong>Status:</strong> content tooling built (C2–C4, C6, C7); renderer not started. Requirements marked
-     <em>(built)</em> are implemented and tested.</p>
+  <p><strong>Status:</strong> content module complete; renderer quiz page and preview built (V2, V3 layout, V5, V6, V7, V8);
+     video capture and audio not started. Requirements marked <em>(built)</em> are implemented and tested.</p>
 
   <h2>Purpose</h2>
-  <p>Produce quiz videos on chosen topics (for example, 90s Bollywood movies) without manual video editing.
+  <p>Produce quiz videos on any topic (film, astronomy, physics, politics, ...) without manual video editing.
+     Nothing in the system is specific to one topic.
      The owner controls what goes into each quiz and must be able to trust that every fact is correct.</p>
 
   <h2>Content (Module 1)</h2>
   <table>
     <tr><th>ID</th><th>Requirement</th></tr>
-    <tr><td>C1</td><td>The owner names a topic and question count; Claude researches it (web search, IMDB, Wikipedia) and drafts a quiz file.</td></tr>
+    <tr><td>C1</td><td>The owner names a topic and question count; Claude researches it (web search and reliable references suited to the topic) and drafts a quiz file.</td></tr>
     <tr><td>C2</td><td>Each quiz is one JSON file in <code>content/data/</code>, validated against <code>content/schema.json</code>. <em>(built, #7)</em></td></tr>
     <tr><td>C3</td><td>Each question has: question text, exactly 4 choices, the index of the correct choice, and an optional image. <em>(built, #7)</em></td></tr>
     <tr><td>C4</td><td>Each quiz has a title and an optional countdown length of 3–60 seconds (default 10). <em>(built, #7)</em></td></tr>
@@ -44,11 +45,13 @@
   <table>
     <tr><th>ID</th><th>Requirement</th></tr>
     <tr><td>V1</td><td>One video contains the whole quiz, questions back-to-back.</td></tr>
-    <tr><td>V2</td><td>Per question: question and all 4 choices appear together, countdown starts immediately, correct choice is highlighted at reveal, short pause, next question.</td></tr>
-    <tr><td>V3</td><td>The same quiz file renders to both 1920×1080 (horizontal) and 1080×1920 (vertical) MP4s, with the layout adapting to each.</td></tr>
-    <tr><td>V4</td><td>A tick sound plays during the countdown and a sting plays on reveal. Sounds are generated in code (no licensed audio). No background music for now.</td></tr>
-    <tr><td>V5</td><td>Rendering is deterministic: the same input always produces the same frames, with audio exactly in sync.</td></tr>
-    <tr><td>V6</td><td>Visual theme: dark modern (near-black background, white bold sans-serif, electric-yellow accent), easy to tune.</td></tr>
+    <tr><td>V2</td><td>Per question: question and all 4 choices fade in together (0.5 s), countdown starts immediately, correct choice is highlighted in yellow and the others dimmed at reveal, held 3 s, 0.5 s transition, next question. "Question N / total" is shown. <em>(built, #11)</em></td></tr>
+    <tr><td>V3</td><td>The same quiz file renders to both 1920×1080 (horizontal) and 1080×1920 (vertical) MP4s, with the layout adapting to each. Long text shrinks to fit. <em>(layouts built, #11; MP4 pending)</em></td></tr>
+    <tr><td>V4</td><td>A tick sound plays once per countdown second and a sting plays on reveal. Sounds are generated in code (no licensed audio). No background music for now. <em>(sound times built, #11; audio pending)</em></td></tr>
+    <tr><td>V5</td><td>Rendering is deterministic: the same input always produces the same frames, in any capture order, with audio exactly in sync. <em>(frames built and tested, #11)</em></td></tr>
+    <tr><td>V6</td><td>Visual theme: dark modern (near-black background, white bold Montserrat, electric-yellow accent, orange-red timer in the last 3 s), easy to tune. <em>(built, #11)</em></td></tr>
+    <tr><td>V7</td><td>The video opens with a ~3 s intro card (quiz title and question count) and closes with a ~3 s "Thanks for playing!" card. <em>(built, #11)</em></td></tr>
+    <tr><td>V8</td><td>A quiz can be previewed in the browser before rendering, with play/pause, scrubbing, scene jumps and both orientations. <em>(built, #11)</em></td></tr>
   </table>
 
   <h2>Non-functional</h2>

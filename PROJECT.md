@@ -10,7 +10,9 @@ One video = a whole quiz (multiple questions back-to-back), rendered in both
 16:9 (horizontal/TV) and 9:16 (vertical/mobile) from the same content file.
 
 ## Status
-Design agreed (see DESIGN.md). Content module tooling built: `content/schema.json`, `content/validate.py`, tests. Renderer not started.
+Content module complete (schema, validator, first quiz `content/data/bollywood-90s.json`).
+Renderer quiz page built and previewable (`renderer/web/`, `renderer/preview.py`). Video capture
+(`render.py`, audio, ffmpeg) not started.
 
 ## Structure
 | Module | Folder | Purpose |
@@ -28,17 +30,20 @@ Design agreed (see DESIGN.md). Content module tooling built: `content/schema.jso
 - No Node.js / npm
 
 ## Visual theme
-Dark modern: near-black background, white bold sans-serif, electric-yellow accent
-(countdown ring and correct-answer highlight). Bundled open-licensed font. Colors and
-fonts are CSS variables in `renderer/web/style.css`.
+Dark modern: near-black background, white bold Montserrat (bundled, SIL OFL), electric-yellow
+accent (countdown ring and correct-answer highlight), orange-red ring in the last 3 seconds.
+Colors and fonts are CSS variables in `renderer/web/style.css`.
 
 ## Key commands
 All Python runs in the project virtual environment `.venv` (git-ignored). Claude should call
 `.\.venv\Scripts\python.exe` directly rather than relying on activation.
-- Set up:    `python -m venv .venv` then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`
-- Test:      `.\.venv\Scripts\python.exe -m pytest`
+- Set up:    `python -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`,
+             then `.\.venv\Scripts\python.exe -m playwright install chromium`
+- Test:      `.\.venv\Scripts\python.exe -m pytest` (renderer tests drive headless Chromium, ~15 s)
 - Validate:  `.\.venv\Scripts\python.exe content\validate.py content\data\<quiz>.json`
-- Render:    *(provisional)* `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`, plus `playwright install chromium` at setup
+- Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <quiz.json> [--orientation vertical]`
+             (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
+- Render:    *(provisional)* `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)
@@ -53,6 +58,9 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Rendered videos (`renderer/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
+- The system is topic-agnostic: never hardcode or default to a particular quiz or subject. Tests use fixtures in `tests/fixtures/`, never files in `content/`.
 - Tests live in `tests/` mirroring the source folders (e.g. `tests/content/test_validate.py`); `pytest.ini` puts the project root on the import path.
-- Scene timing lives only in the page (`quiz.js` exposes `getDuration()` etc.); `render.py` reads it rather than duplicating it.
+- Scene timing lives only in `renderer/web/timeline.js` (exposed as `Quiz.duration` / `Quiz.events`); `render.py` reads it rather than duplicating it.
+- Frame determinism: `renderFrame(t)` must not use the wall clock or CSS transitions, and must set every visual property each call. `tests/renderer/test_quiz_page.py::test_frames_do_not_depend_on_drawing_order` guards this.
+- The quiz page must be served over http (`renderer/server.py`), not opened as a file.
 - Living documents are in `docs/` (start at `docs/index.html`). The renderer is a command-line pipeline, not a server, so the runbook covers setup and rendering rather than start/stop/deploy.

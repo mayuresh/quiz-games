@@ -22,7 +22,8 @@
   <h1>Architecture</h1>
   <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
 
-  <p><strong>Status:</strong> content tooling (schema, validator, tests) is built; the renderer is planned. Update this page as components are built.</p>
+  <p><strong>Status:</strong> content module built; renderer quiz page and preview built; video capture
+     (<code>render.py</code>, sounds, ffmpeg) planned. Update this page as components are built.</p>
 
   <h2>Overview</h2>
   <p>One repository, two modules. <strong>Content</strong> produces reviewed quiz data;
@@ -31,9 +32,11 @@
  Topic ──▶ Claude research ──▶ content/data/&lt;quiz&gt;.json ──▶ validate.py ──▶ owner checks each source / edits
                                           │                    (schema.json)
                                           ▼
-            render.py (Python) ──loads──▶ web page (HTML/CSS/JS, headless Chromium)
-                │   ▲                        │ renderFrame(t), getDuration()
-                │   └──── timings ───────────┘
+     preview.py ──▶ your browser (play / scrub)          server.py: http://127.0.0.1 (local only)
+                                          │
+            render.py (Python) ──loads──▶ web page (timeline.js + quiz.js, headless Chromium)
+                │   ▲                        │ Quiz.renderFrame(t)
+                │   └── Quiz.duration, Quiz.events (tick/reveal times)
                 │ screenshot each frame (e.g. 30 fps)
                 ▼
           PNG frames + synthesized tick/reveal audio ──ffmpeg──▶ output/&lt;quiz&gt;-horizontal.mp4
@@ -46,19 +49,24 @@
     <tr><td>Quiz data</td><td><code>content/data/*.json</code></td><td>JSON</td><td>One file per quiz: title, settings, questions (each with a source link).</td></tr>
     <tr><td>Schema <em>(built)</em></td><td><code>content/schema.json</code></td><td>JSON Schema</td><td>Defines the quiz file structure. Rejects unknown fields so typos are caught.</td></tr>
     <tr><td>Validator <em>(built)</em></td><td><code>content/validate.py</code></td><td>Python</td><td>Command-line check: applies the schema, then checks a schema can't express (duplicate choices/questions). Plain-English errors; exit code 1 on failure.</td></tr>
-    <tr><td>Quiz page</td><td><code>renderer/web/</code></td><td>HTML/CSS/JS</td><td>Draws any moment of the quiz from a time value via <code>renderFrame(t)</code>. Owns all scene timing and exposes <code>getDuration()</code> plus tick/reveal timestamps.</td></tr>
-    <tr><td>Font</td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Bundled open-licensed font so frames look identical on every machine.</td></tr>
+    <tr><td>Timeline <em>(built)</em></td><td><code>renderer/web/timeline.js</code></td><td>JavaScript</td><td>The single source of truth for timing: intro, per-question phases, outro, total duration, and tick/reveal sound times.</td></tr>
+    <tr><td>Quiz page <em>(built)</em></td><td><code>renderer/web/index.html</code>, <code>quiz.js</code>, <code>style.css</code></td><td>HTML/CSS/JS</td><td>Draws any moment of the quiz via <code>Quiz.renderFrame(t)</code>, as a pure function of <code>t</code>. Fits long text once per question at load. Exposes <code>Quiz.load</code>, <code>Quiz.duration</code>, <code>Quiz.events</code>, <code>Quiz.whenReady</code>.</td></tr>
+    <tr><td>Preview controls <em>(built)</em></td><td><code>renderer/web/preview.js</code></td><td>JavaScript</td><td>Play/pause, scrub bar, scene jumps, orientation switch. Active only with <code>?preview=1</code>; the only code allowed to use the real clock.</td></tr>
+    <tr><td>Font <em>(built)</em></td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Montserrat (SIL Open Font License, licence file alongside), bundled so frames look identical on every machine.</td></tr>
+    <tr><td>Local server <em>(built)</em></td><td><code>renderer/server.py</code></td><td>Python</td><td>Serves the project folder on <code>127.0.0.1</code> at a random port, because fonts and quiz JSON don't load reliably from <code>file://</code>. Used by preview, renderer and tests.</td></tr>
+    <tr><td>Preview command <em>(built)</em></td><td><code>renderer/preview.py</code></td><td>Python</td><td>Validates a quiz, then opens it in your browser with the preview controls.</td></tr>
     <tr><td>Renderer script</td><td><code>renderer/render.py</code></td><td>Python</td><td>Loads the page with Playwright at the chosen viewport, steps time frame-by-frame, screenshots each frame, builds audio track, calls ffmpeg.</td></tr>
     <tr><td>Sounds</td><td><code>renderer/web/sounds/</code></td><td>Python-generated WAV</td><td>Tick and reveal tones synthesized with the standard-library <code>wave</code> module.</td></tr>
     <tr><td>Output</td><td><code>renderer/output/</code></td><td>MP4</td><td>Rendered videos. Ignored by git.</td></tr>
-    <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator tests, plus a test that every quiz in <code>content/data/</code> is valid. Planned: timing and pipeline checks.</td></tr>
+    <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator tests; every quiz in <code>content/data/</code> is valid; quiz page timing, reveal, timer, text fitting in both orientations, frame determinism, and preview controls (via headless Chromium). Planned: capture/audio pipeline checks.</td></tr>
     <tr><td>Python environment</td><td><code>.venv/</code>, <code>requirements.txt</code>, <code>pytest.ini</code></td><td>—</td><td>Project-private Python packages (not in git); pinned minimum versions; test configuration.</td></tr>
   </table>
 
   <h2>Key design choices</h2>
   <ul>
     <li><strong>Virtual clock, not real-time recording.</strong> The page never uses the wall clock; the renderer tells it which instant to draw. This makes capture deterministic and keeps audio in sync regardless of machine speed.</li>
-    <li><strong>Timing lives in one place.</strong> Only <code>quiz.js</code> knows the scene timeline. Python asks the page for durations and event times instead of recalculating them, so the two cannot drift apart.</li>
+    <li><strong>Pure frames.</strong> <code>renderFrame(t)</code> sets every visual property on every call and the CSS has no transitions or animations, so a frame never depends on the one drawn before it. A test draws frames forwards and backwards and compares screenshots.</li>
+    <li><strong>Timing lives in one place.</strong> Only <code>timeline.js</code> knows the scene timeline. Python asks the page for durations and event times instead of recalculating them, so the two cannot drift apart.</li>
     <li><strong>One page, two orientations.</strong> The same page is rendered at 1920×1080 and 1080×1920; CSS adapts the layout.</li>
     <li><strong>Python for everything outside the browser</strong> for owner maintainability; JavaScript is confined to the page.</li>
   </ul>
@@ -66,7 +74,8 @@
   <h2>External dependencies</h2>
   <table>
     <tr><th>Dependency</th><th>Used for</th></tr>
-    <tr><td>Playwright for Python + Chromium</td><td>Headless browser to render and screenshot frames</td></tr>
+    <tr><td>Playwright for Python + Chromium</td><td>Headless browser to render and screenshot frames, and to run the page tests</td></tr>
+    <tr><td>Montserrat font (SIL OFL)</td><td>All text in the video; bundled in the repo</td></tr>
     <tr><td>ffmpeg</td><td>Assembling frames and audio into MP4</td></tr>
     <tr><td>jsonschema</td><td>Validating quiz files</td></tr>
     <tr><td>pytest</td><td>Tests</td></tr>

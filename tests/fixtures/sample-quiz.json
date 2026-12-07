@@ -1,0 +1,76 @@
+{
+  "title": "Test Quiz: General Knowledge",
+  "settings": { "countdownSeconds": 10 },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "image": null,
+      "choices": ["Mercury", "Venus", "Mars", "Earth"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "question": "What is the chemical symbol for gold?",
+      "image": null,
+      "choices": ["Ag", "Fe", "Au", "Pb"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Gold"
+    },
+    {
+      "question": "How many sides does a hexagon have?",
+      "image": null,
+      "choices": ["5", "6", "7", "8"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Hexagon"
+    },
+    {
+      "question": "Which is the largest ocean on Earth?",
+      "image": null,
+      "choices": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Pacific_Ocean"
+    },
+    {
+      "question": "Who wrote the play Romeo and Juliet?",
+      "image": null,
+      "choices": ["William Shakespeare", "Charles Dickens", "Jane Austen", "Mark Twain"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+    },
+    {
+      "question": "At sea level, at what temperature does pure water boil?",
+      "image": null,
+      "choices": ["90 °C", "95 °C", "100 °C", "110 °C"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Boiling_point"
+    },
+    {
+      "question": "Which gas do plants take in from the air for photosynthesis?",
+      "image": null,
+      "choices": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Photosynthesis"
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "image": null,
+      "choices": ["Kyoto", "Osaka", "Seoul", "Tokyo"],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    {
+      "question": "How many continents are there in the most widely taught model?",
+      "image": null,
+      "choices": ["5", "6", "7", "8"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Continent"
+    },
+    {
+      "question": "Which is the longest bone in the human body?",
+      "image": null,
+      "choices": ["Humerus", "Femur", "Tibia", "Fibula"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Femur"
+    }
+  ]
+}
