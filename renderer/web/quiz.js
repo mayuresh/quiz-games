@@ -159,7 +159,12 @@
     el.outroSub.textContent = quiz.title;
 
     // Fonts and images must be ready before measuring text or capturing frames.
-    await document.fonts.load('800 80px "Montserrat"');
+    // Load both bundled fonts up front; the fallback is otherwise fetched lazily,
+    // which could change text measurements or the first captured frames.
+    await Promise.all([
+      document.fonts.load('800 80px "Montserrat"'),
+      document.fonts.load('800 80px "Noto Sans"', "αΩ⁺"),
+    ]);
     await document.fonts.ready;
     await Promise.all(quiz.questions.filter((q) => q.image).map((q) => loadImage(q.image)));
 

@@ -21,7 +21,7 @@ quiz-games/
       quiz.js                   # renderFrame(t): draws any instant from t; text fitting
       preview.js                # browser playback controls (?preview=1 only)
       style.css                 # dark modern theme; layouts for both aspect ratios
-      fonts/                    # Montserrat (SIL OFL), bundled for deterministic rendering
+      fonts/                    # Montserrat + Noto Sans fallback (both SIL OFL), bundled
       sounds/
         tick.wav                # synthesized, not a licensed asset
         reveal.wav
@@ -74,7 +74,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 - **Preview**: `python renderer/preview.py <quiz> [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
 - **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.py` twice (or with a flag) to get both MP4s.
 - **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
-- **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Font bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.
+- **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Fonts bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine: **Montserrat** for all text, with **Noto Sans** as a fallback for characters Montserrat lacks (most Greek letters, superscript ⁺ ⁻), so science/maths quizzes never fall back to a system font. Both load before text is measured. A test asks Chromium which fonts it actually used and fails if any system font appears. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.
 - **Pacing / timeline** (seconds):
   - Intro card 3 s: "Quiz time", quiz title, question count.
   - Per question: fade-in 0.5 → countdown `countdownSeconds` (default 10, ticks once per second) → reveal 3 (correct tile turns yellow with a small pop, others dim; reveal sting) → fade-out 0.5. "Question N / total" at the top.
@@ -100,6 +100,8 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 15. Videos open with a ~3 s intro card (title + question count) and close with a ~3 s outro card. (Issue #11)
 16. Per-question pacing: 0.5 s fade-in, countdown, 3 s reveal hold, 0.5 s transition (~14 s per question at the default countdown); "Question N / total" counter shown. (Issue #11)
 17. Font: Montserrat (SIL OFL), bundled. (Issue #11)
+18. Noto Sans (SIL OFL) bundled as fallback font, so any topic's symbols (Greek, superscripts, ...) render in bundled fonts. Montserrat stays the main font. (Issue #14)
+19. Quizzes can be on any topic; nothing in the system is topic-specific. (Issue #13 discussion)
 
 ## Open items
 None.
