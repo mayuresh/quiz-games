@@ -1,6 +1,6 @@
 # Quiz Video Generator — Design
 
-Status: design agreed, implementation not started yet.
+Status: design agreed and all open items resolved; implementation not started yet.
 
 ## Concept
 Automated pipeline that turns a topic into a quiz video: question → 4 choices → countdown timer → answer reveal. One video = a full quiz (multiple questions back-to-back), not one video per question.
@@ -18,13 +18,16 @@ quiz-games/
       index.html                # the quiz player page
       quiz.js                   # scene logic, driven by a virtual clock
       style.css                 # layout — must adapt to both aspect ratios
+      fonts/                    # bundled open-licensed font (deterministic rendering)
       sounds/
         tick.wav                # synthesized, not a licensed asset
         reveal.wav
-    render.js                   # Playwright capture + ffmpeg assembly
+    render.py                   # Playwright (Python) capture + ffmpeg assembly
     output/
       bollywood-90s-horizontal.mp4
       bollywood-90s-vertical.mp4
+  tests/                        # pytest tests
+  requirements.txt              # Python dependencies
   README.md
 ```
 
@@ -51,9 +54,11 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
-- **Capture**: Node + Playwright loads the page, steps `t` frame-by-frame (e.g. 30fps), screenshots each frame; **ffmpeg** assembles the PNG sequence + audio into an MP4. Frame-stepping avoids flaky real-time recording and keeps audio perfectly in sync.
-- **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.js` twice (or with a flag) to get both MP4s.
-- **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in code (no licensing concerns); can be swapped for real sound files later.
+- **Capture**: Python + Playwright (`render.py`) loads the page, steps `t` frame-by-frame (e.g. 30fps), screenshots each frame; **ffmpeg** assembles the PNG sequence + audio into an MP4. Frame-stepping avoids flaky real-time recording and keeps audio perfectly in sync.
+- **Timeline ownership**: the page owns scene timing. It exposes `getDuration()` (and the reveal/tick timestamps needed for audio), which `render.py` reads via Playwright, so timing logic lives in one place (JavaScript) and Python never duplicates it.
+- **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.py` twice (or with a flag) to get both MP4s.
+- **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
+- **Visual theme — dark modern**: near-black background, white bold sans-serif text, one bright accent (electric yellow) used for the countdown ring and the correct-answer highlight. The font is bundled in `renderer/web/fonts/` (open-licensed, e.g. Inter or Montserrat) rather than relying on system fonts, so frames render identically on any machine. Colors/fonts are CSS variables so the theme is easy to tune after the first render.
 - **Pacing**: question + all 4 choices appear together, countdown starts immediately, then correct choice highlights on reveal, short pause, then next question.
 
 ## Decisions made
@@ -66,14 +71,14 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 7. Questions support an optional image field.
 8. Audio: ticking countdown sound + answer reveal sting. No background music decided yet.
 9. Content review: plain JSON/CSV hand-editing, no fancy review UI.
+10. Renderer and tooling language: **Python** (Playwright for Python, pytest). Chosen for long-term maintainability because the owner is most comfortable in Python; only the in-browser quiz page is JavaScript. No Node.js/npm needed. (Issue #3)
+11. Visual theme: **dark modern** — near-black background, white bold sans-serif, electric-yellow accent; bundled font; tunable via CSS variables. (Issue #3)
 
-## Open items (ask before/while building)
-1. **Visual style/theme** — no preference stated yet; default plan is a clean modern look (dark background, bold sans-serif, bright accent color), subject to feedback once seen.
-2. **Node vs Python for renderer** — leaning Node (Playwright has first-class support) but not yet confirmed with user.
+## Open items
+None.
 
 ## Next steps
-1. Resolve the two open items above (or proceed with stated defaults and adjust after first look).
-2. Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.
-3. Scaffold `renderer/render.js` (Playwright + ffmpeg pipeline).
-4. Generate a first real quiz content file via Module 1 workflow to use as test data.
-5. Render first test video in both orientations, review, iterate on style.
+1. Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.
+2. Scaffold `renderer/render.py` (Playwright + ffmpeg pipeline).
+3. Generate a first real quiz content file via Module 1 workflow to use as test data.
+4. Render first test video in both orientations, review, iterate on style.
