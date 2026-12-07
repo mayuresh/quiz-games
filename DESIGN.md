@@ -1,6 +1,6 @@
 # Quiz Video Generator — Design
 
-Status: design agreed and all open items resolved. Content module tooling (schema + validator) built; renderer not started.
+Status: content module complete (tooling + first quiz). Renderer quiz page built and previewable in the browser (#11); video capture (`render.py`, audio, ffmpeg) not started.
 
 ## Concept
 Automated pipeline that turns a topic into a quiz video: question → 4 choices → countdown timer → answer reveal. One video = a full quiz (multiple questions back-to-back), not one video per question.
@@ -16,13 +16,17 @@ quiz-games/
     validate.py                 # CLI: schema + duplicate checks, plain-English errors
   renderer/                     # Module 2: video rendering
     web/
-      index.html                # the quiz player page
-      quiz.js                   # scene logic, driven by a virtual clock
-      style.css                 # layout — must adapt to both aspect ratios
-      fonts/                    # bundled open-licensed font (deterministic rendering)
+      index.html                # the quiz player page (one video frame = #stage)
+      timeline.js               # ALL timing: scenes, duration, tick/reveal sound times
+      quiz.js                   # renderFrame(t): draws any instant from t; text fitting
+      preview.js                # browser playback controls (?preview=1 only)
+      style.css                 # dark modern theme; layouts for both aspect ratios
+      fonts/                    # Montserrat (SIL OFL), bundled for deterministic rendering
       sounds/
         tick.wav                # synthesized, not a licensed asset
         reveal.wav
+    server.py                   # local http server for the page (127.0.0.1 only)
+    preview.py                  # CLI: validate a quiz and open it in the browser
     render.py                   # Playwright (Python) capture + ffmpeg assembly
     output/
       bollywood-90s-horizontal.mp4
@@ -33,7 +37,7 @@ quiz-games/
 ```
 
 ## Module 1 — Content generation
-Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bollywood movies, 10 questions") → Claude researches via web search/IMDB/Wikipedia → drafts a JSON file into `content/data/` → user hand-edits/approves in the JSON/CSV before it's used for rendering. Could later be packaged as a slash-command/skill.
+Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bollywood movies, 10 questions") → Claude researches via web search/IMDB/Wikipedia → drafts a JSON file into `content/data/` → user hand-edits/approves in the JSON before it's used for rendering. Could later be packaged as a slash-command/skill.
 
 **Schema per quiz file:**
 ```json
@@ -63,11 +67,19 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
 - **Capture**: Python + Playwright (`render.py`) loads the page, steps `t` frame-by-frame (e.g. 30fps), screenshots each frame; **ffmpeg** assembles the PNG sequence + audio into an MP4. Frame-stepping avoids flaky real-time recording and keeps audio perfectly in sync.
-- **Timeline ownership**: the page owns scene timing. It exposes `getDuration()` (and the reveal/tick timestamps needed for audio), which `render.py` reads via Playwright, so timing logic lives in one place (JavaScript) and Python never duplicates it.
+- **Timeline ownership**: `timeline.js` owns all scene timing. The page exposes `Quiz.duration` and `Quiz.events` (tick/reveal times for audio), which `render.py` reads via Playwright, so timing logic lives in one place (JavaScript) and Python never duplicates it.
+- **Page API** (`window.Quiz`): `load(quiz, orientation)` → `{duration, events}`; `renderFrame(t)`; `whenReady()` (resolves once the `?quiz=` file, font and images are loaded). The page is served over a local http server (`renderer/server.py`) because fonts/JSON don't load reliably from `file://`.
+- **Determinism rules**: no wall clock, no CSS transitions/animations; `renderFrame(t)` sets every visual property on every call. Text sizes are fitted once per question at load (largest size that fits, shrinking for long text), never per frame. Tested by drawing frames forwards and backwards and comparing screenshots (≤2/255 tolerance for Chromium anti-aliasing noise).
+- **Preview**: `python renderer/preview.py [quiz] [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
 - **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.py` twice (or with a flag) to get both MP4s.
 - **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
-- **Visual theme — dark modern**: near-black background, white bold sans-serif text, one bright accent (electric yellow) used for the countdown ring and the correct-answer highlight. The font is bundled in `renderer/web/fonts/` (open-licensed, e.g. Inter or Montserrat) rather than relying on system fonts, so frames render identically on any machine. Colors/fonts are CSS variables so the theme is easy to tune after the first render.
-- **Pacing**: question + all 4 choices appear together, countdown starts immediately, then correct choice highlights on reveal, short pause, then next question.
+- **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Font bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.
+- **Pacing / timeline** (seconds):
+  - Intro card 3 s: "Quiz time", quiz title, question count.
+  - Per question: fade-in 0.5 → countdown `countdownSeconds` (default 10, ticks once per second) → reveal 3 (correct tile turns yellow with a small pop, others dim; reveal sting) → fade-out 0.5. "Question N / total" at the top.
+  - Outro card 3 s: "Thanks for playing!" + quiz title.
+  - Sample quiz: 3 + 10 × 14 + 3 = **146 s**.
+- **Layouts**: horizontal = counter left, timer right, question centered, 2×2 answer grid. Vertical = counter and timer stacked at top, question centered, 4 answers stacked. Optional question image is shown above the question text (basic support; image sourcing deferred).
 
 ## Decisions made
 1. One project, two modules (not two separate repos).
@@ -78,18 +90,21 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 6. Pacing: question + choices appear together, then countdown starts (not staggered).
 7. Questions support an optional image field.
 8. Audio: ticking countdown sound + answer reveal sting. No background music decided yet.
-9. Content review: plain JSON/CSV hand-editing, no fancy review UI.
+9. Content review: plain JSON hand-editing, no fancy review UI (CSV dropped, see 13).
 10. Renderer and tooling language: **Python** (Playwright for Python, pytest). Chosen for long-term maintainability because the owner is most comfortable in Python; only the in-browser quiz page is JavaScript. No Node.js/npm needed. (Issue #3)
 11. Visual theme: **dark modern** — near-black background, white bold sans-serif, electric-yellow accent; bundled font; tunable via CSS variables. (Issue #3)
 12. Every question carries a required `source` link for fact-checking. (Issue #7)
 13. Quizzes are edited as JSON only — no CSV/Excel round-trip. (Issue #7)
 14. The research workflow stays a documented manual process for now; a `/make-quiz` skill may come later. Image sourcing is deferred (copyright questions). (Issue #7)
+15. Videos open with a ~3 s intro card (title + question count) and close with a ~3 s outro card. (Issue #11)
+16. Per-question pacing: 0.5 s fade-in, countdown, 3 s reveal hold, 0.5 s transition (~14 s per question at the default countdown); "Question N / total" counter shown. (Issue #11)
+17. Font: Montserrat (SIL OFL), bundled. (Issue #11)
 
 ## Open items
 None.
 
 ## Next steps
-1. Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.
-2. Scaffold `renderer/render.py` (Playwright + ffmpeg pipeline).
+1. ~~Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.~~ Done: quiz page + preview (#11).
+2. Build `renderer/render.py`: capture frames, synthesize tick/reveal sounds, assemble MP4 with ffmpeg (needs ffmpeg installed).
 3. ~~Generate a first real quiz content file via Module 1 workflow to use as test data.~~ Done: `content/data/bollywood-90s.json` (#8).
 4. Render first test video in both orientations, review, iterate on style.

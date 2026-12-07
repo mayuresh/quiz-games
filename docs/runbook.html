@@ -20,10 +20,10 @@
 <body>
   <nav><a href="index.html">All docs</a></nav>
   <h1>Runbook</h1>
-  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
+  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-08 &nbsp;|&nbsp; Version: 1.0</p>
 
-  <p class="warn"><strong>Partly provisional.</strong> Setup, quiz creation, validation and tests are real.
-     The render commands are planned only; confirm and correct them when the renderer is built.</p>
+  <p class="warn"><strong>Partly provisional.</strong> Setup, quiz creation, validation, preview and tests are real.
+     The render-to-MP4 commands are planned only; confirm and correct them when <code>render.py</code> is built.</p>
 
   <h2>This system is not a server</h2>
   <p>Quiz Games is a command-line pipeline run on demand. There is nothing to start, stop, or keep running,
@@ -40,7 +40,8 @@
         <code>python -m venv .venv</code></li>
     <li>Install the Python packages into it:<br>
         <code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></li>
-    <li><em>(Once the renderer exists)</em> download the headless browser: <code>playwright install chromium</code></li>
+    <li>Download the headless browser Playwright uses (about 150 MB, once per machine):<br>
+        <code>.\.venv\Scripts\python.exe -m playwright install chromium</code></li>
   </ol>
   <p>Commands below use <code>.\.venv\Scripts\python.exe</code> so they always use the project's environment.
      If you prefer, run <code>.\.venv\Scripts\activate</code> once per terminal and then just type <code>python</code>.</p>
@@ -63,6 +64,26 @@
     <li>Merge the pull request once you are satisfied every answer is correct.</li>
   </ol>
 
+  <h2>Previewing a quiz</h2>
+  <p>See exactly what the video will look like, in your browser, before rendering it.</p>
+  <ol>
+    <li>Run:<br>
+        <code>.\.venv\Scripts\python.exe renderer\preview.py content\data\&lt;quiz&gt;.json</code><br>
+        Add <code>--orientation vertical</code> for the 9:16 version. With no file it previews the 90s Bollywood quiz.</li>
+    <li>Your browser opens the quiz. The bar at the bottom has play/pause, a scrub bar, previous/next scene
+        buttons and a 16:9 / 9:16 switch.<br>
+        Keys: <strong>Space</strong> play/pause, <strong>← →</strong> one second back/forward,
+        <strong>Page Up / Page Down</strong> previous/next scene, <strong>Home / End</strong> start/end.</li>
+    <li>Edits to the quiz JSON or the page's CSS show up when you refresh the browser tab.</li>
+    <li>When finished, press <strong>Ctrl+C</strong> in the terminal to stop the preview server.</li>
+  </ol>
+  <p>The preview has no sound yet; sounds are added when the video is rendered.</p>
+
+  <h2>Changing the look</h2>
+  <p>Colours and the font are variables at the top of <code>renderer/web/style.css</code>
+     (<code>--accent</code> is the yellow, <code>--bg</code> the background, and so on). Change a value, refresh the preview,
+     and run the tests: they check that every question still fits on screen.</p>
+
   <h2>Making a video <em>(provisional)</em></h2>
   <ol>
     <li>Start from a quiz that passed validation and your fact-check.</li>
@@ -83,7 +104,9 @@
     <tr><td><code>No module named 'jsonschema'</code> (or <code>pytest</code>)</td><td>You used the system Python instead of the project's. Use <code>.\.venv\Scripts\python.exe</code>, or create the environment (setup steps 5–6).</td></tr>
     <tr><td>Validator says <code>not valid JSON</code></td><td>Usually a missing or extra comma, or a missing quote, near the line it names. Check the line just before it too.</td></tr>
     <tr><td><code>ffmpeg</code> not found</td><td>ffmpeg is not on PATH. Reinstall or add its <code>bin</code> folder to PATH, then open a new terminal.</td></tr>
-    <tr><td>Playwright says the browser is missing</td><td>Run <code>playwright install chromium</code>.</td></tr>
+    <tr><td>Playwright says the browser is missing (<code>Executable doesn't exist</code>)</td><td>Run <code>.\.venv\Scripts\python.exe -m playwright install chromium</code>.</td></tr>
+    <tr><td>Preview shows a red "Could not load quiz" message</td><td>The quiz file path is wrong or the file was moved. Quizzes must be inside the project folder.</td></tr>
+    <tr><td>Preview says the quiz is not valid</td><td>Run the validator on it (see "Creating a quiz") and fix the problems it lists.</td></tr>
     <tr><td><code>gh</code> commands fail with "token is invalid"</td><td>Log in again: <code>gh auth login -h github.com -p https -w</code> in a separate terminal.</td></tr>
   </table>
 </body>
