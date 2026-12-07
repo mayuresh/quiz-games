@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    The stage is exactly one video frame (1920x1080 or 1080x1920).
+    Everything on it is drawn by Quiz.renderFrame(t) in quiz.js.
+  -->
+  <div id="stage" class="horizontal">
+    <section id="intro">
+      <div class="eyebrow">Quiz time</div>
+      <h1 id="intro-title"></h1>
+      <div class="rule"></div>
+      <div id="intro-count"></div>
+    </section>
+
+    <section id="question">
+      <header>
+        <div id="counter"></div>
+        <div id="timer">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="52"></circle>
+            <circle class="progress" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span id="timer-num"></span>
+        </div>
+      </header>
+      <div id="q-area">
+        <img id="q-image" alt="" hidden>
+        <div id="q-text-box"><p id="q-text"></p></div>
+      </div>
+      <ol id="choices">
+        <li><span class="letter">A</span><span class="text"><span class="label"></span></span></li>
+        <li><span class="letter">B</span><span class="text"><span class="label"></span></span></li>
+        <li><span class="letter">C</span><span class="text"><span class="label"></span></span></li>
+        <li><span class="letter">D</span><span class="text"><span class="label"></span></span></li>
+      </ol>
+    </section>
+
+    <section id="outro">
+      <h1>Thanks for playing!</h1>
+      <div class="rule"></div>
+      <div id="outro-sub"></div>
+    </section>
+
+    <div id="error" hidden></div>
+  </div>
+
+  <!-- Preview controls: only shown when the page is opened with ?preview=1 -->
+  <div id="preview-bar" hidden>
+    <button id="pv-prev" title="Previous scene">&#9664;&#9664;</button>
+    <button id="pv-play" title="Play / pause (Space)">&#9654;</button>
+    <button id="pv-next" title="Next scene">&#9654;&#9654;</button>
+    <input id="pv-scrub" type="range" min="0" max="1" step="0.0333" value="0">
+    <span id="pv-time">0:00.0 / 0:00.0</span>
+    <select id="pv-orientation" title="Orientation">
+      <option value="horizontal">16:9 horizontal</option>
+      <option value="vertical">9:16 vertical</option>
+    </select>
+  </div>
+
+  <script src="timeline.js"></script>
+  <script src="quiz.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
