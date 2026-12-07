@@ -1,6 +1,7 @@
 # AAA-0002
 
-**Electric Charges and Fields (NCERT Class 12 Physics, Chapter 1)**
+**Electric Charges and Fields**
+*NCERT Class 12 Physics · Chapter 1* (subtitle)
 
 10 conceptual questions from NCERT Class 12 Physics Part I, Chapter 1 (Reprint 2026-27). Book-only: every answer and wrong choice comes from the chapter text.
 
