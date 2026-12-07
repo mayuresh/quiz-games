@@ -62,7 +62,9 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 
 **Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions) and prints plain-English errors. A pytest test validates every file in `content/data/`, so an invalid quiz cannot be merged.
 
-**Research workflow (manual for now):** ask Claude in a session for a topic and question count → Claude researches, drafts `content/data/<slug>.json` with a source per question, runs the validator → owner checks every answer against its source and edits the JSON → merge via PR. Documented in `docs/runbook.html`; may become a `/make-quiz` skill once the workflow has been tried on a few quizzes.
+**As-of rule:** questions prefer facts that don't change; a question that depends on time (office-holders, records, rankings, prices…) states its date, e.g. "As of 2026, …". `validate.py` prints a warning (not an error) for time-sensitive wording ("current", "now", "today", "latest", "incumbent", …) without "as of".
+
+**Research workflow (manual for now):** ask Claude in a session for a topic and question count → Claude researches, drafts `content/data/<slug>.json` with a source per question (following the as-of rule), runs the validator → owner checks every answer against its source and edits the JSON → merge via PR. Documented in `docs/runbook.html`; may become a `/make-quiz` skill once the workflow has been tried on a few quizzes.
 
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
@@ -102,6 +104,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 17. Font: Montserrat (SIL OFL), bundled. (Issue #11)
 18. Noto Sans (SIL OFL) bundled as fallback font, so any topic's symbols (Greek, superscripts, ...) render in bundled fonts. Montserrat stays the main font. (Issue #14)
 19. Quizzes can be on any topic; nothing in the system is topic-specific. (Issue #13 discussion)
+20. As-of rule for time-sensitive facts, with a validator warning as a safety net. (Issue #16)
 
 ## Open items
 None.

@@ -9,11 +9,16 @@ with the location of the problem, e.g. "questions[3].choices".
 Two layers of checks:
   1. content/schema.json  - structure (fields, types, exactly 4 choices, ...)
   2. extra_checks()       - rules JSON Schema cannot express (duplicates)
+
+Valid files can also get warnings (they do not fail validation):
+  - time_sensitive_warnings() - wording like "current" or "latest" without
+    "as of <date>"; such facts can go out of date after the video is published.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -88,10 +93,40 @@ def validate_quiz(quiz: object) -> list[str]:
     return extra_checks(quiz)
 
 
+_TIME_SENSITIVE = re.compile(
+    r"\b(current|currently|now|nowadays|today|incumbent|reigning|sitting|latest|"
+    r"recent|recently|this year|at present|present-day)\b",
+    re.IGNORECASE,
+)
+_AS_OF = re.compile(r"\bas of\b", re.IGNORECASE)
+
+
+def time_sensitive_warnings(quiz: dict) -> list[str]:
+    """Questions whose answer may change over time and don't say 'as of <date>'.
+
+    A heuristic: it flags wording, so some warnings are harmless (e.g. electric
+    "current"). The rule: prefer facts that don't change; otherwise date the
+    question, e.g. "As of 2026, who ...".
+    """
+    warnings = []
+    for i, q in enumerate(quiz["questions"]):
+        match = _TIME_SENSITIVE.search(q["question"])
+        if match and not _AS_OF.search(q["question"]):
+            warnings.append(
+                f"questions[{i}].question: may go out of date ('{match.group(0)}'). "
+                "Prefer a fact that doesn't change, or add 'As of <year>, ...'"
+            )
+    return warnings
+
+
+def _read_quiz(path: Path):
+    # utf-8-sig also accepts the invisible byte-order mark some Windows editors add.
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
 def validate_file(path: Path) -> list[str]:
     try:
-        # utf-8-sig also accepts the invisible byte-order mark some Windows editors add.
-        quiz = json.loads(path.read_text(encoding="utf-8-sig"))
+        quiz = _read_quiz(path)
     except FileNotFoundError:
         return ["file not found"]
     except json.JSONDecodeError as e:
@@ -114,6 +149,8 @@ def main(argv: list[str]) -> int:
                 print(f"      - {err}")
         else:
             print(f"OK    {path}")
+            for warning in time_sensitive_warnings(_read_quiz(path)):
+                print(f"      ! {warning}")
     return 0 if all_ok else 1
 
 

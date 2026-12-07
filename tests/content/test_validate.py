@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from content.validate import main, validate_file, validate_quiz
+from content.validate import main, time_sensitive_warnings, validate_file, validate_quiz
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "content" / "data"
 
@@ -124,6 +124,42 @@ def test_duplicate_question_is_rejected():
     q = quiz()
     q["questions"][1]["question"] = q["questions"][0]["question"].upper()
     assert "questions[1].question: duplicate of questions[0]" in validate_quiz(q)
+
+
+# --- as-of rule (issue #16) ------------------------------------------------
+
+@pytest.mark.parametrize("text", [
+    "Who is the current Speaker of the US House of Representatives?",
+    "Which country currently has the largest population?",
+    "Who holds the latest world record for the men's 100 m?",
+    "Which party is in power today in the UK?",
+])
+def test_time_sensitive_question_gets_a_warning(text):
+    q = quiz()
+    first_question(q)["question"] = text
+    warnings = time_sensitive_warnings(q)
+    assert len(warnings) == 1 and warnings[0].startswith("questions[0].question: may go out of date")
+    assert validate_quiz(q) == [], "a warning must not make the quiz invalid"
+
+
+def test_dated_question_gets_no_warning():
+    q = quiz()
+    first_question(q)["question"] = "As of 2026, who is the current Speaker of the US House?"
+    assert time_sensitive_warnings(q) == []
+
+
+def test_timeless_questions_get_no_warning():
+    assert time_sensitive_warnings(quiz()) == []
+
+
+def test_cli_shows_warning_but_still_passes(tmp_path, capsys):
+    q = quiz()
+    first_question(q)["question"] = "Who is the current Secretary-General of the UN?"
+    f = tmp_path / "dated.json"
+    f.write_text(json.dumps(q), encoding="utf-8")
+    assert main([str(f)]) == 0
+    out = capsys.readouterr().out
+    assert f"OK    {f}" in out and "! questions[0].question: may go out of date ('current')" in out
 
 
 # --- files and command line ----------------------------------------------
