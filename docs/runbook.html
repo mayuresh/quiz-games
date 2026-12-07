@@ -49,7 +49,7 @@
   <h2>Creating a quiz</h2>
   <p>A manual, Claude-assisted process. Every quiz goes through a pull request like any other change.</p>
   <ol>
-    <li>In a Claude Code session, ask for a topic and size, e.g. <em>"Draft a quiz on 90s Bollywood movies, 10 questions."</em></li>
+    <li>In a Claude Code session, ask for any topic and size, e.g. <em>"Draft a quiz on the planets of the Solar System, 10 questions."</em></li>
     <li>Claude logs an issue, researches the topic, and drafts <code>content/data/&lt;slug&gt;.json</code>.
         Every question gets a <code>source</code> link where its answer can be verified, and the correct answers
         are spread across A–D.</li>
@@ -69,7 +69,7 @@
   <ol>
     <li>Run:<br>
         <code>.\.venv\Scripts\python.exe renderer\preview.py content\data\&lt;quiz&gt;.json</code><br>
-        Add <code>--orientation vertical</code> for the 9:16 version. With no file it previews the 90s Bollywood quiz.</li>
+        Add <code>--orientation vertical</code> for the 9:16 version.</li>
     <li>Your browser opens the quiz. The bar at the bottom has play/pause, a scrub bar, previous/next scene
         buttons and a 16:9 / 9:16 switch.<br>
         Keys: <strong>Space</strong> play/pause, <strong>← →</strong> one second back/forward,

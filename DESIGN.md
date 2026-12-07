@@ -37,7 +37,7 @@ quiz-games/
 ```
 
 ## Module 1 — Content generation
-Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bollywood movies, 10 questions") → Claude researches via web search/IMDB/Wikipedia → drafts a JSON file into `content/data/` → user hand-edits/approves in the JSON before it's used for rendering. Could later be packaged as a slash-command/skill.
+Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, astronomy, physics, politics, ...). Workflow: user names a topic and question count → Claude researches via web search and reliable references suited to the topic → drafts a JSON file into `content/data/` → user hand-edits/approves in the JSON before it's used for rendering. Could later be packaged as a slash-command/skill.
 
 **Schema per quiz file:**
 ```json
@@ -70,7 +70,8 @@ Not a standalone autonomous scraper. Workflow: user names a topic (e.g. "90s Bol
 - **Timeline ownership**: `timeline.js` owns all scene timing. The page exposes `Quiz.duration` and `Quiz.events` (tick/reveal times for audio), which `render.py` reads via Playwright, so timing logic lives in one place (JavaScript) and Python never duplicates it.
 - **Page API** (`window.Quiz`): `load(quiz, orientation)` → `{duration, events}`; `renderFrame(t)`; `whenReady()` (resolves once the `?quiz=` file, font and images are loaded). The page is served over a local http server (`renderer/server.py`) because fonts/JSON don't load reliably from `file://`.
 - **Determinism rules**: no wall clock, no CSS transitions/animations; `renderFrame(t)` sets every visual property on every call. Text sizes are fitted once per question at load (largest size that fits, shrinking for long text), never per frame. Tested by drawing frames forwards and backwards and comparing screenshots (≤2/255 tolerance for Chromium anti-aliasing noise).
-- **Preview**: `python renderer/preview.py [quiz] [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
+- **Test data**: renderer tests use their own fixture `tests/fixtures/sample-quiz.json` (10 general-knowledge questions), never real content, so real quizzes can be edited or deleted freely.
+- **Preview**: `python renderer/preview.py <quiz> [--orientation vertical]` validates the quiz, then opens the page with play/pause, scrub bar, scene jumps and an orientation switch. The preview only calls `renderFrame(t)`, so what you see is what gets captured. No sound in the preview yet.
 - **Both orientations from one data file**: same `quiz.js`/data, two viewport sizes — 1920×1080 (horizontal/TV) and 1080×1920 (vertical/mobile) — CSS reflows for both. Run `render.py` twice (or with a flag) to get both MP4s.
 - **Audio**: tick sound during countdown + reveal sting on answer reveal, both chosen. Default tones will be synthesized in Python with the standard-library `wave` module (no licensing concerns); can be swapped for real sound files later.
 - **Visual theme — dark modern**: near-black background with a soft top glow, white bold Montserrat text, one bright accent (electric yellow `#ffd60a`) for the countdown ring and the correct-answer highlight; the ring and number turn orange-red in the last 3 seconds. Font bundled in `renderer/web/fonts/` (SIL Open Font License) so frames render identically on any machine. Colors/fonts are CSS variables in `style.css`. Headings and answers use balanced line wrapping.

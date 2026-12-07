@@ -25,13 +25,14 @@
      video capture and audio not started. Requirements marked <em>(built)</em> are implemented and tested.</p>
 
   <h2>Purpose</h2>
-  <p>Produce quiz videos on chosen topics (for example, 90s Bollywood movies) without manual video editing.
+  <p>Produce quiz videos on any topic (film, astronomy, physics, politics, ...) without manual video editing.
+     Nothing in the system is specific to one topic.
      The owner controls what goes into each quiz and must be able to trust that every fact is correct.</p>
 
   <h2>Content (Module 1)</h2>
   <table>
     <tr><th>ID</th><th>Requirement</th></tr>
-    <tr><td>C1</td><td>The owner names a topic and question count; Claude researches it (web search, IMDB, Wikipedia) and drafts a quiz file.</td></tr>
+    <tr><td>C1</td><td>The owner names a topic and question count; Claude researches it (web search and reliable references suited to the topic) and drafts a quiz file.</td></tr>
     <tr><td>C2</td><td>Each quiz is one JSON file in <code>content/data/</code>, validated against <code>content/schema.json</code>. <em>(built, #7)</em></td></tr>
     <tr><td>C3</td><td>Each question has: question text, exactly 4 choices, the index of the correct choice, and an optional image. <em>(built, #7)</em></td></tr>
     <tr><td>C4</td><td>Each quiz has a title and an optional countdown length of 3–60 seconds (default 10). <em>(built, #7)</em></td></tr>

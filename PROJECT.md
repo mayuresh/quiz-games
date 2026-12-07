@@ -41,7 +41,7 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              then `.\.venv\Scripts\python.exe -m playwright install chromium`
 - Test:      `.\.venv\Scripts\python.exe -m pytest` (renderer tests drive headless Chromium, ~15 s)
 - Validate:  `.\.venv\Scripts\python.exe content\validate.py content\data\<quiz>.json`
-- Preview:   `.\.venv\Scripts\python.exe renderer\preview.py [quiz.json] [--orientation vertical]`
+- Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <quiz.json> [--orientation vertical]`
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    *(provisional)* `python renderer/render.py content/data/<quiz>.json --orientation horizontal|vertical`
 
@@ -58,6 +58,7 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Rendered videos (`renderer/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
+- The system is topic-agnostic: never hardcode or default to a particular quiz or subject. Tests use fixtures in `tests/fixtures/`, never files in `content/`.
 - Tests live in `tests/` mirroring the source folders (e.g. `tests/content/test_validate.py`); `pytest.ini` puts the project root on the import path.
 - Scene timing lives only in `renderer/web/timeline.js` (exposed as `Quiz.duration` / `Quiz.events`); `render.py` reads it rather than duplicating it.
 - Frame determinism: `renderFrame(t)` must not use the wall clock or CSS transitions, and must set every visual property each call. `tests/renderer/test_quiz_page.py::test_frames_do_not_depend_on_drawing_order` guards this.
