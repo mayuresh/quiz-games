@@ -65,6 +65,9 @@
         (office-holders, records, rankings, populations, prices…), it states the date in the question,
         e.g. <em>"As of 2026, who is the Speaker of the US House of Representatives?"</em>.
         A published video stays correct this way.</li>
+    <li><strong>Book-only quizzes:</strong> if a quiz must use only one source (e.g. a textbook chapter), Claude adds
+        <code>"allowedSources": ["https://.../chapter.pdf"]</code> to <code>quiz.json</code> and links each question to its page,
+        e.g. <code>chapter.pdf#page=12</code>. The validator then rejects any other source.</li>
     <li>Claude runs the validator and fixes anything it reports.</li>
     <li><strong>You fact-check:</strong> open each question's <code>source</code> link and confirm the correct answer
         (<code>correctIndex</code>: 0 = A, 1 = B, 2 = C, 3 = D) and that the wrong choices really are wrong.

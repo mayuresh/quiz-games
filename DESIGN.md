@@ -75,10 +75,11 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 - `id` is required and must match the quiz's folder name.
 - `image` is optional (path/URL) per question.
 - `source` is required: a web link where the owner can verify the correct answer. Not shown in the video.
+- `allowedSources` is optional: a list of document URLs. When present, every question's `source` must be one of them (a `#page=N` fragment is allowed), so a quiz restricted to one book can't cite anything else. Not shown in the video.
 - `countdownSeconds` is optional (3–60), defaults to 10.
 - Exactly 4 choices; `correctIndex` 0–3 (A–D). Unknown/misspelled fields are rejected.
 
-**Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions) and prints plain-English errors. The test suite validates every quiz in `content/quizzes/` and the library as a whole, so an invalid quiz or inconsistent index cannot be merged.
+**Validation:** `content/schema.json` (JSON Schema) defines the structure; `content/validate.py` applies it plus checks a schema can't express (duplicate choices, duplicate questions, sources outside `allowedSources`) and prints plain-English errors. The test suite validates every quiz in `content/quizzes/` and the library as a whole, so an invalid quiz or inconsistent index cannot be merged.
 
 **As-of rule:** questions prefer facts that don't change; a question that depends on time (office-holders, records, rankings, prices…) states its date, e.g. "As of 2026, …". `validate.py` prints a warning (not an error) for time-sensitive wording ("current", "now", "today", "latest", "incumbent", …) without "as of".
 
@@ -126,6 +127,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 21. Every quiz has a unique, never-reused ID `AAA-1234`, issued sequentially by `new_quiz.py`. (Issue #13)
 22. One folder per quiz named by the ID alone, with a README inside; root-level `quiz-index.csv` maps IDs to titles. (Issue #13)
 23. Commands and output names use the ID; the ID never appears in the video. (Issue #13)
+24. A quiz can be restricted to named documents (e.g. one textbook chapter) with `allowedSources`; the validator enforces it by exact document match. (Issue #19)
 
 ## Open items
 None.

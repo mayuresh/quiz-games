@@ -17,6 +17,13 @@
       "type": "string",
       "pattern": "\\S"
     },
+    "allowedSources": {
+      "description": "Optional. The only documents this quiz may cite: every question's source must be one of these URLs (a #page=N fragment is allowed). Not shown in the video.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^https?://[^\\s#]+$" }
+    },
     "settings": {
       "type": "object",
       "additionalProperties": false,

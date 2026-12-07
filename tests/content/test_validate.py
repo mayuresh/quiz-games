@@ -192,6 +192,52 @@ def test_cli_exit_codes(tmp_path, capsys):
     assert f"OK    {good}" in out and f"FAIL  {bad}" in out
 
 
+# --- allowedSources (issue #19) ----------------------------------------------
+
+BOOK = "https://ncert.nic.in/textbook/pdf/leph101.pdf"
+
+
+def book_quiz(*sources):
+    q = quiz(allowedSources=[BOOK])
+    for question, src in zip(q["questions"], sources):
+        question["source"] = src
+    return q
+
+
+def test_sources_from_the_allowed_document_pass():
+    assert validate_quiz(book_quiz(BOOK, BOOK)) == []
+
+
+def test_page_fragment_is_allowed():
+    assert validate_quiz(book_quiz(BOOK + "#page=3", BOOK + "#page=12")) == []
+
+
+@pytest.mark.parametrize("other", [
+    "https://en.wikipedia.org/wiki/Electric_charge",
+    "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=1",  # another chapter of the same book
+    "https://ncert.nic.in/textbook/pdf/leph101.pdf.example.com",  # look-alike
+    "http://ncert.nic.in/textbook/pdf/leph101.pdf",  # different URL scheme
+])
+def test_source_outside_allowed_documents_is_rejected(other):
+    assert validate_quiz(book_quiz(BOOK, other)) == [
+        f"questions[1].source: not one of this quiz's allowedSources ({other})"
+    ]
+
+
+def test_without_allowed_sources_any_source_is_fine():
+    assert "allowedSources" not in quiz()
+    assert validate_quiz(quiz()) == []
+
+
+@pytest.mark.parametrize("bad,expected", [
+    ([], "allowedSources: [] should be non-empty"),
+    (["not a url"], "allowedSources[0]: must be a document URL starting with http:// or https://, without a #fragment"),
+    ([BOOK + "#page=2"], "allowedSources[0]: must be a document URL starting with http:// or https://, without a #fragment"),
+])
+def test_malformed_allowed_sources_are_rejected(bad, expected):
+    assert expected in validate_quiz(quiz(allowedSources=bad))
+
+
 # --- quiz IDs (issue #13) ----------------------------------------------------
 
 def test_id_is_required():
