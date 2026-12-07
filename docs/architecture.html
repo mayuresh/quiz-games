@@ -29,7 +29,7 @@
   <p>One repository, two modules. <strong>Content</strong> produces reviewed quiz data;
      <strong>Renderer</strong> turns that data into MP4 videos.</p>
 <pre>
- Topic ──▶ Claude research ──▶ content/data/&lt;quiz&gt;.json ──▶ validate.py ──▶ owner checks each source / edits
+ Topic ──▶ new_quiz.py (next ID) ──▶ Claude research ──▶ content/quizzes/&lt;ID&gt;/quiz.json ──▶ validate.py ──▶ owner checks / edits
                                           │                    (schema.json)
                                           ▼
      preview.py ──▶ your browser (play / scrub)          server.py: http://127.0.0.1 (local only)
@@ -46,9 +46,12 @@
   <h2>Components</h2>
   <table>
     <tr><th>Component</th><th>Location</th><th>Language</th><th>Responsibility</th></tr>
-    <tr><td>Quiz data</td><td><code>content/data/*.json</code></td><td>JSON</td><td>One file per quiz: title, settings, questions (each with a source link).</td></tr>
+    <tr><td>Quiz library <em>(built)</em></td><td><code>content/quizzes/&lt;ID&gt;/</code></td><td>JSON + Markdown</td><td>One folder per quiz, named by its ID (e.g. <code>AAA-0001</code>): <code>quiz.json</code> (id, title, settings, questions each with a source link) and <code>README.md</code> (description, notes).</td></tr>
+    <tr><td>Quiz index <em>(built)</em></td><td><code>quiz-index.csv</code> (repo root)</td><td>CSV</td><td>Every ID ever issued, with title, created date and status (<code>active</code> / <code>retired</code>). Retired rows are kept so IDs are never reused.</td></tr>
+    <tr><td>ID logic <em>(built)</em></td><td><code>content/quiz_ids.py</code></td><td>Python</td><td>The ID format and sequence (AAA-0001 … ZZZ-9999), reading/writing the index, finding a quiz by ID, and whole-library consistency checks.</td></tr>
+    <tr><td>New quiz command <em>(built)</em></td><td><code>content/new_quiz.py</code></td><td>Python</td><td>The only way to issue an ID: creates the folder, starter <code>quiz.json</code>, <code>README.md</code> and index row.</td></tr>
     <tr><td>Schema <em>(built)</em></td><td><code>content/schema.json</code></td><td>JSON Schema</td><td>Defines the quiz file structure. Rejects unknown fields so typos are caught.</td></tr>
-    <tr><td>Validator <em>(built)</em></td><td><code>content/validate.py</code></td><td>Python</td><td>Command-line check: applies the schema, then checks a schema can't express (duplicate choices/questions). Plain-English errors; exit code 1 on failure.</td></tr>
+    <tr><td>Validator <em>(built)</em></td><td><code>content/validate.py</code></td><td>Python</td><td>Command-line check by ID, by file, or <code>--all</code>: applies the schema, then checks a schema can't express (duplicate choices/questions, id matches folder, library consistency). Plain-English errors; exit code 1 on failure. Warns about time-sensitive wording.</td></tr>
     <tr><td>Timeline <em>(built)</em></td><td><code>renderer/web/timeline.js</code></td><td>JavaScript</td><td>The single source of truth for timing: intro, per-question phases, outro, total duration, and tick/reveal sound times.</td></tr>
     <tr><td>Quiz page <em>(built)</em></td><td><code>renderer/web/index.html</code>, <code>quiz.js</code>, <code>style.css</code></td><td>HTML/CSS/JS</td><td>Draws any moment of the quiz via <code>Quiz.renderFrame(t)</code>, as a pure function of <code>t</code>. Fits long text once per question at load. Exposes <code>Quiz.load</code>, <code>Quiz.duration</code>, <code>Quiz.events</code>, <code>Quiz.whenReady</code>.</td></tr>
     <tr><td>Preview controls <em>(built)</em></td><td><code>renderer/web/preview.js</code></td><td>JavaScript</td><td>Play/pause, scrub bar, scene jumps, orientation switch. Active only with <code>?preview=1</code>; the only code allowed to use the real clock.</td></tr>
@@ -58,7 +61,7 @@
     <tr><td>Renderer script</td><td><code>renderer/render.py</code></td><td>Python</td><td>Loads the page with Playwright at the chosen viewport, steps time frame-by-frame, screenshots each frame, builds audio track, calls ffmpeg.</td></tr>
     <tr><td>Sounds</td><td><code>renderer/web/sounds/</code></td><td>Python-generated WAV</td><td>Tick and reveal tones synthesized with the standard-library <code>wave</code> module.</td></tr>
     <tr><td>Output</td><td><code>renderer/output/</code></td><td>MP4</td><td>Rendered videos. Ignored by git.</td></tr>
-    <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator tests; every quiz in <code>content/data/</code> is valid; quiz page timing, reveal, timer, text fitting in both orientations, frame determinism, and preview controls (via headless Chromium). Planned: capture/audio pipeline checks.</td></tr>
+    <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator and ID tests; every quiz in <code>content/quizzes/</code> is valid and the index agrees with the folders; quiz page timing, reveal, timer, text fitting in both orientations, frame determinism, and preview controls (via headless Chromium). Planned: capture/audio pipeline checks.</td></tr>
     <tr><td>Python environment</td><td><code>.venv/</code>, <code>requirements.txt</code>, <code>pytest.ini</code></td><td>—</td><td>Project-private Python packages (not in git); pinned minimum versions; test configuration.</td></tr>
   </table>
 
