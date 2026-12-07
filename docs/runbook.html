@@ -53,6 +53,10 @@
     <li>Claude logs an issue, researches the topic, and drafts <code>content/data/&lt;slug&gt;.json</code>.
         Every question gets a <code>source</code> link where its answer can be verified, the correct answers
         are spread across A–D, and numbers are kept together with their units (non-breaking space).</li>
+    <li><strong>As-of rule:</strong> questions use facts that don't change. If a question depends on time
+        (office-holders, records, rankings, populations, prices…), it states the date in the question,
+        e.g. <em>"As of 2026, who is the Speaker of the US House of Representatives?"</em>.
+        A published video stays correct this way.</li>
     <li>Claude runs the validator and fixes anything it reports.</li>
     <li><strong>You fact-check:</strong> open each question's <code>source</code> link and confirm the correct answer
         (<code>correctIndex</code>: 0 = A, 1 = B, 2 = C, 3 = D) and that the wrong choices really are wrong.
@@ -60,7 +64,10 @@
     <li>Validate again after editing:<br>
         <code>.\.venv\Scripts\python.exe content\validate.py content\data\&lt;slug&gt;.json</code><br>
         <code>OK</code> means it is ready; <code>FAIL</code> lists each problem and where it is, e.g.
-        <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.</li>
+        <code>questions[3].choices: must have exactly 4 choices (found 3)</code>. Question numbers count from 0.<br>
+        Lines starting with <code>!</code> under <code>OK</code> are <em>warnings</em>, e.g. a question that says "current"
+        without "As of &lt;year&gt;". They don't block the quiz; check whether the fact could change and add a date if so.
+        (Some are harmless, like electric "current".)</li>
     <li>Merge the pull request once you are satisfied every answer is correct.</li>
   </ol>
   <p><strong>Symbols and formulas</strong> can be typed directly as Unicode characters: Greek letters (θ λ ω Δ Ω),
