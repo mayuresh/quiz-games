@@ -5,8 +5,13 @@
   "description": "One quiz = one video. See DESIGN.md (Module 1).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "questions"],
+  "required": ["id", "title", "questions"],
   "properties": {
+    "id": {
+      "description": "Quiz ID like AAA-0001, issued by content/new_quiz.py. Must match the quiz's folder name. Never shown in the video.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}-(?!0000)[0-9]{4}$"
+    },
     "title": {
       "description": "Shown at the start of the video.",
       "type": "string",

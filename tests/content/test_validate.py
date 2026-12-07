@@ -1,16 +1,15 @@
-"""Tests for content/validate.py and content/schema.json (issue #7)."""
+"""Tests for content/validate.py and content/schema.json (issues #7, #13, #16)."""
 
 import copy
 import json
-from pathlib import Path
 
 import pytest
 
+from content.quiz_ids import ROOT, library_errors, quizzes_dir
 from content.validate import main, time_sensitive_warnings, validate_file, validate_quiz
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "content" / "data"
-
 VALID_QUIZ = {
+    "id": "TST-0001",
     "title": "Bollywood Movies of the 90s",
     "settings": {"countdownSeconds": 10},
     "questions": [
@@ -193,10 +192,58 @@ def test_cli_exit_codes(tmp_path, capsys):
     assert f"OK    {good}" in out and f"FAIL  {bad}" in out
 
 
+# --- quiz IDs (issue #13) ----------------------------------------------------
+
+def test_id_is_required():
+    q = quiz()
+    del q["id"]
+    assert any("'id' is a required property" in e for e in validate_quiz(q))
+
+
+@pytest.mark.parametrize("bad_id", ["aaa-0001", "AA-0001", "AAAA-0001", "AAA-001", "AAA-0000", "AAA0001", "AAA-00001"])
+def test_badly_formed_id_is_rejected(bad_id):
+    assert validate_quiz(quiz(id=bad_id)) == [
+        "id: must be a quiz ID like AAA-0001 (three capital letters, hyphen, four digits, not 0000)"
+    ]
+
+
+def test_quiz_with_no_questions_says_so():
+    assert "questions: has no questions yet" in validate_quiz(quiz(questions=[]))
+
+
+def test_quiz_id_must_match_its_folder(tmp_path):
+    folder = tmp_path / "AAB-0007"
+    folder.mkdir()
+    f = folder / "quiz.json"
+    f.write_text(json.dumps(quiz(id="AAB-0007")), encoding="utf-8")
+    assert validate_file(f) == []
+    f.write_text(json.dumps(quiz(id="AAB-0008")), encoding="utf-8")
+    assert validate_file(f) == ["id: 'AAB-0008' does not match its folder name 'AAB-0007'"]
+
+
+def test_cli_accepts_a_quiz_id(capsys):
+    assert main(["AAA-0001"]) == 0
+    assert "OK    AAA-0001" in capsys.readouterr().out
+
+
+def test_cli_reports_unknown_id(capsys):
+    assert main(["ZZZ-9999"]) == 1
+    assert "no quiz with this ID (content/quizzes/ZZZ-9999/quiz.json not found)" in capsys.readouterr().out
+
+
 # --- real content --------------------------------------------------------
 
 @pytest.mark.parametrize(
-    "path", sorted(DATA_DIR.glob("*.json")), ids=lambda p: p.name
+    "path", sorted(quizzes_dir().glob("*/quiz.json")), ids=lambda p: p.parent.name
 )
-def test_every_quiz_in_content_data_is_valid(path):
+def test_every_quiz_in_the_library_is_valid(path):
     assert validate_file(path) == []
+
+
+def test_library_index_and_folders_agree():
+    assert library_errors(ROOT) == []
+
+
+def test_cli_all_checks_the_real_library(capsys):
+    assert main(["--all"]) == 0
+    assert "index consistent" in capsys.readouterr().out

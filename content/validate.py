@@ -1,14 +1,18 @@
-"""Validate quiz files before they are rendered.
+"""Validate quizzes before they are rendered.
 
 Usage:
-    python content/validate.py content/data/bollywood-90s.json [more files...]
+    python content/validate.py AAA-0001 [AAB-0042 ...]     # by quiz ID
+    python content/validate.py path/to/quiz.json           # by file
+    python content/validate.py --all                       # every quiz + the index
 
-Exit code 0 if every file is valid, 1 otherwise. Errors are printed per file
+Exit code 0 if everything is valid, 1 otherwise. Errors are printed per quiz
 with the location of the problem, e.g. "questions[3].choices".
 
-Two layers of checks:
-  1. content/schema.json  - structure (fields, types, exactly 4 choices, ...)
+Checks:
+  1. content/schema.json  - structure (id, fields, types, exactly 4 choices, ...)
   2. extra_checks()       - rules JSON Schema cannot express (duplicates)
+  3. a quiz.json's id must match its folder name (content/quizzes/<ID>/quiz.json)
+  4. --all also checks the library: quiz-index.csv vs folders (content/quiz_ids.py)
 
 Valid files can also get warnings (they do not fail validation):
   - time_sensitive_warnings() - wording like "current" or "latest" without
@@ -23,6 +27,9 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # so this works as a plain script
+from content.quiz_ids import ROOT, library_errors, quizzes_dir, resolve_quiz  # noqa: E402
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.json"
 
@@ -53,9 +60,13 @@ def _friendly_message(error) -> str:
     if error.validator == "pattern":
         if path and path[-1] == "source":
             return "must be a web link starting with http:// or https://"
+        if path == ["id"]:
+            return "must be a quiz ID like AAA-0001 (three capital letters, hyphen, four digits, not 0000)"
         return "must not be blank"
     if error.validator in ("minItems", "maxItems") and path and path[-1] == "choices":
         return f"must have exactly 4 choices (found {len(error.instance)})"
+    if error.validator == "minItems" and path == ["questions"]:
+        return "has no questions yet"
     return error.message
 
 
@@ -131,26 +142,54 @@ def validate_file(path: Path) -> list[str]:
         return ["file not found"]
     except json.JSONDecodeError as e:
         return [f"not valid JSON: {e.msg} (line {e.lineno}, column {e.colno})"]
-    return validate_quiz(quiz)
+    errors = validate_quiz(quiz)
+    # A quiz in its library folder must carry that folder's ID.
+    if not errors and path.name == "quiz.json" and quiz["id"] != path.parent.name:
+        errors.append(f"id: '{quiz['id']}' does not match its folder name '{path.parent.name}'")
+    return errors
 
 
-def main(argv: list[str]) -> int:
+def _report(label: str, path: Path) -> bool:
+    errors = validate_file(path)
+    if errors:
+        print(f"FAIL  {label}")
+        for err in errors:
+            print(f"      - {err}")
+        return False
+    print(f"OK    {label}")
+    for warning in time_sensitive_warnings(_read_quiz(path)):
+        print(f"      ! {warning}")
+    return True
+
+
+def main(argv: list[str], root: Path = ROOT) -> int:
     if not argv:
         print(__doc__.strip())
         return 1
     all_ok = True
-    for arg in argv:
-        path = Path(arg)
-        errors = validate_file(path)
-        if errors:
+    if argv == ["--all"]:
+        quiz_files = sorted(quizzes_dir(root).glob("*/quiz.json"))
+        for path in quiz_files:
+            all_ok &= _report(path.parent.name, path)
+        problems = library_errors(root)
+        if problems:
             all_ok = False
-            print(f"FAIL  {path}")
-            for err in errors:
-                print(f"      - {err}")
+            print("FAIL  library (quiz-index.csv and folders)")
+            for p in problems:
+                print(f"      - {p}")
         else:
-            print(f"OK    {path}")
-            for warning in time_sensitive_warnings(_read_quiz(path)):
-                print(f"      ! {warning}")
+            count = len(quiz_files)
+            print(f"OK    library: {count} {'quiz' if count == 1 else 'quizzes'}, index consistent")
+        return 0 if all_ok else 1
+    for arg in argv:
+        path = resolve_quiz(arg, root)
+        label = arg if path != Path(arg) else str(path)
+        if not path.exists() and path != Path(arg):
+            print(f"FAIL  {arg}")
+            print(f"      - no quiz with this ID ({path.relative_to(root).as_posix()} not found)")
+            all_ok = False
+            continue
+        all_ok &= _report(label, path)
     return 0 if all_ok else 1
 
 
