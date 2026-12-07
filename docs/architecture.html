@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture — Quiz Games</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 8px; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 2em; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background: #f5f5f5; }
+    code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+    .meta { color: #666; font-size: 0.9em; margin-bottom: 2em; }
+    nav a { margin-right: 16px; }
+    pre { background: #f7f7f7; border: 1px solid #ddd; padding: 12px 16px; overflow-x: auto; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html">All docs</a></nav>
+  <h1>Architecture</h1>
+  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
+
+  <p><strong>Status:</strong> planned structure. No code exists yet; update this page as components are built.</p>
+
+  <h2>Overview</h2>
+  <p>One repository, two modules. <strong>Content</strong> produces reviewed quiz data;
+     <strong>Renderer</strong> turns that data into MP4 videos.</p>
+<pre>
+ Topic ──▶ Claude research ──▶ content/data/&lt;quiz&gt;.json ──▶ owner review/edit
+                                          │
+                                          ▼
+            render.py (Python) ──loads──▶ web page (HTML/CSS/JS, headless Chromium)
+                │   ▲                        │ renderFrame(t), getDuration()
+                │   └──── timings ───────────┘
+                │ screenshot each frame (e.g. 30 fps)
+                ▼
+          PNG frames + synthesized tick/reveal audio ──ffmpeg──▶ output/&lt;quiz&gt;-horizontal.mp4
+                                                                  output/&lt;quiz&gt;-vertical.mp4
+</pre>
+
+  <h2>Components</h2>
+  <table>
+    <tr><th>Component</th><th>Location</th><th>Language</th><th>Responsibility</th></tr>
+    <tr><td>Quiz data</td><td><code>content/data/*.json</code></td><td>JSON</td><td>One file per quiz: title, settings, questions.</td></tr>
+    <tr><td>Schema</td><td><code>content/schema.json</code></td><td>JSON Schema</td><td>Defines and validates the quiz file format.</td></tr>
+    <tr><td>Quiz page</td><td><code>renderer/web/</code></td><td>HTML/CSS/JS</td><td>Draws any moment of the quiz from a time value via <code>renderFrame(t)</code>. Owns all scene timing and exposes <code>getDuration()</code> plus tick/reveal timestamps.</td></tr>
+    <tr><td>Font</td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Bundled open-licensed font so frames look identical on every machine.</td></tr>
+    <tr><td>Renderer script</td><td><code>renderer/render.py</code></td><td>Python</td><td>Loads the page with Playwright at the chosen viewport, steps time frame-by-frame, screenshots each frame, builds audio track, calls ffmpeg.</td></tr>
+    <tr><td>Sounds</td><td><code>renderer/web/sounds/</code></td><td>Python-generated WAV</td><td>Tick and reveal tones synthesized with the standard-library <code>wave</code> module.</td></tr>
+    <tr><td>Output</td><td><code>renderer/output/</code></td><td>MP4</td><td>Rendered videos. Ignored by git.</td></tr>
+    <tr><td>Tests</td><td><code>tests/</code></td><td>Python (pytest)</td><td>Schema validation, timing, pipeline checks.</td></tr>
+  </table>
+
+  <h2>Key design choices</h2>
+  <ul>
+    <li><strong>Virtual clock, not real-time recording.</strong> The page never uses the wall clock; the renderer tells it which instant to draw. This makes capture deterministic and keeps audio in sync regardless of machine speed.</li>
+    <li><strong>Timing lives in one place.</strong> Only <code>quiz.js</code> knows the scene timeline. Python asks the page for durations and event times instead of recalculating them, so the two cannot drift apart.</li>
+    <li><strong>One page, two orientations.</strong> The same page is rendered at 1920×1080 and 1080×1920; CSS adapts the layout.</li>
+    <li><strong>Python for everything outside the browser</strong> for owner maintainability; JavaScript is confined to the page.</li>
+  </ul>
+
+  <h2>External dependencies</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th></tr>
+    <tr><td>Playwright for Python + Chromium</td><td>Headless browser to render and screenshot frames</td></tr>
+    <tr><td>ffmpeg</td><td>Assembling frames and audio into MP4</td></tr>
+    <tr><td>jsonschema</td><td>Validating quiz files</td></tr>
+    <tr><td>pytest</td><td>Tests</td></tr>
+  </table>
+</body>
+</html>
