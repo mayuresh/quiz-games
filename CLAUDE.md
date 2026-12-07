@@ -446,7 +446,6 @@ If any HTML doc is missing, say:
   <h1>[Document Title]</h1>
   <p class="meta">Project: [Project Name] &nbsp;|&nbsp; Last updated: [DATE] &nbsp;|&nbsp; Version: 1.0</p>
 
-  <!-- Document content goes here -->
 
 </body>
 </html>
