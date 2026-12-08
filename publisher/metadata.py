@@ -1,10 +1,13 @@
 """What a quiz video says about itself on YouTube: title, description, tags and settings.
 
-Pure functions of quiz.json, so they are tested without YouTube.
+Pure functions of quiz.json and the library's brand settings (tags, hashtags;
+see content/library.py), so they are tested without YouTube.
 Owner decisions (issue #35): public, not made for kids, category Education.
 """
 
 from __future__ import annotations
+
+from content.library import DEFAULT_BRAND
 
 CATEGORY_EDUCATION = "27"  # YouTube's id for the Education category
 MAX_TITLE = 100            # YouTube limits
@@ -27,7 +30,7 @@ def video_title(quiz: dict) -> str:
     return f"{title} Quiz"[:MAX_TITLE]
 
 
-def description(quiz: dict) -> str:
+def description(quiz: dict, brand: dict | None = None) -> str:
     n = len(quiz["questions"])
     countdown = (quiz.get("settings") or {}).get("countdownSeconds", 10)
     lines = [
@@ -39,12 +42,12 @@ def description(quiz: dict) -> str:
     sources = quiz.get("allowedSources") or []
     if sources:
         lines += ["", "Every question is based only on this source:", *sources]
-    lines += ["", "#quiz #QuizQuest"]
+    lines += ["", " ".join((brand or DEFAULT_BRAND)["hashtags"])]
     return clean("\n".join(lines))[:MAX_DESCRIPTION]
 
 
-def tags(quiz: dict) -> list[str]:
-    words = ["quiz", "Quiz Quest", clean(quiz["title"])]
+def tags(quiz: dict, brand: dict | None = None) -> list[str]:
+    words = [*(brand or DEFAULT_BRAND)["tags"], clean(quiz["title"])]
     if quiz.get("subtitle"):
         words += [clean(part) for part in quiz["subtitle"].split("·")]
     out, used = [], 0
@@ -56,13 +59,13 @@ def tags(quiz: dict) -> list[str]:
     return out
 
 
-def video_body(quiz: dict, privacy: str = "public") -> dict:
+def video_body(quiz: dict, privacy: str = "public", brand: dict | None = None) -> dict:
     """The request body for videos.insert."""
     return {
         "snippet": {
             "title": video_title(quiz),
-            "description": description(quiz),
-            "tags": tags(quiz),
+            "description": description(quiz, brand),
+            "tags": tags(quiz, brand),
             "categoryId": CATEGORY_EDUCATION,
         },
         "status": {

@@ -26,6 +26,9 @@ class PublishError(Exception):
 
 
 def _path(var: str, default: str) -> Path:
+    from content.library import load_env
+
+    load_env()  # the variables may be set in .env
     p = Path(os.environ.get(var) or default)
     return p if p.is_absolute() else ROOT / p
 

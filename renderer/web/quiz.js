@@ -45,12 +45,20 @@
     outro: $("outro"),
     outroSub: $("outro-sub"),
     logo: $("logo"),
-    logos: Array.from(document.querySelectorAll("#stage img[src^='brand/']")),
+    logos: Array.from(document.querySelectorAll("#stage .brand-logo")),
     error: $("error"),
   };
   el.labels = el.tiles.map((li) => li.querySelector(".label"));
   el.texts = el.tiles.map((li) => li.querySelector(".text"));
   el.ring.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+
+  // Optional logo (?logo=): shown on the intro/outro cards and in the corner.
+  const logoUrl = params.get("logo");
+  if (logoUrl) {
+    el.logos.forEach((img) => { img.src = logoUrl; img.hidden = false; });
+  } else {
+    el.logos = [];
+  }
 
   let quiz = null;
   let timeline = null;
@@ -273,7 +281,12 @@
         if (!r.ok) throw new Error(`Could not load quiz ${quizUrl} (HTTP ${r.status})`);
         return r.json();
       })
-      .then((data) => load(data))
+      .then((data) => {
+        // A relative image path is relative to the quiz file (e.g. an image beside quiz.json).
+        const base = new URL(quizUrl, location.href);
+        (data.questions || []).forEach((q) => { if (q.image) q.image = new URL(q.image, base).href; });
+        return load(data);
+      })
       .catch((err) => { showError(err.message); throw err; });
   }
 

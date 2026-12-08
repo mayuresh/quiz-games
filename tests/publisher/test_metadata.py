@@ -37,9 +37,21 @@ def test_description_counts_questions_and_lists_sources():
     assert "https://example.org/book.pdf" in d
 
 
+BRAND = {"tags": ["quiz", "My Channel"], "hashtags": ["#quiz", "#MyChannel"]}
+
+
+def test_tags_and_hashtags_come_from_the_library_brand():
+    q = quiz(title="Planets")
+    assert metadata.tags(q, BRAND)[:3] == ["quiz", "My Channel", "Planets"]
+    assert metadata.description(q, BRAND).endswith("#quiz #MyChannel")
+    # Without brand settings: plain defaults, no channel name.
+    assert metadata.tags(q) == ["quiz", "Planets"]
+    assert metadata.description(q).endswith("#quiz")
+
+
 def test_tags_are_unique_and_within_youtube_limit():
-    t = metadata.tags(quiz(title="quiz", subtitle="A · B"))
-    assert t == ["quiz", "Quiz Quest", "A", "B"]
+    t = metadata.tags(quiz(title="quiz", subtitle="A · B"), BRAND)
+    assert t == ["quiz", "My Channel", "A", "B"]
     long = metadata.tags(quiz(subtitle=" · ".join("x" * 100 + str(i) for i in range(10))))
     assert sum(map(len, long)) <= metadata.MAX_TAGS_CHARS
 

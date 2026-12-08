@@ -59,7 +59,7 @@
           "pattern": "\\S"
         },
         "image": {
-          "description": "Optional path or URL of an image shown with the question.",
+          "description": "Optional image shown with the question: a file name relative to quiz.json (e.g. \"planet.jpg\" in the same folder) or a full URL.",
           "type": ["string", "null"]
         },
         "choices": {
