@@ -1,0 +1,453 @@
+{
+  "id": "AAA-0005",
+  "title": "Electrostatic Potential and Capacitance",
+  "subtitle": "NCERT Class 12 Physics · Chapter 2",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph102.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Like gravity, the Coulomb force between two stationary charges is:",
+      "choices": [
+        "Dissipative",
+        "Path-dependent",
+        "Conservative",
+        "Non-conservative"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=1"
+    },
+    {
+      "question": "Work done by an electrostatic field in moving a charge between two points depends on:",
+      "choices": [
+        "Only the initial and final points",
+        "The path taken",
+        "The speed of the charge",
+        "The time taken"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=2"
+    },
+    {
+      "question": "Where is electrostatic potential energy conveniently taken to be zero?",
+      "choices": [
+        "At the source charge",
+        "At the origin",
+        "On the test charge",
+        "At infinity"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=3"
+    },
+    {
+      "question": "Potential at a point is the work done in bringing what from infinity to that point?",
+      "choices": [
+        "A unit negative charge",
+        "A unit positive charge",
+        "An electron",
+        "An electric dipole"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=3"
+    },
+    {
+      "question": "How does the potential of a single point charge vary with distance r?",
+      "choices": [
+        "As 1/r²",
+        "As 1/r",
+        "As 1/r³",
+        "As r"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=7"
+    },
+    {
+      "question": "For a negative point charge Q, the potential at a point (zero at infinity) is:",
+      "choices": [
+        "Positive",
+        "Zero",
+        "Infinite",
+        "Negative"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=5"
+    },
+    {
+      "question": "At large distances, the potential of an electric dipole falls off as:",
+      "choices": [
+        "1/r²",
+        "1/r",
+        "1/r³",
+        "It stays constant"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=7"
+    },
+    {
+      "question": "The potential due to an electric dipole in its equatorial plane is:",
+      "choices": [
+        "Maximum",
+        "Negative",
+        "Zero",
+        "Infinite"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=7"
+    },
+    {
+      "question": "Potential due to a system of charges is the ___ of the individual potentials.",
+      "choices": [
+        "Vector sum",
+        "Product",
+        "Average",
+        "Algebraic sum"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=7"
+    },
+    {
+      "question": "The equipotential surfaces of a single point charge are:",
+      "choices": [
+        "Concentric spheres centred on it",
+        "Planes normal to the field",
+        "Radial lines from the charge",
+        "Cones about the charge"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=10"
+    },
+    {
+      "question": "At any point, the electric field is ___ to the equipotential surface through it.",
+      "choices": [
+        "Parallel",
+        "Inclined at 45°",
+        "Normal",
+        "Inclined at 30°"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=10"
+    },
+    {
+      "question": "For a uniform electric field, the equipotential surfaces are:",
+      "choices": [
+        "Planes parallel to the field",
+        "Planes normal to the field",
+        "Concentric spheres",
+        "Cones about the field"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=10"
+    },
+    {
+      "question": "The electric field points in the direction in which the potential:",
+      "choices": [
+        "Decreases most steeply",
+        "Increases most steeply",
+        "Stays constant",
+        "Is zero"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=11"
+    },
+    {
+      "question": "The electrostatic potential energy of a pair of unlike charges is:",
+      "choices": [
+        "Positive",
+        "Zero",
+        "Infinite",
+        "Negative"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=12"
+    },
+    {
+      "question": "Potential energy of point charges q₁ and q₂ a distance r₁₂ apart is:",
+      "choices": [
+        "q₁q₂/(4πε₀r₁₂²)",
+        "q₁q₂/(4πε₀r₁₂)",
+        "(q₁+q₂)/(4πε₀r₁₂)",
+        "q₁q₂r₁₂/(4πε₀)"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=33"
+    },
+    {
+      "question": "One electron volt (1 eV) is equal to:",
+      "choices": [
+        "1.6 × 10⁻¹⁶ J",
+        "1.6 × 10⁻¹³ J",
+        "1.6 × 10⁻¹⁹ J",
+        "1.6 × 10⁻¹⁰ J"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=15"
+    },
+    {
+      "question": "Potential energy of charge q at a point where the external potential is V(r):",
+      "choices": [
+        "V(r)/q",
+        "q²V(r)",
+        "qV(r)",
+        "½qV(r)"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=15"
+    },
+    {
+      "question": "In the expression qV(r) for a charge's potential energy, V(r) is due to:",
+      "choices": [
+        "External charges only",
+        "The charge q itself",
+        "Both q and external charges",
+        "Charges at the origin"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=34"
+    },
+    {
+      "question": "In a uniform electric field, an electric dipole experiences:",
+      "choices": [
+        "A net force but no torque",
+        "Both a net force and a torque",
+        "Neither force nor torque",
+        "A torque but no net force"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=16"
+    },
+    {
+      "question": "Potential energy of a dipole p in a uniform electric field E is:",
+      "choices": [
+        "p·E",
+        "−p·E",
+        "−p × E",
+        "p × E"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=33"
+    },
+    {
+      "question": "In the static situation, the electrostatic field inside a conductor is:",
+      "choices": [
+        "Maximum",
+        "σ/ε₀",
+        "Equal to the external field",
+        "Zero"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=18"
+    },
+    {
+      "question": "In the static situation, excess charge on a conductor resides:",
+      "choices": [
+        "Uniformly through its volume",
+        "Only on its surface",
+        "At its centre",
+        "Inside any cavity"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=18"
+    },
+    {
+      "question": "Just outside a charged conductor (surface charge density σ), the field magnitude is:",
+      "choices": [
+        "σ/ε₀",
+        "σ/(2ε₀)",
+        "2σ/ε₀",
+        "ε₀σ"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=19"
+    },
+    {
+      "question": "The field inside a charge-free cavity in a conductor is always zero. This is called:",
+      "choices": [
+        "Polarisation",
+        "Fringing of the field",
+        "Electrostatic shielding",
+        "Dielectric breakdown"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=20"
+    },
+    {
+      "question": "Which pair does the book give as examples of non-polar molecules?",
+      "choices": [
+        "O₂ and H₂",
+        "HCl and H₂O",
+        "H₂O and O₂",
+        "HCl and H₂"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=21"
+    },
+    {
+      "question": "In a polar dielectric, what tends to disrupt the alignment of dipoles with the field?",
+      "choices": [
+        "Dipole potential energy",
+        "The external field",
+        "Electric susceptibility",
+        "Thermal energy"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=22"
+    },
+    {
+      "question": "The polarisation P of a dielectric is its:",
+      "choices": [
+        "Charge per unit area",
+        "Dipole moment per molecule",
+        "Dipole moment per unit volume",
+        "Field per unit charge"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=22"
+    },
+    {
+      "question": "In P = ε₀χₑE, the constant χₑ is called the:",
+      "choices": [
+        "Dielectric constant",
+        "Electric susceptibility",
+        "Permittivity of vacuum",
+        "Dielectric strength"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=22"
+    },
+    {
+      "question": "A capacitor is a system of:",
+      "choices": [
+        "Two insulators separated by a conductor",
+        "A single dielectric slab",
+        "Two dipoles in a field",
+        "Two conductors separated by an insulator"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=23"
+    },
+    {
+      "question": "The SI unit of capacitance, 1 farad, equals:",
+      "choices": [
+        "1 coulomb per volt",
+        "1 volt per coulomb",
+        "1 joule per coulomb",
+        "1 coulomb per metre"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=24"
+    },
+    {
+      "question": "The capacitance of a capacitor depends on:",
+      "choices": [
+        "The charge Q on it",
+        "Its geometry and the dielectric",
+        "The potential difference V",
+        "The battery that charges it"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=24"
+    },
+    {
+      "question": "Outward bending of field lines at the edges of capacitor plates is called:",
+      "choices": [
+        "Polarisation",
+        "Electrostatic shielding",
+        "Fringing of the field",
+        "Dielectric breakdown"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=25"
+    },
+    {
+      "question": "Capacitance of a parallel plate capacitor with vacuum between its plates:",
+      "choices": [
+        "ε₀d/A",
+        "ε₀A/d",
+        "A/(ε₀d)",
+        "ε₀Ad"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=33"
+    },
+    {
+      "question": "Fully filling a capacitor with a dielectric of constant K changes C₀ to:",
+      "choices": [
+        "C₀/K",
+        "K²C₀",
+        "C₀ (no change)",
+        "KC₀"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=26"
+    },
+    {
+      "question": "The product ε₀K is called the:",
+      "choices": [
+        "Permittivity of the medium",
+        "Dielectric strength",
+        "Electric susceptibility",
+        "Polarisation"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=26"
+    },
+    {
+      "question": "In a series combination, which quantity is the same for each capacitor?",
+      "choices": [
+        "Potential difference",
+        "Capacitance",
+        "Charge",
+        "Stored energy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=27"
+    },
+    {
+      "question": "Effective capacitance C of C₁ and C₂ in series is given by:",
+      "choices": [
+        "1/C = 1/C₁ + 1/C₂",
+        "C = C₁ + C₂",
+        "C = C₁C₂",
+        "1/C = C₁ + C₂"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=28"
+    },
+    {
+      "question": "Energy stored in a capacitor C charged to a potential difference V is:",
+      "choices": [
+        "CV²",
+        "½CV",
+        "½CV²",
+        "½C²V"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=34"
+    },
+    {
+      "question": "Energy density of an electric field E in vacuum is:",
+      "choices": [
+        "ε₀E²",
+        "½ε₀E",
+        "2ε₀E²",
+        "½ε₀E²"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=31"
+    },
+    {
+      "question": "The potential due to a charge q at its own location is:",
+      "choices": [
+        "Zero",
+        "Not defined (infinite)",
+        "Equal to that at infinity",
+        "Negative"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph102.pdf#page=34"
+    }
+  ]
+}

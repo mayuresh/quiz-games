@@ -1,0 +1,266 @@
+{
+  "id": "AAA-0011",
+  "title": "Electromagnetic Waves",
+  "subtitle": "NCERT Class 12 Physics · Chapter 8",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph108.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Maxwell found an inconsistency in which law while studying a charging capacitor?",
+      "choices": [
+        "Gauss's law for magnetism",
+        "Faraday's law of induction",
+        "Ampere's circuital law",
+        "Lorentz force formula"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=1"
+    },
+    {
+      "question": "Displacement current arises from what?",
+      "choices": [
+        "A time-varying electric field",
+        "Charges flowing in a conductor",
+        "A steady magnetic field",
+        "Magnetic monopoles"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"
+    },
+    {
+      "question": "Between the plates of a charging capacitor, which current is present?",
+      "choices": [
+        "Only conduction current",
+        "Both, in equal amounts",
+        "Neither current",
+        "Only displacement current"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=4"
+    },
+    {
+      "question": "Why are the laws of electricity and magnetism still not perfectly symmetrical?",
+      "choices": [
+        "Displacement current is always zero",
+        "No magnetic monopoles are known",
+        "Electric fields never change in time",
+        "EM waves need a material medium"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=4"
+    },
+    {
+      "question": "Which of these radiates electromagnetic waves?",
+      "choices": [
+        "A stationary charge",
+        "An accelerated charge",
+        "A charge in uniform motion",
+        "A steady current"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"
+    },
+    {
+      "question": "A charge oscillates with frequency ν. What is the frequency of the EM wave it produces?",
+      "choices": [
+        "2ν",
+        "ν/2",
+        "Zero",
+        "ν"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"
+    },
+    {
+      "question": "Why couldn't an ac circuit oscillating at yellow-light frequency test Maxwell's prediction?",
+      "choices": [
+        "Circuits can't reach such frequencies",
+        "Light needs a material medium",
+        "Accelerated charges do not radiate",
+        "Yellow light has no magnetic field"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"
+    },
+    {
+      "question": "Who first produced and detected EM waves in the laboratory, in 1887?",
+      "choices": [
+        "James Clerk Maxwell",
+        "Guglielmo Marconi",
+        "Heinrich Hertz",
+        "Jagdish Chandra Bose"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"
+    },
+    {
+      "question": "Jagdish Chandra Bose produced EM waves of which wavelength range?",
+      "choices": [
+        "700 nm to 400 nm",
+        "A few metres",
+        "10 nm to 10⁻⁴ nm",
+        "25 mm to 5 mm"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=6"
+    },
+    {
+      "question": "Whose experiment marks the beginning of communication using EM waves?",
+      "choices": [
+        "Guglielmo Marconi",
+        "Heinrich Hertz",
+        "Jagdish Chandra Bose",
+        "James Clerk Maxwell"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=6"
+    },
+    {
+      "question": "In an EM wave, how are E and B oriented?",
+      "choices": [
+        "Parallel to each other",
+        "Perpendicular to each other and to travel",
+        "Both along the direction of travel",
+        "E along travel, B perpendicular to it"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"
+    },
+    {
+      "question": "Which expression gives the speed of EM waves in vacuum?",
+      "choices": [
+        "c = √(μ₀ε₀)",
+        "c = 1/(μ₀ε₀)",
+        "c = 1/√(μ₀ε₀)",
+        "c = √(μ₀/ε₀)"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"
+    },
+    {
+      "question": "How are the field amplitudes E₀ and B₀ of an EM wave related?",
+      "choices": [
+        "B₀ = E₀·c",
+        "B₀ = E₀/c",
+        "B₀ = c/E₀",
+        "B₀ = E₀"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"
+    },
+    {
+      "question": "How do EM waves differ from the other waves studied before?",
+      "choices": [
+        "No material medium vibrates",
+        "They cannot carry energy",
+        "Their speed depends on wavelength",
+        "They travel only through glass"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=7"
+    },
+    {
+      "question": "The well-known constant speed of EM waves in vacuum is used to define a standard of what?",
+      "choices": [
+        "Mass",
+        "Charge",
+        "Temperature",
+        "Length"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=7"
+    },
+    {
+      "question": "The FM radio band extends over which range?",
+      "choices": [
+        "530 kHz to 1710 kHz",
+        "54 MHz to 890 MHz",
+        "88 MHz to 108 MHz",
+        "500 kHz to 1000 MHz"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=9"
+    },
+    {
+      "question": "A microwave oven's frequency is chosen to match the resonant frequency of which molecules?",
+      "choices": [
+        "Water",
+        "Carbon dioxide",
+        "Ammonia",
+        "Ozone"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=9"
+    },
+    {
+      "question": "Which waves are sometimes called heat waves?",
+      "choices": [
+        "Microwaves",
+        "Infrared waves",
+        "Ultraviolet rays",
+        "Gamma rays"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"
+    },
+    {
+      "question": "Visible light spans roughly which wavelength range?",
+      "choices": [
+        "400 nm to 0.6 nm",
+        "25 mm to 5 mm",
+        "10 nm to 10⁻⁴ nm",
+        "700 nm to 400 nm"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"
+    },
+    {
+      "question": "Why can't you get sunburnt through a glass window?",
+      "choices": [
+        "Glass absorbs infrared",
+        "Glass blocks only X-rays",
+        "Ordinary glass absorbs UV",
+        "Glass reflects visible light"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"
+    },
+    {
+      "question": "A common way to generate X-rays is to:",
+      "choices": [
+        "Hit a metal target with fast electrons",
+        "Heat a body until it glows",
+        "Use a klystron or magnetron",
+        "Run current in conducting wires"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=11"
+    },
+    {
+      "question": "Gamma rays are emitted by:",
+      "choices": [
+        "Hot bodies and molecules",
+        "Klystrons and Gunn diodes",
+        "Radioactive nuclei",
+        "Welding arcs"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=11"
+    },
+    {
+      "question": "What is the basic difference between types of EM waves?",
+      "choices": [
+        "Speed in vacuum",
+        "Wavelength or frequency",
+        "Angle between E and B",
+        "Need for a medium"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph108.pdf#page=13"
+    }
+  ]
+}
