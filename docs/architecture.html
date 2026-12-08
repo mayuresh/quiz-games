@@ -22,8 +22,7 @@
   <h1>Architecture</h1>
   <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
 
-  <p><strong>Status:</strong> content module built; renderer quiz page and preview built; video capture
-     (<code>render.py</code>, sounds, ffmpeg) planned. Update this page as components are built.</p>
+  <p><strong>Status:</strong> content module built; renderer built: quiz page, preview, and rendering to MP4 with sound. Update this page as components are built.</p>
 
   <h2>Overview</h2>
   <p>One repository, two modules. <strong>Content</strong> produces reviewed quiz data;
@@ -34,13 +33,15 @@
                                           ▼
      preview.py ──▶ your browser (play / scrub)          server.py: http://127.0.0.1 (local only)
                                           │
-            render.py (Python) ──loads──▶ web page (timeline.js + quiz.js, headless Chromium)
-                │   ▲                        │ Quiz.renderFrame(t)
-                │   └── Quiz.duration, Quiz.events (tick/reveal times)
-                │ screenshot each frame (e.g. 30 fps)
+            render.py (Python) ──asks──▶ web page: Quiz.duration, Quiz.events (tick/reveal times)
+                │
+                │ splits the frames into N chunks (default 4)
+                ├──▶ worker 1: headless Chromium ─ Quiz.renderFrame(t), JPEG ─▶ ffmpeg ─▶ chunk 1 (H.264)
+                ├──▶ worker 2: ...                                                  ─▶ chunk 2
+                └──▶ worker N: ...                                                  ─▶ chunk N
                 ▼
-          PNG frames + synthesized tick/reveal audio ──ffmpeg──▶ output/&lt;quiz&gt;-horizontal.mp4
-                                                                  output/&lt;quiz&gt;-vertical.mp4
+          chunks joined (no re-encode) + audio.py tick/reveal track ──ffmpeg──▶ output/&lt;ID&gt;/&lt;ID&gt;-horizontal.mp4
+                                                                                output/&lt;ID&gt;/&lt;ID&gt;-vertical.mp4
 </pre>
 
   <h2>Components</h2>
@@ -58,8 +59,8 @@
     <tr><td>Fonts <em>(built)</em></td><td><code>renderer/web/fonts/</code></td><td>—</td><td>Montserrat for all text, plus Noto Sans as a fallback for characters Montserrat lacks (Greek letters, some superscripts). Both SIL Open Font License, licence files alongside, bundled so frames look identical on every machine.</td></tr>
     <tr><td>Local server <em>(built)</em></td><td><code>renderer/server.py</code></td><td>Python</td><td>Serves the project folder on <code>127.0.0.1</code> at a random port, because fonts and quiz JSON don't load reliably from <code>file://</code>. Used by preview, renderer and tests.</td></tr>
     <tr><td>Preview command <em>(built)</em></td><td><code>renderer/preview.py</code></td><td>Python</td><td>Validates a quiz, then opens it in your browser with the preview controls.</td></tr>
-    <tr><td>Renderer script</td><td><code>renderer/render.py</code></td><td>Python</td><td>Loads the page with Playwright at the chosen viewport, steps time frame-by-frame, screenshots each frame, builds audio track, calls ffmpeg.</td></tr>
-    <tr><td>Sounds</td><td><code>renderer/web/sounds/</code></td><td>Python-generated WAV</td><td>Tick and reveal tones synthesized with the standard-library <code>wave</code> module.</td></tr>
+    <tr><td>Renderer script <em>(built)</em></td><td><code>renderer/render.py</code></td><td>Python</td><td>Validates the quiz, splits its frames into contiguous chunks and runs one worker process per chunk. Each worker has its own headless Chromium, draws each frame with <code>Quiz.renderFrame(t)</code>, captures it as a JPEG (Chrome DevTools, fast mode) and pipes it into its own ffmpeg. The chunks are joined without re-encoding and the sound track is added. Colours are converted from Chrome's full-range BT.601 to TV-range BT.709 with accurate rounding, so the video matches the page. Writes under a temporary name and renames on success. All browser work runs in worker processes.</td></tr>
+    <tr><td>Sounds <em>(built)</em></td><td><code>renderer/audio.py</code></td><td>Python</td><td>Synthesizes the tick and reveal sting with the standard library and mixes them at the page's <code>Quiz.events</code> times into a WAV exactly as long as the video. Swap <code>tick()</code>/<code>sting()</code> for real recordings later.</td></tr>
     <tr><td>Output</td><td><code>renderer/output/</code></td><td>MP4</td><td>Rendered videos. Ignored by git.</td></tr>
     <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator and ID tests; every quiz in <code>content/quizzes/</code> is valid and the index agrees with the folders; quiz page timing, reveal, timer, text fitting in both orientations, frame determinism, and preview controls (via headless Chromium). Planned: capture/audio pipeline checks.</td></tr>
     <tr><td>Python environment</td><td><code>.venv/</code>, <code>requirements.txt</code>, <code>pytest.ini</code></td><td>—</td><td>Project-private Python packages (not in git); pinned minimum versions; test configuration.</td></tr>

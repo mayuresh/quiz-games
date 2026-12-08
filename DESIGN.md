@@ -1,6 +1,6 @@
 # Quiz Video Generator — Design
 
-Status: content module complete (tooling, quiz IDs, first quiz AAA-0001). Renderer quiz page built and previewable in the browser (#11); video capture (`render.py`, audio, ffmpeg) not started.
+Status: content module complete (tooling, quiz IDs, first quiz AAA-0001). Renderer quiz page built and previewable in the browser (#11); rendering to MP4 with sound built (#25): `render.py <ID>`.
 
 ## Concept
 Automated pipeline that turns a topic into a quiz video: question → 4 choices → countdown timer → answer reveal. One video = a full quiz (multiple questions back-to-back), not one video per question.
@@ -88,7 +88,9 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 
 ## Module 2 — Video renderer
 - **Page**: plain HTML/CSS/JS, no framework. A `renderFrame(t)` function drives every visual (question/choices fade-in, timer ring countdown, answer reveal highlight) purely from a time value — not real wall-clock — so capture is deterministic.
-- **Capture**: Python + Playwright (`render.py`) loads the page, steps `t` frame-by-frame (e.g. 30fps), screenshots each frame; **ffmpeg** assembles the PNG sequence + audio into an MP4. Frame-stepping avoids flaky real-time recording and keeps audio perfectly in sync.
+- **Capture**: Python + Playwright (`render.py`) steps `t` frame-by-frame at 30 fps and captures each frame; **ffmpeg** encodes the frames and adds the audio. Frame-stepping avoids flaky real-time recording and keeps audio perfectly in sync.
+- **Speed (#25)**: one browser captured about 12 frames/s, so a 2.5-minute video took minutes. Frames are order-independent, so `render.py` splits them into contiguous chunks, one per worker process, each with its own browser and its own ffmpeg; the chunks are joined with `-c copy`. Frames are captured as JPEG q95 via CDP `Page.captureScreenshot` with `optimizeForSpeed` (visually lossless before H.264). Measured on the owner's laptop (i7-1255U), 42 s video: 1 worker 106 s, 2 → 53 s, 4 → 30–40 s, 6 → 31 s, 8 → 33 s; default 4. Rejected for now: capturing only the changing region (fragile coupling to layout), drawing frames in Python (would duplicate the page and lose preview = video).
+- **Colour (#25)**: Chrome JPEGs are full-range BT.601; the video is converted to TV-range BT.709 with `accurate_rnd` (without it the picture is ~3 levels darker) and tagged BT.709. A test decodes frames at the chunk join and compares them with the page.
 - **Timeline ownership**: `timeline.js` owns all scene timing. The page exposes `Quiz.duration` and `Quiz.events` (tick/reveal times for audio), which `render.py` reads via Playwright, so timing logic lives in one place (JavaScript) and Python never duplicates it.
 - **Page API** (`window.Quiz`): `load(quiz, orientation)` → `{duration, events}`; `renderFrame(t)`; `whenReady()` (resolves once the `?quiz=` file, font and images are loaded). The page is served over a local http server (`renderer/server.py`) because fonts/JSON don't load reliably from `file://`.
 - **Determinism rules**: no wall clock, no CSS transitions/animations; `renderFrame(t)` sets every visual property on every call. Text sizes are fitted once per question at load (largest size that fits, shrinking for long text), never per frame. Tested by drawing frames forwards and backwards and comparing screenshots (≤2/255 tolerance for Chromium anti-aliasing noise).
@@ -136,6 +138,6 @@ None.
 
 ## Next steps
 1. ~~Scaffold `renderer/web` (index.html/quiz.js/style.css) with a static sample question, frame-driven animation.~~ Done: quiz page + preview (#11).
-2. Build `renderer/render.py`: capture frames, synthesize tick/reveal sounds, assemble MP4 with ffmpeg (needs ffmpeg installed).
+2. ~~Build `renderer/render.py`: capture frames, synthesize tick/reveal sounds, assemble MP4 with ffmpeg.~~ Done (#25); first video: `AAA-0003` (#26).
 3. ~~Generate a first real quiz content file via Module 1 workflow to use as test data.~~ Done: `AAA-0001` (#8; moved into the ID system in #13).
 4. Render first test video in both orientations, review, iterate on style.
