@@ -63,6 +63,11 @@
     <tr><td>Renderer script <em>(built)</em></td><td><code>renderer/render.py</code></td><td>Python</td><td>Validates the quiz, splits its frames into contiguous chunks and runs one worker process per chunk. Each worker has its own headless Chromium, draws each frame with <code>Quiz.renderFrame(t)</code>, captures it as a JPEG (Chrome DevTools, fast mode) and pipes it into its own ffmpeg. The chunks are joined without re-encoding and the sound track is added. Colours are converted from Chrome's full-range BT.601 to TV-range BT.709 with accurate rounding, so the video matches the page. Writes under a temporary name and renames on success. All browser work runs in worker processes.</td></tr>
     <tr><td>Sounds <em>(built)</em></td><td><code>renderer/audio.py</code></td><td>Python</td><td>Synthesizes the tick and reveal sting with the standard library and mixes them at the page's <code>Quiz.events</code> times into a WAV exactly as long as the video. Swap <code>tick()</code>/<code>sting()</code> for real recordings later.</td></tr>
     <tr><td>Output</td><td><code>renderer/output/</code></td><td>MP4</td><td>Rendered videos. Ignored by git.</td></tr>
+    <tr><td>Publisher command <em>(built, #35)</em></td><td><code>publisher/upload.py</code></td><td>Python</td><td>Module 3. <code>upload</code> checks every quiz first (rendered, valid, reviewed), then uploads each video, logs it and adds it to the playlist; <code>adopt</code> records videos uploaded by hand; <code>playlists</code> and <code>status</code> report. Never uploads a quiz that is already in the log.</td></tr>
+    <tr><td>Video metadata <em>(built, #35)</em></td><td><code>publisher/metadata.py</code></td><td>Python</td><td>Title, description, tags and settings (public, not made for kids, Education) as pure functions of <code>quiz.json</code>.</td></tr>
+    <tr><td>YouTube calls <em>(built, #35)</em></td><td><code>publisher/youtube.py</code></td><td>Python</td><td>OAuth sign-in (installed-app flow) and the YouTube Data API v3 calls: list playlists and their videos, create a playlist, resumable upload with retries, add to playlist. Every function takes the API client as an argument, so tests use a fake.</td></tr>
+    <tr><td>Upload log <em>(built, #35)</em></td><td><code>publisher/uploads.csv</code></td><td>CSV</td><td>One row per video on YouTube: quiz ID, orientation, video ID, playlist ID, date, how (uploaded/adopted), file hash. Kept in git.</td></tr>
+    <tr><td>Secrets</td><td><code>secrets/</code> (git-ignored)</td><td>JSON</td><td>The Google OAuth client file and the remembered sign-in. Never committed; locations can be changed with <code>YOUTUBE_CLIENT_SECRET</code> / <code>YOUTUBE_TOKEN</code>.</td></tr>
     <tr><td>Tests</td><td><code>tests/</code> (mirrors source folders)</td><td>Python (pytest)</td><td>Built: validator and ID tests; every quiz in <code>content/quizzes/</code> is valid and the index agrees with the folders; quiz page timing, reveal, timer, text fitting in both orientations, frame determinism, and preview controls (via headless Chromium). Planned: capture/audio pipeline checks.</td></tr>
     <tr><td>Python environment</td><td><code>.venv/</code>, <code>requirements.txt</code>, <code>pytest.ini</code></td><td>—</td><td>Project-private Python packages (not in git); pinned minimum versions; test configuration.</td></tr>
   </table>
@@ -85,6 +90,7 @@
     <tr><td>ffmpeg</td><td>Assembling frames and audio into MP4</td></tr>
     <tr><td>jsonschema</td><td>Validating quiz files</td></tr>
     <tr><td>pytest</td><td>Tests</td></tr>
+    <tr><td>google-api-python-client, google-auth-oauthlib</td><td>YouTube Data API v3 and the Google sign-in, for the publisher</td></tr>
   </table>
 </body>
 </html>

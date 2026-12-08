@@ -19,6 +19,7 @@ with sound built (`renderer/render.py`, `renderer/audio.py`): a video takes roug
 |---|---|---|
 | Content | `content/` | Quiz Q&A data as JSON (one file per quiz), validated by `content/schema.json`. Drafted with Claude's help, then hand-reviewed by the user. |
 | Renderer | `renderer/` | HTML/CSS/JS quiz page driven by a virtual clock (`renderFrame(t)`), captured frame-by-frame by `render.py` (Playwright for Python) and assembled to MP4 with ffmpeg. |
+| Publisher | `publisher/` | Uploads rendered videos to the owner's YouTube channel and playlist (YouTube Data API v3); `publisher/uploads.csv` records every video so none is uploaded twice. |
 
 ## Technology stack
 - Pipeline and tooling: **Python** (owner's strongest language — keep all non-browser code in Python)
@@ -54,6 +55,11 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
              → `renderer/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
+
+- Publish:   `.\.venv\Scripts\python.exe publisher\upload.py upload --playlist "<title or id>" <ID>... [--dry-run]`
+             (also `playlists`, `status`, and `adopt ... [--yes]` for videos uploaded by hand). Needs the one-time
+             Google setup in the runbook; secrets in git-ignored `secrets/`. Uploading is public and outward-facing:
+             Claude runs it only when the owner asks, after showing a `--dry-run`. Commit `publisher/uploads.csv` after.
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)

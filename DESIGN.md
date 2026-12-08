@@ -134,6 +134,8 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 24. A quiz can be restricted to named documents (e.g. one textbook chapter) with `allowedSources`; the validator enforces it by exact document match. (Issue #19)
 25. Titles stay short (warning over 40 characters); context such as book/chapter goes in an optional `subtitle` on the intro card (warning over 50). Warnings, not errors, since longer text still renders. (Issue #23)
 
+26. Module 3, `publisher/`: uploads rendered videos to the owner's YouTube channel (public, not made for kids, Education) and adds them to a playlist. `publisher/uploads.csv` (in git) records every video so none is uploaded twice; videos uploaded by hand are "adopted" into the log after the owner confirms the matches. OAuth secrets live in git-ignored `secrets/`. (Issue #35)
+
 ## Open items
 None.
 

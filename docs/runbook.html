@@ -147,6 +147,46 @@
   <p>Size, position and opacity: <code>--logo-size</code> and <code>--logo-margin</code> in <code>renderer/web/style.css</code>,
      <code>LOGO_OPACITY</code> in <code>renderer/web/quiz.js</code>.</p>
 
+  <h2>Publishing to YouTube</h2>
+  <p>The publisher uploads rendered videos to your channel (public, not made for kids, category Education),
+     adds them to a playlist and records each one in <code>publisher/uploads.csv</code>.
+     That log is kept in git and is what stops a video being uploaded twice: a quiz already in it is always skipped.</p>
+
+  <h3>One-time setup</h3>
+  <ol>
+    <li>Install the packages: <code>.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code>.</li>
+    <li>Open <a href="https://console.cloud.google.com/">Google Cloud Console</a>, signed in as the Google account that owns the channel,
+        and create a project (any name, e.g. <em>Quiz Quest publisher</em>).</li>
+    <li>APIs &amp; Services → Library → <strong>YouTube Data API v3</strong> → Enable.</li>
+    <li>Google Auth Platform (the OAuth consent screen) → Get started: app name, your email, audience <strong>External</strong>.
+        Then Audience → Test users → add your own Google account.</li>
+    <li>Clients → Create client → application type <strong>Desktop app</strong> → Create → download the JSON file.
+        Save it as <code>secrets\youtube-client-secret.json</code> in the project folder.
+        <code>secrets/</code> is ignored by git: never commit this file or share it.</li>
+    <li>Sign in: <code>.\.venv\Scripts\python.exe publisher\upload.py playlists</code>. The browser opens; choose the account
+        (and the channel, if it asks), accept the "Google hasn't verified this app" warning (it is your own app), and allow access.
+        The sign-in is remembered in <code>secrets\youtube-token.json</code>. The command then lists your playlists with their IDs.</li>
+  </ol>
+  <p>To keep the files elsewhere, set <code>YOUTUBE_CLIENT_SECRET</code> and <code>YOUTUBE_TOKEN</code> (see <code>.env.example</code>).</p>
+
+  <h3>Everyday use</h3>
+  <ol>
+    <li>See what is rendered and what is online: <code>.\.venv\Scripts\python.exe publisher\upload.py status</code></li>
+    <li>Check the title and description first: <code>... publisher\upload.py upload --playlist "&lt;title or id&gt;" &lt;ID&gt; ... --dry-run</code></li>
+    <li>Upload: the same command without <code>--dry-run</code>. Each video's link is printed as it finishes.
+        Add <code>--create-playlist</code> if the playlist does not exist yet.</li>
+    <li>Commit <code>publisher/uploads.csv</code> so the record is backed up.</li>
+  </ol>
+  <p>Nothing is uploaded if any quiz in the list has a problem (not rendered, not valid, or its README still says
+     "Not yet reviewed by the owner"). Review the answers first, or pass <code>--allow-unreviewed</code> deliberately.</p>
+  <p><strong>Videos you uploaded by hand:</strong> record them instead of uploading again with
+     <code>... publisher\upload.py adopt --playlist "&lt;title or id&gt;" &lt;ID&gt; ...</code>.
+     It matches playlist videos to quizzes by title, or by chapter number in the subtitle, shows the pairs, and writes
+     nothing until you run it again with <code>--yes</code>. Any unmatched or ambiguous quiz stops it.</p>
+  <p><strong>Limits:</strong> YouTube allows about 100 uploads a day per project by default, and each playlist addition
+     uses part of a separate daily allowance (about 200 a day). Uploads resume after a network hiccup; if a run stops
+     part-way, run it again: finished videos are in the log and are skipped.</p>
+
   <h2>Running tests</h2>
   <p><code>.\.venv\Scripts\python.exe -m pytest</code> from the project folder. Run before merging any change.
      This also validates every quiz in <code>content/quizzes/</code> and checks <code>quiz-index.csv</code> against the folders,
@@ -159,6 +199,9 @@
     <tr><td>Validator says <code>not valid JSON</code></td><td>Usually a missing or extra comma, or a missing quote, near the line it names. Check the line just before it too.</td></tr>
     <tr><td><code>ffmpeg not found</code></td><td>Install it (<code>winget install Gyan.FFmpeg</code>) and open a new terminal, or set <code>FFMPEG</code> to the full path of <code>ffmpeg.exe</code>.</td></tr>
     <tr><td>Render fails with <code>Quiz is not defined</code></td><td>A browser could not load the page's scripts. Try fewer workers (<code>--workers 2</code>) and report it as a bug.</td></tr>
+    <tr><td>Publisher: <code>No OAuth client file</code></td><td>Do the one-time setup under "Publishing to YouTube"; the file must be at <code>secrets\youtube-client-secret.json</code>.</td></tr>
+    <tr><td>Publisher: <code>invalid_grant</code> or "token has been expired or revoked"</td><td>While the Google app is in testing, sign-ins last about 7 days. Delete <code>secrets\youtube-token.json</code> and run <code>publisher\upload.py playlists</code> to sign in again.</td></tr>
+    <tr><td>Publisher: uploaded video is stuck as private</td><td>YouTube can lock videos uploaded through an unverified Google Cloud project to private. Check YouTube Studio; if so, the project needs Google's API audit (or publish those videos by hand in Studio).</td></tr>
     <tr><td>Playwright says the browser is missing (<code>Executable doesn't exist</code>)</td><td>Run <code>.\.venv\Scripts\python.exe -m playwright install chromium</code>.</td></tr>
     <tr><td>Preview shows a red "Could not load quiz" message</td><td>The quiz file path is wrong or the file was moved. Quizzes must be inside the project folder.</td></tr>
     <tr><td>Preview says the quiz is not valid</td><td>Run the validator on it (see "Creating a quiz") and fix the problems it lists.</td></tr>

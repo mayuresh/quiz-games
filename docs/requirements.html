@@ -59,6 +59,17 @@
     <tr><td>V10</td><td>Every video carries the Quiz Quest logo: large on the intro and outro cards, and as a small, slightly transparent watermark in the bottom-right corner during the questions, never overlapping the question, answers, counter or timer. <em>(built, #29)</em></td></tr>
   </table>
 
+  <h2>Publishing (Module 3)</h2>
+  <table>
+    <tr><th>ID</th><th>Requirement</th></tr>
+    <tr><td>P1</td><td>Rendered videos are uploaded to the owner's YouTube channel and added to a named playlist, which can be created if missing. <em>(built, #35)</em></td></tr>
+    <tr><td>P2</td><td>Uploaded videos are public, not made for kids, category Education, with title, description (question count, countdown, allowed sources) and tags generated from the quiz. <em>(built, #35)</em></td></tr>
+    <tr><td>P3</td><td>A video is never uploaded twice: every upload is recorded in <code>publisher/uploads.csv</code> (in git) and quizzes already recorded are skipped. <em>(built, #35)</em></td></tr>
+    <tr><td>P4</td><td>Videos uploaded by hand can be recorded ("adopted") without uploading them again, only after the owner has seen and confirmed the matches. <em>(built, #35)</em></td></tr>
+    <tr><td>P5</td><td>Nothing is uploaded if any quiz in the request is not rendered, not valid, or not yet reviewed by the owner (unless explicitly allowed). <em>(built, #35)</em></td></tr>
+    <tr><td>P6</td><td>Google credentials are never stored in git. <em>(built, #35)</em></td></tr>
+  </table>
+
   <h2>Non-functional</h2>
   <ul>
     <li>All tooling outside the browser page is Python, so the owner can maintain it.</li>
@@ -72,7 +83,7 @@
     <li>Background music</li>
     <li>Finding/sourcing images for questions (copyright to be discussed first)</li>
     <li>A <code>/make-quiz</code> command — the research workflow is manual for now</li>
-    <li>Publishing/uploading videos</li>
+    <li>Custom thumbnails and scheduled publishing on YouTube</li>
   </ul>
 </body>
 </html>
