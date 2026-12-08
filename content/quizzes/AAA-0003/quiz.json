@@ -1,0 +1,35 @@
+{
+  "id": "AAA-0003",
+  "title": "Bollywood Movies of the 2000s",
+  "settings": { "countdownSeconds": 5 },
+  "questions": [
+    {
+      "question": "Which 2001 film marked Farhan Akhtar's debut as a director?",
+      "image": null,
+      "choices": ["Lakshya", "Dil Chahta Hai", "Don", "Rock On!!"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Dil_Chahta_Hai"
+    },
+    {
+      "question": "Who directed Lagaan (2001)?",
+      "image": null,
+      "choices": ["Ashutosh Gowariker", "Rajkumar Hirani", "Rakeysh Omprakash Mehra", "Farhan Akhtar"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Lagaan"
+    },
+    {
+      "question": "In Taare Zameen Par (2007), which learning difficulty does Ishaan have?",
+      "image": null,
+      "choices": ["ADHD", "Autism", "Stammering", "Dyslexia"],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Taare_Zameen_Par"
+    },
+    {
+      "question": "In 3 Idiots (2009), what nickname do the students give the college director?",
+      "image": null,
+      "choices": ["Chatur", "Millimeter", "Virus", "Rancho"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/3_Idiots"
+    }
+  ]
+}
