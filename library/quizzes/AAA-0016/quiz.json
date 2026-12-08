@@ -1,0 +1,376 @@
+{
+  "id": "AAA-0016",
+  "title": "Biomolecules",
+  "subtitle": "NCERT Class 12 Chemistry · Unit 10",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lech205.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Which compound fits the carbohydrate general formula but is NOT a carbohydrate?",
+      "choices": [
+        "Acetic acid",
+        "Glucose",
+        "Rhamnose",
+        "Starch"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=1"
+    },
+    {
+      "question": "On hydrolysis, an oligosaccharide yields how many monosaccharide units?",
+      "choices": [
+        "Only one",
+        "Exactly twenty",
+        "Two to ten",
+        "More than a hundred"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=2"
+    },
+    {
+      "question": "What does hydrolysis of maltose give?",
+      "choices": [
+        "Glucose and fructose",
+        "Glucose and galactose",
+        "Two glucose molecules",
+        "Two fructose molecules"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=2"
+    },
+    {
+      "question": "According to the book, which monosaccharides are reducing sugars?",
+      "choices": [
+        "Only aldoses",
+        "Only ketoses",
+        "Only pentoses",
+        "All, aldoses and ketoses alike"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=2"
+    },
+    {
+      "question": "Glucose is also known by which other name?",
+      "choices": [
+        "Cane sugar",
+        "Milk sugar",
+        "Dextrose",
+        "Rhamnose"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=3"
+    },
+    {
+      "question": "Prolonged heating of glucose with HI gives which compound?",
+      "choices": [
+        "n-Hexane",
+        "Gluconic acid",
+        "Saccharic acid",
+        "Glucose pentaacetate"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=3"
+    },
+    {
+      "question": "In the name D(+)-glucose, what does the ‘(+)’ indicate?",
+      "choices": [
+        "It is dextrorotatory",
+        "It has D-configuration",
+        "It is laevorotatory",
+        "It has five –OH groups"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=4"
+    },
+    {
+      "question": "Despite having an aldehyde group, glucose fails to give which test?",
+      "choices": [
+        "Reducing Fehling’s solution",
+        "Schiff’s test",
+        "Oxime formation with hydroxylamine",
+        "Oxidation by bromine water"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=5"
+    },
+    {
+      "question": "The α- and β-forms of glucose, differing only at C1, are called what?",
+      "choices": [
+        "Enantiomers",
+        "Furanoses",
+        "Zwitter ions",
+        "Anomers"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=6"
+    },
+    {
+      "question": "What is the link between two monosaccharide units through an oxygen atom called?",
+      "choices": [
+        "Peptide linkage",
+        "Phosphodiester linkage",
+        "Disulphide linkage",
+        "Glycosidic linkage"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=7"
+    },
+    {
+      "question": "Which of these is a non-reducing sugar?",
+      "choices": [
+        "Sucrose",
+        "Maltose",
+        "Lactose",
+        "Glucose"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=7"
+    },
+    {
+      "question": "Why is hydrolysed sucrose called invert sugar?",
+      "choices": [
+        "It yields only glucose",
+        "Its sign of rotation flips from + to –",
+        "It changes into starch",
+        "It becomes a non-reducing sugar"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=7"
+    },
+    {
+      "question": "Lactose (milk sugar) is made of glucose and which other sugar?",
+      "choices": [
+        "Fructose",
+        "Ribose",
+        "Rhamnose",
+        "Galactose"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=8"
+    },
+    {
+      "question": "Which polysaccharide is a predominant constituent of plant cell walls?",
+      "choices": [
+        "Starch",
+        "Glycogen",
+        "Cellulose",
+        "Amylopectin"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=9"
+    },
+    {
+      "question": "Which carbohydrate is also known as ‘animal starch’?",
+      "choices": [
+        "Glycogen",
+        "Cellulose",
+        "Amylose",
+        "Lactose"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=9"
+    },
+    {
+      "question": "Glycine gets its name from a Greek word meaning what?",
+      "choices": [
+        "Cheese",
+        "Sugar",
+        "Sweet",
+        "Primary"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=10"
+    },
+    {
+      "question": "An amino acid with more carboxyl groups than amino groups is classed as what?",
+      "choices": [
+        "Basic",
+        "Neutral",
+        "Acidic",
+        "Essential"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=11"
+    },
+    {
+      "question": "What makes an amino acid ‘essential’?",
+      "choices": [
+        "It has more amino than carboxyl groups",
+        "Body can’t make it; diet must supply it",
+        "It is optically inactive",
+        "The body synthesises it readily"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=11"
+    },
+    {
+      "question": "In aqueous solution, an amino acid forms a dipolar ion called what?",
+      "choices": [
+        "Zwitter ion",
+        "Anomer",
+        "Nucleoside",
+        "Hemiacetal"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=12"
+    },
+    {
+      "question": "Chemically, a peptide linkage is which kind of bond?",
+      "choices": [
+        "A glycosidic linkage",
+        "A phosphodiester linkage",
+        "A hemiacetal",
+        "An amide (–CO–NH–)"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=12"
+    },
+    {
+      "question": "What is the primary structure of a protein?",
+      "choices": [
+        "Its sequence of amino acids",
+        "Its α-helix or β-pleated sheet",
+        "Arrangement of its sub-units",
+        "Overall folding of its chains"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=13"
+    },
+    {
+      "question": "A protein in a living system with a unique 3-D structure and activity is called what?",
+      "choices": [
+        "Denatured protein",
+        "Native protein",
+        "Dipeptide",
+        "Zwitter ion"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=14"
+    },
+    {
+      "question": "During denaturation, which level of protein structure stays intact?",
+      "choices": [
+        "Secondary",
+        "Primary",
+        "Tertiary",
+        "Both secondary and tertiary"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=15"
+    },
+    {
+      "question": "Almost all enzymes belong to which class of biomolecule?",
+      "choices": [
+        "Fibrous proteins",
+        "Polysaccharides",
+        "Globular proteins",
+        "Nucleic acids"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=15"
+    },
+    {
+      "question": "What is the enzyme that hydrolyses maltose into glucose called?",
+      "choices": [
+        "Maltase",
+        "Sucrase",
+        "Oxidoreductase",
+        "Glucagon"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=15"
+    },
+    {
+      "question": "Which set contains only fat-soluble vitamins?",
+      "choices": [
+        "B₁, B₂, B₆ and B₁₂",
+        "A, D, E and K",
+        "B group and C",
+        "A, C, D and B₁₂"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=16"
+    },
+    {
+      "question": "In children, a deficiency of vitamin D causes which disease?",
+      "choices": [
+        "Rickets",
+        "Scurvy",
+        "Beri beri",
+        "Night blindness"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=16"
+    },
+    {
+      "question": "Nucleic acids are long chains of nucleotides, so they are also called what?",
+      "choices": [
+        "Polypeptides",
+        "Polysaccharides",
+        "Oligosaccharides",
+        "Polynucleotides"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=17"
+    },
+    {
+      "question": "A nucleoside linked to phosphoric acid at the sugar’s 5′ position is called what?",
+      "choices": [
+        "Dipeptide",
+        "Anomer",
+        "Zwitter ion",
+        "Nucleotide"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=18"
+    },
+    {
+      "question": "In the DNA double helix, adenine forms hydrogen bonds with which base?",
+      "choices": [
+        "Guanine",
+        "Thymine",
+        "Cytosine",
+        "Uracil"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=19"
+    },
+    {
+      "question": "Which hormone tends to increase the glucose level in the blood?",
+      "choices": [
+        "Insulin",
+        "Thyroxine",
+        "Glucagon",
+        "Progesterone"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=20"
+    },
+    {
+      "question": "Which hormone prepares the uterus for implantation of a fertilised egg?",
+      "choices": [
+        "Testosterone",
+        "Progesterone",
+        "Glucagon",
+        "Thyroxine"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=21"
+    },
+    {
+      "question": "Which base does RNA contain in place of the thymine found in DNA?",
+      "choices": [
+        "Adenine",
+        "Guanine",
+        "Cytosine",
+        "Uracil"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech205.pdf#page=22"
+    }
+  ]
+}
