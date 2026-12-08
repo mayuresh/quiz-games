@@ -110,6 +110,11 @@ def upload_video(yt, path: Path, body: dict, progress=None, tries: int = 5, wait
                 progress(status.progress())
         except (HttpError, ConnectionError, TimeoutError) as e:
             code = getattr(getattr(e, "resp", None), "status", None)
+            if isinstance(e, HttpError) and "uploadLimitExceeded" in str(e.content or b""):
+                raise PublishError(
+                    f"YouTube's daily upload limit for your channel is reached, so {path.name} was not uploaded. "
+                    "Try again in about 24 hours with the same command: videos already uploaded are "
+                    "recorded and will be skipped.") from e
             if isinstance(e, HttpError) and code not in RETRY_STATUS:
                 raise PublishError(f"YouTube refused the upload of {path.name}: {e}") from e
             failures += 1
