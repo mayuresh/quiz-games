@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+secrets/
 
 # Rendered output and intermediate frames (large, regenerable)
 renderer/output/

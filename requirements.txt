@@ -1,3 +1,5 @@
 jsonschema>=4.26
 pytest>=9.2
 playwright>=1.65
+google-api-python-client>=2.203
+google-auth-oauthlib>=1.5
