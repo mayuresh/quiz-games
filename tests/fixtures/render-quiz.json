@@ -1,0 +1,21 @@
+{
+  "id": "TST-0002",
+  "title": "Test Quiz: Render",
+  "settings": { "countdownSeconds": 3 },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "image": null,
+      "choices": ["Mercury", "Venus", "Mars", "Earth"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "question": "What is the chemical symbol for gold?",
+      "image": null,
+      "choices": ["Ag", "Au", "Gd", "Go"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Gold"
+    }
+  ]
+}

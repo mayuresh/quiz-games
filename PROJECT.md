@@ -11,8 +11,8 @@ One video = a whole quiz (multiple questions back-to-back), rendered in both
 
 ## Status
 Content module complete (schema, validator, quiz IDs, first quiz `AAA-0001`).
-Renderer quiz page built and previewable (`renderer/web/`, `renderer/preview.py`). Video capture
-(`render.py`, audio, ffmpeg) not started.
+Renderer quiz page built and previewable (`renderer/web/`, `renderer/preview.py`). Rendering to MP4
+with sound built (`renderer/render.py`, `renderer/audio.py`): a video takes roughly as long as it plays.
 
 ## Structure
 | Module | Folder | Purpose |
@@ -46,13 +46,13 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Validate:  `.\.venv\Scripts\python.exe content\validate.py <ID>` or `--all` (every quiz + index)
 - Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <ID> [--orientation vertical]`
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
-- Render:    *(provisional)* `python renderer/render.py <ID> --orientation horizontal|vertical`
-             → `renderer/output/<ID>/<ID>-horizontal.mp4`
+- Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
+             → `renderer/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)
 - Python 3.13 (Windows `py` launcher also has 3.12; the venv uses 3.13)
-- ffmpeg on PATH (needed for the renderer)
+- ffmpeg (`winget install Gyan.FFmpeg`; found on PATH, in winget's links folder, or via the `FFMPEG` env var)
 
 ## Git / GitHub
 - Uses the full CLAUDE.md workflow: issues → feature branches → PRs → main.
@@ -71,4 +71,8 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Scene timing lives only in `renderer/web/timeline.js` (exposed as `Quiz.duration` / `Quiz.events`); `render.py` reads it rather than duplicating it.
 - Frame determinism: `renderFrame(t)` must not use the wall clock or CSS transitions, and must set every visual property each call. `tests/renderer/test_quiz_page.py::test_frames_do_not_depend_on_drawing_order` guards this.
 - The quiz page must be served over http (`renderer/server.py`), not opened as a file.
+- `render.py` runs every browser in worker processes (spawn); never use Playwright in its main process (it clashes with the
+  test session's browser). Don't switch git branches while a render runs: it reads files from the working folder.
+- Video colour: keep the BT.601-full → BT.709-TV conversion with `accurate_rnd` in `render.py` (`COLOR_FILTER`);
+  `tests/renderer/test_render.py` fails if the video drifts from the page.
 - Living documents are in `docs/` (start at `docs/index.html`). The renderer is a command-line pipeline, not a server, so the runbook covers setup and rendering rather than start/stop/deploy.
