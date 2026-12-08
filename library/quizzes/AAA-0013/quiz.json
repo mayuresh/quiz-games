@@ -1,0 +1,497 @@
+{
+  "id": "AAA-0013",
+  "title": "Alcohols, Phenols and Ethers",
+  "subtitle": "NCERT Class 12 Chemistry · Unit 7",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lech202.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Ordinary spirit used for polishing wooden furniture is chiefly which compound?",
+      "choices": [
+        "Ethanol",
+        "Methanol",
+        "Phenol",
+        "Dimethyl ether"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=1"
+    },
+    {
+      "question": "The unit's opening says phenols are the basic compounds for forming what?",
+      "choices": [
+        "Detergents",
+        "Fragrances",
+        "Antiseptics",
+        "Paints and varnishes"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=1"
+    },
+    {
+      "question": "An alcohol with three hydroxyl groups is classified as what?",
+      "choices": [
+        "Dihydric",
+        "Trihydric",
+        "Monohydric",
+        "Allylic"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=2"
+    },
+    {
+      "question": "In an allylic alcohol, the –OH is on an sp³ carbon next to what?",
+      "choices": [
+        "An aromatic ring",
+        "A carbonyl group",
+        "Another –OH group",
+        "A carbon–carbon double bond"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=2"
+    },
+    {
+      "question": "What are alcohols with –OH bonded to a carbon of a C=C double bond called?",
+      "choices": [
+        "Allylic alcohols",
+        "Benzylic alcohols",
+        "Vinylic alcohols",
+        "Tertiary alcohols"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=3"
+    },
+    {
+      "question": "An ether whose two groups on the oxygen atom are different is called what?",
+      "choices": [
+        "Mixed or unsymmetrical",
+        "Simple or symmetrical",
+        "Vinylic",
+        "Polyhydric"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=3"
+    },
+    {
+      "question": "In IUPAC names of alcohols, the 'e' of the alkane name is replaced by which suffix?",
+      "choices": [
+        "-al",
+        "-oxy",
+        "-ene",
+        "-ol"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=4"
+    },
+    {
+      "question": "What is the IUPAC name of ethylene glycol?",
+      "choices": [
+        "Propane-1,2,3-triol",
+        "Ethane-1,2-diol",
+        "Benzene-1,2-diol",
+        "Propan-2-ol"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=4"
+    },
+    {
+      "question": "What is the IUPAC name of anisole?",
+      "choices": [
+        "Ethoxybenzene",
+        "Methoxybenzene",
+        "Methoxymethane",
+        "1-Phenoxyheptane"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=5"
+    },
+    {
+      "question": "In IUPAC naming of an ether, which group is chosen as the parent hydrocarbon?",
+      "choices": [
+        "The smaller group",
+        "The group first alphabetically",
+        "Always the aryl group",
+        "The larger (R) group"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=6"
+    },
+    {
+      "question": "Why is the bond angle in alcohols slightly less than the tetrahedral angle?",
+      "choices": [
+        "Repulsion between oxygen's lone pairs",
+        "Repulsion between bulky R groups",
+        "Partial double bond character",
+        "Intermolecular hydrogen bonding"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=7"
+    },
+    {
+      "question": "Why is the C–O bond in phenol slightly shorter than in methanol?",
+      "choices": [
+        "Repulsion between bulky R groups",
+        "Intermolecular hydrogen bonding",
+        "Partial double bond character",
+        "An sp³ hybridised ring carbon"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=7"
+    },
+    {
+      "question": "Acid-catalysed hydration of an unsymmetrical alkene follows which rule?",
+      "choices": [
+        "Markovnikov’s rule",
+        "Opposite to Markovnikov’s rule",
+        "Lucas test",
+        "Kolbe’s reaction"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=7"
+    },
+    {
+      "question": "Who first reported hydroboration–oxidation, in 1959?",
+      "choices": [
+        "G. Wittig",
+        "A.W. Williamson",
+        "H.C. Brown",
+        "Reimer and Tiemann"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=8"
+    },
+    {
+      "question": "Reducing a ketone, e.g. with NaBH₄, gives which kind of alcohol?",
+      "choices": [
+        "Primary alcohol",
+        "Secondary alcohol",
+        "Tertiary alcohol",
+        "Vinylic alcohol"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=8"
+    },
+    {
+      "question": "A Grignard reagent added to a ketone, then hydrolysed, gives which kind of alcohol?",
+      "choices": [
+        "Secondary alcohol",
+        "Primary alcohol",
+        "A phenol",
+        "Tertiary alcohol"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=9"
+    },
+    {
+      "question": "Phenol, also called carbolic acid, was first isolated from what?",
+      "choices": [
+        "Molasses",
+        "Wood",
+        "Coal tar",
+        "Grapes"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=9"
+    },
+    {
+      "question": "To make phenol via benzene sulphonic acid, benzene is first sulphonated with what?",
+      "choices": [
+        "Oleum",
+        "Nitrous acid",
+        "Chloroform",
+        "Zinc dust"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=10"
+    },
+    {
+      "question": "Which by-product forms along with phenol in the cumene process?",
+      "choices": [
+        "Benzoquinone",
+        "Ethanoic acid",
+        "Methanol",
+        "Acetone"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=10"
+    },
+    {
+      "question": "Why do the boiling points of alcohols fall as chain branching increases?",
+      "choices": [
+        "More intermolecular hydrogen bonding",
+        "Less surface area, weaker van der Waals forces",
+        "Higher molecular mass",
+        "Intramolecular hydrogen bonding"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=11"
+    },
+    {
+      "question": "How does the water solubility of alcohols change as the alkyl group gets larger?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It stays the same",
+        "It first falls, then rises"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=12"
+    },
+    {
+      "question": "Why does an electron-releasing group like –CH₃ lower an alcohol's acid strength?",
+      "choices": [
+        "It raises the polarity of the O–H bond",
+        "It delocalises the negative charge",
+        "It makes the carbon sp² hybridised",
+        "It lowers the polarity of the O–H bond"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=13"
+    },
+    {
+      "question": "How does the acidity of alcohols compare with that of water?",
+      "choices": [
+        "Alcohols are weaker acids than water",
+        "Alcohols are stronger acids than water",
+        "Both are equally acidic",
+        "Alcohols are not acidic at all"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=14"
+    },
+    {
+      "question": "Phenoxide ion is more stable than alkoxide ion because its negative charge is what?",
+      "choices": [
+        "Localised on oxygen",
+        "Absent",
+        "Delocalised",
+        "Localised on one ring carbon"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=14"
+    },
+    {
+      "question": "A nitro group raises phenol's acidity most when it is at which positions?",
+      "choices": [
+        "Ortho and para",
+        "Meta only",
+        "Ortho and meta",
+        "Meta and para"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=15"
+    },
+    {
+      "question": "Lucas reagent, used to tell the three classes of alcohols apart, is made of what?",
+      "choices": [
+        "Conc. H₂SO₄ and HNO₃",
+        "NaNO₂ and HCl",
+        "Conc. HCl and ZnCl₂",
+        "Chloroform and NaOH"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=16"
+    },
+    {
+      "question": "Which class of alcohols is the easiest to dehydrate?",
+      "choices": [
+        "Secondary alcohols",
+        "Tertiary alcohols",
+        "Primary alcohols",
+        "All are equally easy"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=17"
+    },
+    {
+      "question": "Which reagent oxidises primary alcohols to aldehydes in good yield?",
+      "choices": [
+        "Acidified KMnO₄",
+        "LiAlH₄",
+        "NaBH₄",
+        "PCC"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=18"
+    },
+    {
+      "question": "How is a patient with methanol poisoning treated, according to the book?",
+      "choices": [
+        "Copper sulphate solution",
+        "Pyridine by mouth",
+        "Intravenous diluted ethanol",
+        "Intravenous methanoic acid"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=18"
+    },
+    {
+      "question": "Why is o-nitrophenol steam volatile while p-nitrophenol is less so?",
+      "choices": [
+        "Intramolecular hydrogen bonding",
+        "Intermolecular hydrogen bonding",
+        "Larger surface area",
+        "Higher molecular mass"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=19"
+    },
+    {
+      "question": "What forms as a white precipitate when phenol is treated with bromine water?",
+      "choices": [
+        "Monobromophenols",
+        "2,4,6-Trinitrophenol",
+        "Benzoquinone",
+        "2,4,6-Tribromophenol"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=20"
+    },
+    {
+      "question": "In Kolbe’s reaction, phenoxide reacts with CO₂ to give mainly what?",
+      "choices": [
+        "Salicylaldehyde",
+        "Ortho-hydroxybenzoic acid",
+        "Benzoquinone",
+        "Picric acid"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=20"
+    },
+    {
+      "question": "In the Reimer–Tiemann reaction, which group enters the ortho position of phenol?",
+      "choices": [
+        "–COOH",
+        "–CHO",
+        "–NO₂",
+        "–Br"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=21"
+    },
+    {
+      "question": "Oxidising phenol with chromic acid gives which conjugated diketone?",
+      "choices": [
+        "Salicylaldehyde",
+        "Picric acid",
+        "Acetone",
+        "Benzoquinone"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=21"
+    },
+    {
+      "question": "Which alcohol is also known as ‘wood spirit’?",
+      "choices": [
+        "Methanol",
+        "Ethylene glycol",
+        "Glycerol",
+        "Propan-2-ol"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=22"
+    },
+    {
+      "question": "Commercial alcohol is denatured by adding pyridine and which other substance?",
+      "choices": [
+        "Zinc chloride",
+        "Chloroform",
+        "Copper sulphate",
+        "Sodium hydroxide"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=22"
+    },
+    {
+      "question": "Ethanol heated with sulphuric acid at 413 K gives mainly what?",
+      "choices": [
+        "Ethoxyethane",
+        "Ethene",
+        "Ethanoic acid",
+        "Methoxymethane"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=23"
+    },
+    {
+      "question": "In Williamson synthesis, an alkyl halide is made to react with what?",
+      "choices": [
+        "Sodium hydroxide",
+        "A Grignard reagent",
+        "Sodium alkoxide",
+        "Diborane"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=23"
+    },
+    {
+      "question": "In Williamson synthesis, what forms if a tertiary alkyl halide is used?",
+      "choices": [
+        "Only an ether",
+        "Only an alkene, no ether",
+        "An aldehyde",
+        "A secondary alcohol"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=24"
+    },
+    {
+      "question": "Boiling points of ethers are comparable to those of which compounds of similar mass?",
+      "choices": [
+        "Alcohols",
+        "Phenols",
+        "Polyhydric alcohols",
+        "Alkanes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=25"
+    },
+    {
+      "question": "Which hydrogen halide is the most reactive in cleaving ethers?",
+      "choices": [
+        "HBr",
+        "HCl",
+        "HI",
+        "All are equally reactive"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=25"
+    },
+    {
+      "question": "Bromination of anisole in ethanoic acid gives mainly which product?",
+      "choices": [
+        "The para isomer",
+        "The ortho isomer",
+        "The meta isomer",
+        "2,4,6-Tribromophenol"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=27"
+    },
+    {
+      "question": "Which catalyst is used in the Friedel–Crafts reaction of anisole?",
+      "choices": [
+        "ZnO–Cr₂O₃",
+        "Heated copper",
+        "Pyridine",
+        "Anhydrous aluminium chloride"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=28"
+    },
+    {
+      "question": "With mild oxidising agents, primary alcohols are oxidised to what?",
+      "choices": [
+        "Ketones",
+        "Aldehydes",
+        "Carboxylic acids",
+        "Alkenes"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech202.pdf#page=29"
+    }
+  ]
+}
