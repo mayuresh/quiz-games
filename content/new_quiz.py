@@ -68,7 +68,17 @@ def create_quiz(title: str, description: str = "", root: Path = ROOT, today: dt.
     rows = read_index(root)
     rows.append({"id": quiz_id, "title": title, "created": created, "status": "active"})
     write_index(rows, root)
+    _refresh_readme(root)
     return quiz_id, folder
+
+
+def _refresh_readme(root: Path) -> None:
+    """Add the new quiz to the table in the root README.md, if there is one."""
+    from content.readme_index import START, updated_readme
+
+    readme = root / "README.md"
+    if readme.exists() and START in (text := readme.read_text(encoding="utf-8")):
+        readme.write_text(updated_readme(text, root), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
@@ -85,7 +95,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     print(f"Created {quiz_id}: {args.title}")
     print(f"  {rel}/quiz.json  (add questions here)")
     print(f"  {rel}/README.md")
-    print("  quiz-index.csv updated")
+    print("  quiz-index.csv and README.md updated")
     return 0
 
 
