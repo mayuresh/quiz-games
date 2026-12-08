@@ -19,17 +19,26 @@
 <body>
   <nav><a href="index.html">All docs</a></nav>
   <h1>Quiz Games — Documentation</h1>
-  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-07 &nbsp;|&nbsp; Version: 1.0</p>
+  <p class="meta">Project: Quiz Games &nbsp;|&nbsp; Last updated: 2026-12-08 &nbsp;|&nbsp; Version: 1.0</p>
 
   <p>Quiz Games is an automated pipeline that turns a topic into a quiz video: question, four choices,
      countdown timer, answer reveal. One video contains a whole quiz and is rendered in both
      16:9 (horizontal/TV) and 9:16 (vertical/mobile).</p>
 
+  <h2>Guides for anyone using the project</h2>
+  <table>
+    <tr><th>Guide</th><th>What it contains</th></tr>
+    <tr><td><a href="../README.md">README</a></td><td>Install, your first video, starting your own library, everyday commands, customising, troubleshooting</td></tr>
+    <tr><td><a href="writing-quizzes.md">Writing quizzes</a></td><td>The quiz format, field by field, and how to check a quiz</td></tr>
+    <tr><td><a href="publishing-to-youtube.md">Publishing to YouTube</a></td><td>Optional: upload videos to a channel and playlist</td></tr>
+  </table>
+
+  <h2>Project documents</h2>
   <table>
     <tr><th>Document</th><th>What it contains</th></tr>
     <tr><td><a href="requirements.html">Requirements</a></td><td>What the system is supposed to do</td></tr>
     <tr><td><a href="architecture.html">Architecture</a></td><td>How the components connect</td></tr>
-    <tr><td><a href="runbook.html">Runbook</a></td><td>How to set up the machine and render a video</td></tr>
+    <tr><td><a href="runbook.html">Runbook</a></td><td>Maintainer's notes: where things are, the Claude-assisted quiz workflow, render timings, changing the logo</td></tr>
     <tr><td><a href="changelog.html">Changelog</a></td><td>Human-readable history of all changes</td></tr>
   </table>
 
@@ -38,6 +47,8 @@
     <li><code>DESIGN.md</code> — the full design spec and the reasoning behind each decision</li>
     <li><code>PROJECT.md</code> — project context for Claude Code: stack, commands, constraints</li>
     <li><code>CLAUDE.md</code> — engineering rules followed in every session</li>
+    <li><code>LICENSE</code> — MIT, except the Quiz Quest name and logo in <code>library/brand/</code></li>
+    <li><code>library/README.md</code> — the owner's quiz table</li>
   </ul>
 </body>
 </html>

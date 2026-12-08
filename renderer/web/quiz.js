@@ -9,7 +9,8 @@
  * and always come out identical.
  *
  * URL parameters:
- *   ?quiz=/content/quizzes/<ID>/quiz.json   load this quiz automatically
+ *   ?quiz=/library/quizzes/<ID>/quiz.json   load this quiz automatically
+ *   &logo=/library/brand/logo.png           optional logo (none if absent)
  *   &orientation=horizontal|vertical  frame size (default horizontal)
  *   &preview=1                        show playback controls (preview.js)
  */

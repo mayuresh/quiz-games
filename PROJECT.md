@@ -19,7 +19,8 @@ with sound built (`renderer/render.py`, `renderer/audio.py`): a video takes roug
 |---|---|---|
 | Content | `content/` | Quiz Q&A data as JSON (one file per quiz), validated by `content/schema.json`. Drafted with Claude's help, then hand-reviewed by the user. |
 | Renderer | `renderer/` | HTML/CSS/JS quiz page driven by a virtual clock (`renderFrame(t)`), captured frame-by-frame by `render.py` (Playwright for Python) and assembled to MP4 with ffmpeg. |
-| Publisher | `publisher/` | Uploads rendered videos to the owner's YouTube channel and playlist (YouTube Data API v3); `publisher/uploads.csv` records every video so none is uploaded twice. |
+| Publisher | `publisher/` | Uploads rendered videos to the owner's YouTube channel and playlist (YouTube Data API v3); `library/uploads.csv` records every video so none is uploaded twice. |
+| Library | `library/` | **Everything owner-specific**: quizzes, `quiz-index.csv`, the quiz table (`README.md`), brand (logo, YouTube tags), `uploads.csv`, rendered videos (`output/`, git-ignored). `content/library.py` locates it (`QUIZ_LIBRARY` overrides). |
 
 ## Technology stack
 - Pipeline and tooling: **Python** (owner's strongest language — keep all non-browser code in Python)
@@ -35,8 +36,9 @@ Dark modern: near-black background, white bold Montserrat (bundled, SIL OFL) wit
 (bundled) as fallback for symbols Montserrat lacks, electric-yellow accent (countdown ring and
 correct-answer highlight), orange-red ring in the last 3 seconds.
 Colors and fonts are CSS variables in `renderer/web/style.css`.
-Branding: the owner's **Quiz Quest** logo. Original in `logo/QuizQuestLogo.png` (white square background); the page uses
-`renderer/web/brand/logo.png`, the round badge cut out with a transparent background (480 px, command in the runbook).
+Branding: the owner's **Quiz Quest** logo, in `library/brand/`: original `QuizQuestLogo.png` (white square background) and
+`logo.png`, the round badge cut out with a transparent background (480 px, command in the runbook). YouTube tags and
+hashtags in `library/brand/brand.json`. A library without a logo renders videos without one.
 Large on the intro and outro cards; small (120 px, 85% opacity) in the bottom-right corner during the questions.
 
 ## Key commands
@@ -46,20 +48,19 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              then `.\.venv\Scripts\python.exe -m playwright install chromium`
 - Test:      `.\.venv\Scripts\python.exe -m pytest` (renderer tests drive headless Chromium, ~15 s)
 - New quiz:  `.\.venv\Scripts\python.exe content\new_quiz.py "<title>" --description "<one or two sentences>"`
-             (the ONLY way to issue a quiz ID; never pick or edit IDs by hand; also adds it to README.md's table)
-- Quiz table: `.\.venv\Scripts\python.exe content\readme_index.py` refreshes the quiz table in the root README.md after
-             editing questions, titles or review notes (`--check` only reports). Generated: never edit it by hand;
-             a test fails if it is stale.
-- Validate:  `.\.venv\Scripts\python.exe content\validate.py <ID>` or `--all` (every quiz + index)
+             (the ONLY way to issue a quiz ID; never pick or edit IDs by hand; also adds it to library/README.md's table)
+- Validate:  `.\.venv\Scripts\python.exe content\validate.py <ID>` or `--all` (every quiz + index; also refreshes the quiz
+             table in library/README.md). Run `--all` before committing quiz changes: the test suite no longer checks real quizzes.
+- Quiz table: `.\.venv\Scripts\python.exe content\readme_index.py` (`--check` only reports). Generated: never edit it by hand.
 - Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <ID> [--orientation vertical]`
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
-             → `renderer/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
+             → `library/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
 
 - Publish:   `.\.venv\Scripts\python.exe publisher\upload.py upload --playlist "<title or id>" <ID>... [--dry-run]`
              (also `playlists`, `status`, and `adopt ... [--yes]` for videos uploaded by hand). Needs the one-time
              Google setup in the runbook; secrets in git-ignored `secrets/`. Uploading is public and outward-facing:
-             Claude runs it only when the owner asks, after showing a `--dry-run`. Commit `publisher/uploads.csv` after.
+             Claude runs it only when the owner asks, after showing a `--dry-run`. Commit `library/uploads.csv` after.
 
 ## Prerequisites (per machine)
 - git, GitHub CLI (`gh`, authenticated)
@@ -71,14 +72,19 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Remote: GitHub (private repo).
 
 ## Constraints and quirks
-- Rendered videos (`renderer/output/`) and captured frames are large and are NOT committed to git.
+- Rendered videos (`library/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
-- Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `content/quizzes/<ID>/` (`quiz.json` + `README.md`)
-  and is listed in root `quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
+- Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `library/quizzes/<ID>/` (`quiz.json` + `README.md`)
+  and is listed in `library/quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
   never delete the row. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
   The ID never appears in the video. Everything produced for a quiz carries its ID.
-- The system is topic-agnostic: never hardcode or default to a particular quiz or subject. Tests use fixtures in `tests/fixtures/`, never files in `content/`.
+- The system is topic-agnostic and owner-agnostic: never hardcode a particular quiz, subject, logo or channel in the tools;
+  owner material goes in `library/` only. Tests run against `tests/fixtures/library` (set in `tests/conftest.py`), never the real
+  library, and must pass with `library/` deleted.
+- User-facing guides are Markdown (`README.md`, `docs/writing-quizzes.md`, `docs/publishing-to-youtube.md`) so GitHub displays
+  them, and must work for someone without Claude. Keep them in step with the commands. HTML docs in `docs/` are the project's
+  living documents (requirements, architecture, runbook, changelog).
 - Tests live in `tests/` mirroring the source folders (e.g. `tests/content/test_validate.py`); `pytest.ini` puts the project root on the import path.
 - Scene timing lives only in `renderer/web/timeline.js` (exposed as `Quiz.duration` / `Quiz.events`); `render.py` reads it rather than duplicating it.
 - Frame determinism: `renderFrame(t)` must not use the wall clock or CSS transitions, and must set every visual property each call. `tests/renderer/test_quiz_page.py::test_frames_do_not_depend_on_drawing_order` guards this.
