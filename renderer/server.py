@@ -35,10 +35,17 @@ class _QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+class _Server(ThreadingHTTPServer):
+    # Python's default backlog is 5 waiting connections. The renderer opens many
+    # browsers at once, and refused connections left pages without their scripts.
+    request_queue_size = 256
+    daemon_threads = True
+
+
 def start_server(root: Path = ROOT) -> tuple[ThreadingHTTPServer, str]:
     """Start serving `root` in a background thread. Returns (server, base_url)."""
     handler = functools.partial(_QuietHandler, directory=str(root))
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    httpd = _Server(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f"http://127.0.0.1:{httpd.server_address[1]}"
 
