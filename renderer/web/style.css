@@ -34,6 +34,8 @@
   --tile-border: #2b3242;
   --on-accent: #11131a;     /* text on the yellow tile */
   --font: "Montserrat", "Noto Sans", sans-serif;
+  --logo-size: 120px;       /* corner logo; its opacity is set in quiz.js (LOGO_OPACITY) */
+  --logo-margin: 36px;
 }
 
 *, *::before, *::after { box-sizing: border-box; transition: none !important; animation: none !important; }
@@ -70,6 +72,20 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
   padding: 0 140px;
 }
 .vertical #intro, .vertical #outro { padding: 0 80px; }
+
+/* Logo on the intro and outro cards. */
+.card-logo { flex: none; width: 220px; height: 220px; margin-bottom: 40px; }
+.vertical .card-logo { width: 300px; height: 300px; margin-bottom: 56px; }
+
+/* Corner logo: bottom right, clear of the answer tiles (#question bottom padding makes room). */
+#logo {
+  position: absolute;
+  right: var(--logo-margin);
+  bottom: var(--logo-margin);
+  width: var(--logo-size);
+  height: var(--logo-size);
+  opacity: 0;
+}
 
 .eyebrow {
   color: var(--accent);
@@ -116,8 +132,9 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
 
 /* ---------- question ---------- */
 
-#question { padding: 72px 120px 96px; gap: 40px; }
-.vertical #question { padding: 120px 72px 140px; }
+/* Bottom padding leaves room for the corner logo below the answer tiles. */
+#question { padding: 72px 120px 172px; gap: 40px; }
+.vertical #question { padding: 120px 72px 190px; }
 
 header {
   flex: none;

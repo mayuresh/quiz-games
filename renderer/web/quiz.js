@@ -25,6 +25,7 @@
     vertical: { question: [84, 38], choice: [54, 26] },
   };
   const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // matches r="52" in index.html
+  const LOGO_OPACITY = 0.85; // corner logo: a watermark, not competing with the answers
 
   const stage = $("stage");
   const el = {
@@ -43,6 +44,8 @@
     tiles: Array.from(document.querySelectorAll("#choices li")),
     outro: $("outro"),
     outroSub: $("outro-sub"),
+    logo: $("logo"),
+    logos: Array.from(document.querySelectorAll("#stage img[src^='brand/']")),
     error: $("error"),
   };
   el.labels = el.tiles.map((li) => li.querySelector(".label"));
@@ -170,6 +173,9 @@
       document.fonts.load('800 80px "Noto Sans"', "αΩ⁺"),
     ]);
     await document.fonts.ready;
+    await Promise.all(el.logos.map((img) => img.decode().catch(() => {
+      throw new Error("Could not load the logo: " + img.getAttribute("src"));
+    })));
     await Promise.all(quiz.questions.filter((q) => q.image).map((q) => loadImage(q.image)));
 
     fitted = [];
@@ -197,7 +203,17 @@
     }
 
     // Outro: fade in.
-    el.outro.style.opacity = s.kind === "outro" ? String(clamp01(s.local / 0.5)) : "0";
+    const outroOpacity = s.kind === "outro" ? clamp01(s.local / 0.5) : 0;
+    el.outro.style.opacity = String(outroOpacity);
+
+    // Corner logo: hidden on the intro and outro cards (they show it large), fades in
+    // with the first question, stays on between questions, fades out as the outro fades in.
+    let logo = 0;
+    if (s.kind === "outro") logo = 1 - outroOpacity;
+    if (s.kind === "question") {
+      logo = s.index === 0 && s.phase === "fadein" ? easeOut(s.local / global.QuizTimeline.FADE_IN) : 1;
+    }
+    el.logo.style.opacity = String(LOGO_OPACITY * logo);
 
     if (s.kind !== "question") {
       el.question.style.opacity = "0";

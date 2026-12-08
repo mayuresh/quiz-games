@@ -34,6 +34,9 @@ Dark modern: near-black background, white bold Montserrat (bundled, SIL OFL) wit
 (bundled) as fallback for symbols Montserrat lacks, electric-yellow accent (countdown ring and
 correct-answer highlight), orange-red ring in the last 3 seconds.
 Colors and fonts are CSS variables in `renderer/web/style.css`.
+Branding: the owner's **Quiz Quest** logo. Original in `logo/QuizQuestLogo.png` (white square background); the page uses
+`renderer/web/brand/logo.png`, the round badge cut out with a transparent background (480 px, command in the runbook).
+Large on the intro and outro cards; small (120 px, 85% opacity) in the bottom-right corner during the questions.
 
 ## Key commands
 All Python runs in the project virtual environment `.venv` (git-ignored). Claude should call
