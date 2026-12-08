@@ -12,7 +12,7 @@
   -->
   <div id="stage" class="horizontal">
     <section id="intro">
-      <img class="card-logo" src="brand/logo.png" alt="">
+      <img class="card-logo brand-logo" alt="" hidden>
       <div class="eyebrow">Quiz time</div>
       <h1 id="intro-title"></h1>
       <div id="intro-subtitle" hidden></div>
@@ -44,14 +44,15 @@
     </section>
 
     <section id="outro">
-      <img class="card-logo" src="brand/logo.png" alt="">
+      <img class="card-logo brand-logo" alt="" hidden>
       <h1>Thanks for playing!</h1>
       <div class="rule"></div>
       <div id="outro-sub"></div>
     </section>
 
-    <!-- Corner logo (watermark) during the questions; the intro/outro cards show it large instead. -->
-    <img id="logo" src="brand/logo.png" alt="">
+    <!-- Corner logo (watermark) during the questions; the intro/outro cards show it large instead.
+         The logo comes from the page's ?logo= setting (the library's brand/logo.png); without it, no logo. -->
+    <img id="logo" class="brand-logo" alt="" hidden>
 
     <div id="error" hidden></div>
   </div>

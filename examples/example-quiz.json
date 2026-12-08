@@ -1,0 +1,40 @@
+{
+  "id": "EXA-0001",
+  "title": "Planets of the Solar System",
+  "subtitle": "General knowledge · Space",
+  "settings": {
+    "countdownSeconds": 10
+  },
+  "questions": [
+    {
+      "question": "Which planet is closest to the Sun?",
+      "choices": ["Mercury", "Venus", "Earth", "Mars"],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "question": "Which planet is the largest in the Solar System?",
+      "choices": ["Saturn", "Neptune", "Jupiter", "Uranus"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Jupiter"
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "choices": ["Venus", "Mars", "Mercury", "Jupiter"],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Mars"
+    },
+    {
+      "question": "Which planet is best known for its bright, wide rings?",
+      "choices": ["Uranus", "Neptune", "Mars", "Saturn"],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Rings_of_Saturn"
+    },
+    {
+      "question": "How many planets are in the Solar System?",
+      "choices": ["Seven", "Nine", "Eight", "Ten"],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Solar_System"
+    }
+  ]
+}

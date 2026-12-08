@@ -31,10 +31,7 @@ def lib(tmp_path, monkeypatch):
             video = upload.video_path(qid, "horizontal")
             video.parent.mkdir(parents=True)
             video.write_bytes(b"not really a video " + qid.encode())
-    monkeypatch.setattr(upload, "ROOT", tmp_path)
-    monkeypatch.setattr(upload, "OUTPUT", tmp_path / "output")
-    monkeypatch.setattr(upload, "quiz_path", lambda qid: tmp_path / "quizzes" / qid / "quiz.json")
-    monkeypatch.setattr(log, "LOG_PATH", tmp_path / "uploads.csv")
+    monkeypatch.setenv("QUIZ_LIBRARY", str(tmp_path))  # quizzes, output/ and uploads.csv all live here
     monkeypatch.setattr(youtube.time, "sleep", lambda s: None)
     return add
 

@@ -3,9 +3,12 @@
     ID format:  AAA-1234  (three capital letters, hyphen, four digits)
     Sequence:   AAA-0001 ... AAA-9999, AAB-0001 ... ZZZ-9999  (-0000 never used)
 
-    content/quizzes/<ID>/quiz.json   the quiz
-    content/quizzes/<ID>/README.md   description and notes
-    quiz-index.csv                   every ID ever issued: id, title, created, status
+    <library>/quizzes/<ID>/quiz.json   the quiz
+    <library>/quizzes/<ID>/README.md   description and notes
+    <library>/quiz-index.csv           every ID ever issued: id, title, created, status
+
+<library> is library/ unless QUIZ_LIBRARY says otherwise (content/library.py).
+Every function takes the library folder; None means the configured one.
 
 IDs are never reused. A deleted quiz keeps its index row with status "retired",
 so the next ID is always one past the highest ID ever issued.
@@ -17,7 +20,7 @@ import csv
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+from content.library import ROOT, library_dir  # noqa: F401  (ROOT re-exported for scripts)
 
 ID_PATTERN = r"^[A-Z]{3}-(?!0000)[0-9]{4}$"
 _ID_RE = re.compile(ID_PATTERN)
@@ -54,54 +57,60 @@ def next_id(highest: str | None) -> str:
 
 # --- locations ---------------------------------------------------------------------
 
-def quizzes_dir(root: Path = ROOT) -> Path:
-    return root / "content" / "quizzes"
+def _lib(library: Path | None) -> Path:
+    return Path(library) if library is not None else library_dir()
 
 
-def index_path(root: Path = ROOT) -> Path:
-    return root / "quiz-index.csv"
+def quizzes_dir(library: Path | None = None) -> Path:
+    return _lib(library) / "quizzes"
 
 
-def quiz_path(quiz_id: str, root: Path = ROOT) -> Path:
-    return quizzes_dir(root) / quiz_id / "quiz.json"
+def index_path(library: Path | None = None) -> Path:
+    return _lib(library) / "quiz-index.csv"
 
 
-def resolve_quiz(arg: str, root: Path = ROOT) -> Path:
+def quiz_path(quiz_id: str, library: Path | None = None) -> Path:
+    return quizzes_dir(library) / quiz_id / "quiz.json"
+
+
+def resolve_quiz(arg: str, library: Path | None = None) -> Path:
     """Accept either a quiz ID (AAA-0001) or a path to a quiz JSON file."""
-    return quiz_path(arg, root) if is_valid_id(arg) else Path(arg)
+    return quiz_path(arg, library) if is_valid_id(arg) else Path(arg)
 
 
 # --- index ------------------------------------------------------------------------
 
-def read_index(root: Path = ROOT) -> list[dict]:
-    path = index_path(root)
+def read_index(library: Path | None = None) -> list[dict]:
+    path = index_path(library)
     if not path.exists():
         return []
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
-def write_index(rows: list[dict], root: Path = ROOT) -> None:
-    with index_path(root).open("w", encoding="utf-8", newline="") as f:
+def write_index(rows: list[dict], library: Path | None = None) -> None:
+    path = index_path(library)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=INDEX_FIELDS)
         writer.writeheader()
         for row in sorted(rows, key=lambda r: r["id"]):
             writer.writerow({k: row[k] for k in INDEX_FIELDS})
 
 
-def highest_issued_id(root: Path = ROOT) -> str | None:
-    ids = [r["id"] for r in read_index(root) if is_valid_id(r["id"])]
+def highest_issued_id(library: Path | None = None) -> str | None:
+    ids = [r["id"] for r in read_index(library) if is_valid_id(r["id"])]
     return max(ids) if ids else None  # string order == sequence order for this format
 
 
 # --- whole-library consistency -------------------------------------------------------
 
-def library_errors(root: Path = ROOT) -> list[str]:
+def library_errors(library: Path | None = None) -> list[str]:
     """Problems with the library as a whole: index vs folders, IDs, titles, READMEs."""
     import json
 
     errors = []
-    rows = read_index(root)
+    rows = read_index(library)
     if rows and list(rows[0].keys()) != INDEX_FIELDS:
         errors.append(f"quiz-index.csv: columns must be {', '.join(INDEX_FIELDS)}")
         return errors
@@ -120,12 +129,13 @@ def library_errors(root: Path = ROOT) -> list[str]:
         if row.get("status") not in STATUSES:
             errors.append(f"quiz-index.csv line {n}: status must be 'active' or 'retired'")
 
-    folders = sorted(p for p in quizzes_dir(root).glob("*") if p.is_dir()) if quizzes_dir(root).exists() else []
+    qdir = quizzes_dir(library)
+    folders = sorted(p for p in qdir.glob("*") if p.is_dir()) if qdir.exists() else []
     folder_ids = {p.name for p in folders}
 
     for folder in folders:
         qid = folder.name
-        where = f"content/quizzes/{qid}"
+        where = f"quizzes/{qid}"
         if not is_valid_id(qid):
             errors.append(f"{where}: folder name must be a quiz ID like AAA-0001")
             continue
@@ -151,6 +161,6 @@ def library_errors(root: Path = ROOT) -> list[str]:
 
     for qid, row in by_id.items():
         if row.get("status") == "active" and qid not in folder_ids:
-            errors.append(f"quiz-index.csv: {qid} is active but content/quizzes/{qid} does not exist "
+            errors.append(f"quiz-index.csv: {qid} is active but quizzes/{qid} does not exist "
                           "(mark it 'retired' if it was deleted)")
     return errors

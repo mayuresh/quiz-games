@@ -6,7 +6,8 @@ Usage:
     python renderer/render.py AAA-0001 --both
     python renderer/render.py AAA-0001 --workers 4             # parallel browsers
 
-Output: renderer/output/<ID>/<ID>-<orientation>.mp4 (H.264 + AAC, 30 fps).
+Output: output/<ID>/<ID>-<orientation>.mp4 in the quiz library (H.264 + AAC, 30 fps),
+e.g. library/output/AAA-0001/AAA-0001-horizontal.mp4.
 
 How it works:
   1. The quiz is validated, and the quiz page reports its length and sound cues.
@@ -41,11 +42,11 @@ sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 from content.quiz_ids import is_valid_id, resolve_quiz  # noqa: E402
 from content.validate import validate_file  # noqa: E402
 from renderer import audio  # noqa: E402
-from renderer.server import page_url, start_server  # noqa: E402
+from content.library import library_dir  # noqa: E402
+from renderer.server import page_url, start_server, url_path  # noqa: E402
 
 FPS = 30
 VIEWPORTS = {"horizontal": (1920, 1080), "vertical": (1080, 1920)}
-OUTPUT_DIR = ROOT / "renderer" / "output"
 JPEG_QUALITY = 95  # visually lossless; the video is H.264-compressed anyway
 DEFAULT_WORKERS = 4  # see docs/runbook.html for the measurement behind this
 # One encoding for every chunk, so they can be joined without re-encoding.
@@ -183,12 +184,14 @@ def render(quiz_path: Path, orientation: str = "horizontal", workers: int = DEFA
     errors = validate_file(quiz_path)
     if errors:
         raise RenderError(f"{quiz_path} is not a valid quiz:\n  - " + "\n  - ".join(errors))
-    if not quiz_path.is_relative_to(ROOT):
-        raise RenderError(f"{quiz_path}: the quiz must be inside {ROOT}.")
+    try:
+        url_path(quiz_path)
+    except ValueError as e:
+        raise RenderError(str(e)) from None
     ffmpeg = find_tool("ffmpeg")
 
     quiz_id = json.loads(quiz_path.read_text(encoding="utf-8"))["id"]
-    out_dir = Path(output_dir) if output_dir else OUTPUT_DIR / quiz_id
+    out_dir = Path(output_dir) if output_dir else library_dir() / "output" / quiz_id
     out_dir.mkdir(parents=True, exist_ok=True)
     final = out_dir / f"{quiz_id}-{orientation}.mp4"
 

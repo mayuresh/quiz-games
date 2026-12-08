@@ -5,7 +5,8 @@
 secrets/
 
 # Rendered output and intermediate frames (large, regenerable)
-renderer/output/
+library/output/
+tests/fixtures/library/output/
 **/frames/
 *.mp4
 *.mov

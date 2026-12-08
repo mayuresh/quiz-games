@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from content.quiz_ids import ROOT, library_errors, quizzes_dir
+from content.new_quiz import create_quiz
 from content.validate import (
     MAX_SUBTITLE,
     MAX_TITLE,
@@ -306,29 +306,42 @@ def test_quiz_id_must_match_its_folder(tmp_path):
     assert validate_file(f) == ["id: 'AAB-0008' does not match its folder name 'AAB-0007'"]
 
 
-def test_cli_accepts_a_quiz_id(capsys):
-    assert main(["AAA-0001"]) == 0
-    assert "OK    AAA-0001" in capsys.readouterr().out
+# --- a whole library (built in tmp_path; never the real one) ------------------------
+
+def make_library(root):
+    """A library with one valid quiz, made the way a user would: new_quiz.py, then questions."""
+    quiz_id, folder = create_quiz("Planets", library=root)
+    path = folder / "quiz.json"
+    path.write_text(json.dumps(quiz(id=quiz_id, title="Planets")), encoding="utf-8")
+    from content.readme_index import refresh
+    refresh(root)
+    return quiz_id, path
 
 
-def test_cli_reports_unknown_id(capsys):
-    assert main(["ZZZ-9999"]) == 1
-    assert "no quiz with this ID (content/quizzes/ZZZ-9999/quiz.json not found)" in capsys.readouterr().out
+def test_cli_accepts_a_quiz_id(tmp_path, capsys):
+    quiz_id, _ = make_library(tmp_path)
+    assert main([quiz_id], tmp_path) == 0
+    assert f"OK    {quiz_id}" in capsys.readouterr().out
 
 
-# --- real content --------------------------------------------------------
-
-@pytest.mark.parametrize(
-    "path", sorted(quizzes_dir().glob("*/quiz.json")), ids=lambda p: p.parent.name
-)
-def test_every_quiz_in_the_library_is_valid(path):
-    assert validate_file(path) == []
+def test_cli_reports_unknown_id(tmp_path, capsys):
+    assert main(["ZZZ-9999"], tmp_path) == 1
+    assert "no quiz with this ID" in capsys.readouterr().out
 
 
-def test_library_index_and_folders_agree():
-    assert library_errors(ROOT) == []
+def test_cli_all_checks_the_library_and_refreshes_the_readme_table(tmp_path, capsys):
+    _, path = make_library(tmp_path)
+    assert main(["--all"], tmp_path) == 0
+    assert "1 quiz, index consistent" in capsys.readouterr().out
+    q = json.loads(path.read_text(encoding="utf-8"))
+    q["subtitle"] = "Solar System"  # edited by hand
+    path.write_text(json.dumps(q), encoding="utf-8")
+    assert main(["--all"], tmp_path) == 0
+    assert "updated the quiz table" in capsys.readouterr().out
+    assert "| Planets | Solar System |" in (tmp_path / "README.md").read_text(encoding="utf-8")
 
 
-def test_cli_all_checks_the_real_library(capsys):
-    assert main(["--all"]) == 0
-    assert "index consistent" in capsys.readouterr().out
+def test_no_library_at_all_is_a_valid_fresh_start(tmp_path, capsys):
+    """Someone who deleted library/ can still run every check."""
+    assert main(["--all"], tmp_path / "library") == 0
+    assert "0 quizzes" in capsys.readouterr().out

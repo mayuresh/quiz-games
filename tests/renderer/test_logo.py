@@ -1,4 +1,7 @@
-"""The Quiz Quest logo: loaded before capture, clear of everything, shown at the right times."""
+"""The library's logo: loaded before capture, clear of everything, shown at the right times.
+
+The tests use the sample library's logo (tests/fixtures/library/brand/logo.png).
+"""
 
 import pytest
 
@@ -26,7 +29,7 @@ def logo_opacity(page, t):
 
 def test_every_logo_is_loaded_before_the_page_is_ready(open_page):
     page = open_page()
-    sizes = page.evaluate("""Array.from(document.querySelectorAll('#stage img[src^="brand/"]'))
+    sizes = page.evaluate("""Array.from(document.querySelectorAll('#stage .brand-logo'))
         .map(i => [i.complete, i.naturalWidth])""")
     assert len(sizes) == 3  # corner, intro card, outro card
     assert all(done and width > 0 for done, width in sizes), sizes

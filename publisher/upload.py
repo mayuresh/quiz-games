@@ -12,7 +12,8 @@ Usage:
     python publisher/upload.py status [IDs...]
         Which quizzes are rendered and uploaded.
 
-Everything uploaded or adopted is recorded in publisher/uploads.csv (kept in git).
+Everything uploaded or adopted is recorded in uploads.csv in the library folder (kept in git).
+Video tags and hashtags come from the library's brand/brand.json, if it has one.
 """
 
 from __future__ import annotations
@@ -27,17 +28,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 
+from content.library import brand, library_dir, show  # noqa: E402
 from content.quiz_ids import quiz_path, read_index  # noqa: E402
 from content.validate import validate_file  # noqa: E402
 from publisher import log, metadata, youtube  # noqa: E402
 from publisher.youtube import PublishError  # noqa: E402
 
-OUTPUT = ROOT / "renderer" / "output"
 NOT_REVIEWED = "Not yet reviewed by the owner"
 
 
 def video_path(quiz_id: str, orientation: str) -> Path:
-    return OUTPUT / quiz_id / f"{quiz_id}-{orientation}.mp4"
+    """Where render.py puts the video: output/<ID>/ in the library."""
+    return library_dir() / "output" / quiz_id / f"{quiz_id}-{orientation}.mp4"
 
 
 def load_quiz(quiz_id: str) -> dict:
@@ -116,13 +118,14 @@ def cmd_adopt(args, yt) -> int:
     for qid in args.quizzes:
         log.append({"quiz_id": qid, "orientation": args.orientation, "video_id": matches[qid]["video_id"],
                     "playlist_id": pid, "date": today, "how": "adopted"})
-    print(f"Recorded {len(args.quizzes)} videos in {log.LOG_PATH.relative_to(ROOT).as_posix()}.")
+    print(f"Recorded {len(args.quizzes)} videos in {show(log.log_path())}.")
     return 0
 
 
 def plan_uploads(args) -> list[tuple[str, Path, dict]]:
     """Check everything before uploading anything. Returns [(quiz_id, file, body)] still to upload."""
     rows = log.read_log()
+    branding = brand()
     todo, errors = [], []
     for qid in args.quizzes:
         if log.find(qid, args.orientation, rows):
@@ -136,11 +139,11 @@ def plan_uploads(args) -> list[tuple[str, Path, dict]]:
         if errs:
             errors.append(f"{qid}: not a valid quiz ({errs[0]})")
         if not path.exists():
-            errors.append(f"{qid}: not rendered yet ({path.relative_to(ROOT).as_posix()} missing)")
+            errors.append(f"{qid}: not rendered yet ({show(path)} missing)")
         if not is_reviewed(qid) and not args.allow_unreviewed:
             errors.append(f"{qid}: answers not yet reviewed by the owner (its README says so); "
                           "review first, or pass --allow-unreviewed")
-        todo.append((qid, path, metadata.video_body(load_quiz(qid), "public")))
+        todo.append((qid, path, metadata.video_body(load_quiz(qid), "public", branding)))
     if errors:
         raise PublishError("Nothing uploaded:\n  - " + "\n  - ".join(errors))
     return todo

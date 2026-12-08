@@ -76,6 +76,7 @@ html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
 /* Logo on the intro and outro cards. */
 .card-logo { flex: none; width: 220px; height: 220px; margin-bottom: 40px; }
 .vertical .card-logo { width: 300px; height: 300px; margin-bottom: 56px; }
+.brand-logo[hidden] { display: none; }  /* no logo set: nothing shown, nothing reserved */
 
 /* Corner logo: bottom right, clear of the answer tiles (#question bottom padding makes room). */
 #logo {

@@ -32,13 +32,13 @@
   <table>
     <tr><th>ID</th><th>Requirement</th></tr>
     <tr><td>C1</td><td>The owner names a topic and question count; Claude researches it (web search and reliable references suited to the topic) and drafts a quiz file.</td></tr>
-    <tr><td>C2</td><td>Each quiz is one JSON file, <code>content/quizzes/&lt;ID&gt;/quiz.json</code>, validated against <code>content/schema.json</code>. <em>(built, #7, #13)</em></td></tr>
+    <tr><td>C2</td><td>Each quiz is one JSON file, <code>library/quizzes/&lt;ID&gt;/quiz.json</code>, validated against <code>content/schema.json</code>. <em>(built, #7, #13)</em></td></tr>
     <tr><td>C3</td><td>Each question has: question text, exactly 4 choices, the index of the correct choice, and an optional image. <em>(built, #7)</em></td></tr>
     <tr><td>C4</td><td>Each quiz has a title and an optional countdown length of 3–60 seconds (default 10). <em>(built, #7)</em></td></tr>
     <tr><td>C5</td><td>The owner reviews and hand-edits every drafted file before it is rendered. Editing is in JSON only (no CSV/Excel). No review UI.</td></tr>
     <tr><td>C6</td><td>Every question has a required <code>source</code> web link where the owner can verify the correct answer. Not shown in the video. <em>(built, #7)</em></td></tr>
-    <tr><td>C7</td><td><code>content/validate.py</code> reports problems in plain English with their location: wrong structure, misspelled fields, duplicate choices within a question, duplicate questions. An invalid quiz in the library fails the test suite. <em>(built, #7)</em></td></tr>
-    <tr><td>C9</td><td>Every quiz has a unique ID in the format <code>AAA-1234</code>, issued sequentially from <code>AAA-0001</code> to <code>ZZZ-9999</code> and never reused. Each quiz lives in a folder named by its ID with a README describing it; <code>quiz-index.csv</code> at the root maps IDs to titles. Commands accept the ID, and everything produced for a quiz carries it. The ID never appears in the video. <em>(built, #13; render outputs pending)</em></td></tr>
+    <tr><td>C7</td><td><code>content/validate.py</code> reports problems in plain English with their location: wrong structure, misspelled fields, duplicate choices within a question, duplicate questions. <code>validate.py --all</code> checks the whole library. <em>(built, #7, #37)</em></td></tr>
+    <tr><td>C9</td><td>Every quiz has a unique ID in the format <code>AAA-1234</code>, issued sequentially from <code>AAA-0001</code> to <code>ZZZ-9999</code> and never reused. Each quiz lives in a folder named by its ID with a README describing it; <code>library/quiz-index.csv</code> maps IDs to titles. Commands accept the ID, and everything produced for a quiz carries it. The ID never appears in the video. <em>(built, #13; render outputs pending)</em></td></tr>
     <tr><td>C10</td><td>A quiz can be restricted to specific documents (e.g. one chapter of a textbook) by listing them in <code>allowedSources</code>. The validator then rejects any question whose <code>source</code> is not one of those documents (a <code>#page=N</code> link to a page inside one is fine). <em>(built, #19)</em></td></tr>
     <tr><td>C11</td><td>A quiz can have an optional <code>subtitle</code> (e.g. book and chapter) so the title stays short. The validator warns, without failing, when a title is over 40 characters or a subtitle over 50, because longer text crowds the intro card. <em>(built, #23)</em></td></tr>
     <tr><td>C8</td><td>As-of rule: questions prefer facts that don't change; a time-dependent question states its date ("As of 2026, …"). The validator warns (without failing) about time-sensitive wording such as "current" or "latest" without "as of". <em>(built, #16)</em></td></tr>
@@ -56,7 +56,7 @@
     <tr><td>V7</td><td>The video opens with a ~3 s intro card (quiz title, subtitle if set, and question count) and closes with a ~3 s "Thanks for playing!" card. <em>(built, #11)</em></td></tr>
     <tr><td>V8</td><td>A quiz can be previewed in the browser before rendering, with play/pause, scrubbing, scene jumps and both orientations. <em>(built, #11)</em></td></tr>
     <tr><td>V9</td><td>Rendering is fast enough to batch: several browsers capture in parallel, so a video takes roughly as long as it plays (measured: a 42 s video in 30&ndash;40 s). Colours in the MP4 match the page (TV-range BT.709). <em>(built, #25)</em></td></tr>
-    <tr><td>V10</td><td>Every video carries the Quiz Quest logo: large on the intro and outro cards, and as a small, slightly transparent watermark in the bottom-right corner during the questions, never overlapping the question, answers, counter or timer. <em>(built, #29)</em></td></tr>
+    <tr><td>V10</td><td>Every video carries the library's logo, if it has one (the owner's: Quiz Quest): large on the intro and outro cards, and as a small, slightly transparent watermark in the bottom-right corner during the questions, never overlapping the question, answers, counter or timer. <em>(built, #29)</em></td></tr>
   </table>
 
   <h2>Publishing (Module 3)</h2>
@@ -64,9 +64,10 @@
     <tr><th>ID</th><th>Requirement</th></tr>
     <tr><td>P1</td><td>Rendered videos are uploaded to the owner's YouTube channel and added to a named playlist, which can be created if missing. <em>(built, #35)</em></td></tr>
     <tr><td>P2</td><td>Uploaded videos are public, not made for kids, category Education, with title, description (question count, countdown, allowed sources) and tags generated from the quiz. <em>(built, #35)</em></td></tr>
-    <tr><td>P3</td><td>A video is never uploaded twice: every upload is recorded in <code>publisher/uploads.csv</code> (in git) and quizzes already recorded are skipped. <em>(built, #35)</em></td></tr>
+    <tr><td>P3</td><td>A video is never uploaded twice: every upload is recorded in <code>library/uploads.csv</code> (in git) and quizzes already recorded are skipped. <em>(built, #35)</em></td></tr>
     <tr><td>P4</td><td>Videos uploaded by hand can be recorded ("adopted") without uploading them again, only after the owner has seen and confirmed the matches. <em>(built, #35)</em></td></tr>
     <tr><td>P5</td><td>Nothing is uploaded if any quiz in the request is not rendered, not valid, or not yet reviewed by the owner (unless explicitly allowed). <em>(built, #35)</em></td></tr>
+    <tr><td>P7</td><td>YouTube tags and hashtags come from the library's <code>brand/brand.json</code>, not from the code. <em>(built, #37)</em></td></tr>
     <tr><td>P6</td><td>Google credentials are never stored in git. <em>(built, #35)</em></td></tr>
   </table>
 
@@ -75,6 +76,11 @@
     <li>All tooling outside the browser page is Python, so the owner can maintain it.</li>
     <li>Rendered videos are not stored in git (large and regenerable).</li>
     <li>Error messages are written for a content editor, not a programmer.</li>
+    <li>Anyone can use the project without Claude or any AI tool: install, write, check, preview, render and publish are plain
+        commands, documented step by step in <code>README.md</code> and <code>docs/*.md</code> (Markdown, so GitHub displays them). (#37)</li>
+    <li>Everything specific to one owner (quizzes, IDs, logo, YouTube tags, upload record, videos) is in one library folder.
+        Deleting it is a fresh start, and the tools and tests work with any library, including none. (#37)</li>
+    <li>The code is MIT-licensed; the Quiz Quest name and logo are not. (#37)</li>
   </ul>
 
   <h2>Out of scope (for now)</h2>

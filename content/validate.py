@@ -3,7 +3,7 @@
 Usage:
     python content/validate.py AAA-0001 [AAB-0042 ...]     # by quiz ID
     python content/validate.py path/to/quiz.json           # by file
-    python content/validate.py --all                       # every quiz + the index
+    python content/validate.py --all                       # the whole library
 
 Exit code 0 if everything is valid, 1 otherwise. Errors are printed per quiz
 with the location of the problem, e.g. "questions[3].choices".
@@ -12,8 +12,9 @@ Checks:
   1. content/schema.json  - structure (id, fields, types, exactly 4 choices, ...)
   2. extra_checks()       - rules JSON Schema cannot express (duplicates,
                             sources outside the quiz's allowedSources)
-  3. a quiz.json's id must match its folder name (content/quizzes/<ID>/quiz.json)
-  4. --all also checks the library: quiz-index.csv vs folders (content/quiz_ids.py)
+  3. a quiz.json's id must match its folder name (library/quizzes/<ID>/quiz.json)
+  4. --all also checks the library as a whole: quiz-index.csv vs folders
+     (content/quiz_ids.py), and refreshes the quiz table in library/README.md
 
 Valid files can also get warnings (they do not fail validation):
   - time_sensitive_warnings() - wording like "current" or "latest" without
@@ -32,7 +33,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # so this works as a plain script
-from content.quiz_ids import ROOT, library_errors, quizzes_dir, resolve_quiz  # noqa: E402
+from content.library import show  # noqa: E402
+from content.quiz_ids import library_errors, quizzes_dir, resolve_quiz  # noqa: E402
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.json"
 
@@ -198,31 +200,36 @@ def _report(label: str, path: Path) -> bool:
     return True
 
 
-def main(argv: list[str], root: Path = ROOT) -> int:
+def main(argv: list[str], library: Path | None = None) -> int:
     if not argv:
         print(__doc__.strip())
         return 1
     all_ok = True
     if argv == ["--all"]:
-        quiz_files = sorted(quizzes_dir(root).glob("*/quiz.json"))
+        from content.readme_index import readme_path, refresh
+
+        quiz_files = sorted(quizzes_dir(library).glob("*/quiz.json"))
         for path in quiz_files:
             all_ok &= _report(path.parent.name, path)
-        problems = library_errors(root)
+        problems = library_errors(library)
+        if not problems and quiz_files and refresh(library):
+            print(f"      (updated the quiz table in {show(readme_path(library))})")
         if problems:
             all_ok = False
-            print("FAIL  library (quiz-index.csv and folders)")
+            print(f"FAIL  library {show(quizzes_dir(library).parent)}")
             for p in problems:
                 print(f"      - {p}")
         else:
             count = len(quiz_files)
-            print(f"OK    library: {count} {'quiz' if count == 1 else 'quizzes'}, index consistent")
+            print(f"OK    library {show(quizzes_dir(library).parent)}: "
+                  f"{count} {'quiz' if count == 1 else 'quizzes'}, index consistent")
         return 0 if all_ok else 1
     for arg in argv:
-        path = resolve_quiz(arg, root)
+        path = resolve_quiz(arg, library)
         label = arg if path != Path(arg) else str(path)
         if not path.exists() and path != Path(arg):
             print(f"FAIL  {arg}")
-            print(f"      - no quiz with this ID ({path.relative_to(root).as_posix()} not found)")
+            print(f"      - no quiz with this ID ({show(path)} not found)")
             all_ok = False
             continue
         all_ok &= _report(label, path)

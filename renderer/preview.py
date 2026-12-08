@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 
 from content.quiz_ids import is_valid_id, resolve_quiz  # noqa: E402
 from content.validate import validate_file  # noqa: E402
-from renderer.server import page_url, start_server  # noqa: E402
+from renderer.server import page_url, start_server, url_path  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,8 +40,10 @@ def main(argv: list[str] | None = None) -> int:
         for err in errors:
             print(f"  - {err}")
         return 1
-    if not quiz.is_relative_to(ROOT):
-        print(f"Cannot preview {quiz}: the quiz must be inside {ROOT}.")
+    try:
+        url_path(quiz)
+    except ValueError as e:
+        print(f"Cannot preview: {e}")
         return 1
 
     httpd, base = start_server()
