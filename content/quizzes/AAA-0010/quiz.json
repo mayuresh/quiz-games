@@ -1,0 +1,321 @@
+{
+  "id": "AAA-0010",
+  "title": "Alternating Current",
+  "subtitle": "NCERT Class 12 Physics · Chapter 7",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph107.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "What is the main reason ac is preferred over dc for power supply?",
+      "choices": [
+        "Ac has zero average current",
+        "Ac never causes Joule heating",
+        "Ac voltage is easily changed by transformers",
+        "Ac flows in one direction only"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=1"
+    },
+    {
+      "question": "For ac applied to a pure resistor, the voltage and current are",
+      "choices": [
+        "in phase",
+        "out of phase by π/2",
+        "out of phase by π/4",
+        "out of phase by π"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=2"
+    },
+    {
+      "question": "Average ac through a resistor is zero, yet heat is produced. Why?",
+      "choices": [
+        "Heating depends on i, not i²",
+        "Heating depends on i², always positive",
+        "The resistance changes each cycle",
+        "The current never reverses"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=3"
+    },
+    {
+      "question": "The rms current I is related to the peak current im by",
+      "choices": [
+        "I = √2 · im",
+        "I = im / 2",
+        "I = 2 · im",
+        "I = im / √2"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=3"
+    },
+    {
+      "question": "The household line voltage of 220 V refers to which value?",
+      "choices": [
+        "rms value",
+        "Peak value",
+        "Average value",
+        "Instantaneous value"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=4"
+    },
+    {
+      "question": "In a phasor diagram, the length of a phasor represents the",
+      "choices": [
+        "rms value",
+        "average value",
+        "peak value (amplitude)",
+        "phase angle"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=5"
+    },
+    {
+      "question": "Which expression gives inductive reactance XL?",
+      "choices": [
+        "1/ωC",
+        "ωL",
+        "1/ωL",
+        "ωC"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=6"
+    },
+    {
+      "question": "In a purely inductive ac circuit, the current",
+      "choices": [
+        "leads the voltage by π/2",
+        "is in phase with the voltage",
+        "leads the voltage by π",
+        "lags the voltage by π/2"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=6"
+    },
+    {
+      "question": "Inductive reactance is directly proportional to",
+      "choices": [
+        "resistance and frequency",
+        "capacitance and frequency",
+        "inductance only",
+        "inductance and frequency"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=6"
+    },
+    {
+      "question": "Average power supplied to a pure inductor over one full cycle is",
+      "choices": [
+        "zero",
+        "maximum",
+        "I²R",
+        "equal to V × I"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=7"
+    },
+    {
+      "question": "Which expression gives capacitive reactance XC?",
+      "choices": [
+        "ωC",
+        "ωL",
+        "1/ωC",
+        "1/ωL"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=8"
+    },
+    {
+      "question": "In a purely capacitive circuit, the current reaches its maximum",
+      "choices": [
+        "at the same time as voltage",
+        "a quarter period before voltage",
+        "a quarter period after voltage",
+        "half a period after voltage"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=9"
+    },
+    {
+      "question": "In a series LCR circuit, what is the same in R, L and C at any instant?",
+      "choices": [
+        "The current",
+        "The voltage",
+        "The reactance",
+        "The power"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=11"
+    },
+    {
+      "question": "The impedance Z of a series LCR circuit is",
+      "choices": [
+        "R + XC + XL",
+        "R² + (XC − XL)²",
+        "√(R² + (XC − XL)²)",
+        "√(XC − XL)"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=11"
+    },
+    {
+      "question": "In a series LCR circuit with XC > XL, the current",
+      "choices": [
+        "lags the source voltage",
+        "is in phase with the voltage",
+        "is always zero",
+        "leads the source voltage"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=12"
+    },
+    {
+      "question": "The solution obtained from a phasor diagram is called the",
+      "choices": [
+        "transient solution",
+        "steady-state solution",
+        "general solution",
+        "initial solution"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=12"
+    },
+    {
+      "question": "The resonant angular frequency ω₀ of a series LCR circuit is",
+      "choices": [
+        "√(LC)",
+        "1/√(LC)",
+        "1/(LC)",
+        "ω₀L/R"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=13"
+    },
+    {
+      "question": "To tune a radio to a station, what is varied in the tuning circuit?",
+      "choices": [
+        "The resistance",
+        "The source voltage",
+        "The antenna length",
+        "The capacitance"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=13"
+    },
+    {
+      "question": "Resonance is NOT possible in which of these circuits?",
+      "choices": [
+        "An RL circuit",
+        "A series LCR circuit",
+        "An LCR circuit with large R",
+        "An LCR circuit with small R"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=13"
+    },
+    {
+      "question": "In P = V I cos φ, the quantity cos φ is called the",
+      "choices": [
+        "impedance",
+        "quality factor",
+        "power factor",
+        "reactance"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=15"
+    },
+    {
+      "question": "A current that flows but dissipates no power is called",
+      "choices": [
+        "wattless current",
+        "rms current",
+        "eddy current",
+        "effective current"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=15"
+    },
+    {
+      "question": "A transformer works on the principle of",
+      "choices": [
+        "self-induction",
+        "mutual induction",
+        "resonance",
+        "Joule heating"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=18"
+    },
+    {
+      "question": "Compared with its primary, a step-up transformer's secondary has",
+      "choices": [
+        "fewer turns, more current",
+        "more turns, more current",
+        "fewer turns, less current",
+        "more turns, less current"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=19"
+    },
+    {
+      "question": "Energy loss due to eddy currents in a transformer is reduced by",
+      "choices": [
+        "using thick wire",
+        "winding coils one over the other",
+        "using a laminated core",
+        "using low-hysteresis material"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=20"
+    },
+    {
+      "question": "Why is generator voltage stepped up for long-distance transmission?",
+      "choices": [
+        "To raise the frequency",
+        "To reduce current and I²R loss",
+        "To increase the current",
+        "To make the power factor zero"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=20"
+    },
+    {
+      "question": "The power rating of an element used in ac circuits refers to its",
+      "choices": [
+        "average power",
+        "peak power",
+        "instantaneous power",
+        "maximum reactance"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=22"
+    },
+    {
+      "question": "The ac ampere is defined using which direction-independent property?",
+      "choices": [
+        "Force between parallel wires",
+        "Phase angle",
+        "Self-inductance",
+        "Joule heating"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=23"
+    },
+    {
+      "question": "Voltage and current shown as phasors are really",
+      "choices": [
+        "vector quantities",
+        "fixed vectors",
+        "scalar quantities",
+        "rotating vectors"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph107.pdf#page=23"
+    }
+  ]
+}
