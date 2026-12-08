@@ -132,6 +132,18 @@
   <p><strong>While it renders</strong> you can keep writing other quizzes, but do not switch git branches (the renderer reads its
      files from the project folder while it runs) and do not edit the quiz being rendered.</p>
 
+  <h2>Changing the logo</h2>
+  <ol>
+    <li>Put the new logo in <code>logo/</code> (a square PNG).</li>
+    <li>Make the copy the video uses, with the background cut away. For the current round badge
+        (centre 1024,1024, radius about 819 px in a 2048 px image) the command was:<br>
+        <code>ffmpeg -i logo/QuizQuestLogo.png -vf "crop=1640:1640:204:204,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(818-hypot(X-819.5,Y-819.5),0,1)',scale=480:480:flags=lanczos" -frames:v 1 renderer/web/brand/logo.png</code><br>
+        A logo that already has a transparent background only needs resizing to 480&times;480 px.</li>
+    <li>Preview a quiz to check it, then run the tests: they check the logo never overlaps the answers or timer.</li>
+  </ol>
+  <p>Size, position and opacity: <code>--logo-size</code> and <code>--logo-margin</code> in <code>renderer/web/style.css</code>,
+     <code>LOGO_OPACITY</code> in <code>renderer/web/quiz.js</code>.</p>
+
   <h2>Running tests</h2>
   <p><code>.\.venv\Scripts\python.exe -m pytest</code> from the project folder. Run before merging any change.
      This also validates every quiz in <code>content/quizzes/</code> and checks <code>quiz-index.csv</code> against the folders,
