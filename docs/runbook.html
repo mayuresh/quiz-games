@@ -55,7 +55,7 @@
     <li>Claude logs an issue and creates the quiz, which issues the next ID:<br>
         <code>.\.venv\Scripts\python.exe content\new_quiz.py "Planets of the Solar System" --description "..."</code><br>
         This creates <code>content/quizzes/&lt;ID&gt;/quiz.json</code> and <code>README.md</code> and adds the quiz to
-        <code>quiz-index.csv</code>. Claude tells you the ID.</li>
+        <code>quiz-index.csv</code> and to the quiz table in the root <code>README.md</code>. Claude tells you the ID.</li>
     <li>Claude researches the topic and fills in the questions and the README.
         Every question gets a <code>source</code> link where its answer can be verified, the correct answers
         are spread across A–D, and numbers are kept together with their units (non-breaking space).</li>
@@ -94,6 +94,9 @@
     <li><strong>Delete:</strong> delete the quiz's folder and change its status in <code>quiz-index.csv</code> from
         <code>active</code> to <code>retired</code>. Never delete the row: it is what stops the ID from being issued again.</li>
     <li>Never change a quiz's ID or create quiz folders by hand; always use <code>new_quiz.py</code>.</li>
+    <li><strong>After any of these, or after adding questions or finishing a review:</strong> refresh the quiz table in the root
+        <code>README.md</code> with <code>.\.venv\Scripts\python.exe content\readme_index.py</code>. Never edit the table by hand;
+        the tests fail if it is out of date.</li>
   </ul>
 
   <h2>Previewing a quiz</h2>

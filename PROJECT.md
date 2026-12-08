@@ -45,7 +45,10 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              then `.\.venv\Scripts\python.exe -m playwright install chromium`
 - Test:      `.\.venv\Scripts\python.exe -m pytest` (renderer tests drive headless Chromium, ~15 s)
 - New quiz:  `.\.venv\Scripts\python.exe content\new_quiz.py "<title>" --description "<one or two sentences>"`
-             (the ONLY way to issue a quiz ID; never pick or edit IDs by hand)
+             (the ONLY way to issue a quiz ID; never pick or edit IDs by hand; also adds it to README.md's table)
+- Quiz table: `.\.venv\Scripts\python.exe content\readme_index.py` refreshes the quiz table in the root README.md after
+             editing questions, titles or review notes (`--check` only reports). Generated: never edit it by hand;
+             a test fails if it is stale.
 - Validate:  `.\.venv\Scripts\python.exe content\validate.py <ID>` or `--all` (every quiz + index)
 - Preview:   `.\.venv\Scripts\python.exe renderer\preview.py <ID> [--orientation vertical]`
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
