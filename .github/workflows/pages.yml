@@ -1,0 +1,45 @@
+# Publishes the quiz web pages (renderer/html_quiz.py) to GitHub Pages.
+#
+# One-time setup on GitHub: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# The folder published is library/site by default. If your pages are elsewhere (QUIZ_SITE in .env),
+# set a repository variable PAGES_DIR to the same folder: Settings -> Secrets and variables ->
+# Actions -> Variables. Runs on every push to main, or by hand from the Actions tab.
+name: Publish quiz pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_DIR: ${{ vars.PAGES_DIR || 'library/site' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the pages folder exists
+        run: |
+          if [ ! -d "$PAGES_DIR" ]; then
+            echo "::error::No folder '$PAGES_DIR'. Make pages with renderer/html_quiz.py, or set the PAGES_DIR variable."
+            exit 1
+          fi
+          ls -la "$PAGES_DIR"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.PAGES_DIR }}
+      - id: deployment
+        uses: actions/deploy-pages@v4
