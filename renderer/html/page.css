@@ -208,6 +208,18 @@ a:hover { color: var(--text); }
 .r-choices li.wrong { background: rgba(255, 107, 74, 0.16); color: var(--text); outline: 2px solid var(--urgent); }
 .r-note { font-size: 14px; color: var(--muted); }
 
+/* ---------- credit line ---------- */
+
+#credit {
+  padding: 0 16px 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.8;
+}
+#app { min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+
 /* ---------- sound button ---------- */
 
 #mute-btn {

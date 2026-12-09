@@ -41,9 +41,14 @@
 
   // ----- static text -------------------------------------------------------------
 
-  document.querySelectorAll(".brand-logo").forEach((img) => {
-    if (data.logo) { img.src = data.logo; img.hidden = false; }
-  });
+  // Logo: logo.png beside this page, shown only once it has loaded (missing -> stays hidden).
+  if (data.logo) {
+    document.querySelectorAll(".brand-logo").forEach((img) => {
+      img.addEventListener("load", () => { img.hidden = false; });
+      img.src = data.logo;
+    });
+  }
+  if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
   if (data.subtitle) { $("start-subtitle").textContent = data.subtitle; $("start-subtitle").hidden = false; }
   $("start-info").textContent =

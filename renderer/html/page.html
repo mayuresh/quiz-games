@@ -13,7 +13,8 @@
 <body>
 <!--
   A self-contained interactive quiz, made by renderer/html_quiz.py from {{QUIZ_ID}}.
-  Everything (styles, script, quiz data, logo, fonts) is inside this one file.
+  Everything (styles, script, quiz data, fonts) is inside this one file; the logo is
+  logo.png beside it, shown only if present.
   Edit the quiz's quiz.json and rebuild rather than editing this page.
 -->
 <main id="app">
@@ -78,6 +79,8 @@
   </section>
 
 </main>
+
+<footer id="credit" hidden></footer>
 
 <button id="mute-btn" type="button" aria-pressed="false" title="Sound on (M to mute)">
   <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>

@@ -6,21 +6,24 @@ countdown so the timeout tests don't have to wait.
 """
 
 import json
+import os
 import re
+from pathlib import Path
 
 import pytest
 
-from content.library import logo_path
+from content.library import credit, logo_path, site_dir
 from renderer import html_quiz
 from renderer.html_quiz import PageError, build_page, main, write_page
 from tests.renderer.conftest import SAMPLE_QUIZ
 
 COUNTDOWN_MS = 10_000  # the fixture's countdownSeconds
+CREDIT = "Created by Test Quizzes. All rights reserved."
 
 
 @pytest.fixture(scope="module")
 def page_file(tmp_path_factory):
-    return write_page(SAMPLE_QUIZ, tmp_path_factory.mktemp("page"), logo_path())
+    return write_page(SAMPLE_QUIZ, tmp_path_factory.mktemp("page"), logo_path(), CREDIT)
 
 
 @pytest.fixture
@@ -28,13 +31,13 @@ def quiz_page(browser, page_file):
     """quiz_page(width, height) -> the built page, opened from disk, with a fake clock."""
     pages = []
 
-    def _open(width=1280, height=800):
+    def _open(width=1280, height=800, file=None):
         page = browser.new_page(viewport={"width": width, "height": height})
         pages.append(page)
         page.errors = []
         page.on("pageerror", lambda e: page.errors.append(str(e)))
         page.clock.install()
-        page.goto(page_file.as_uri())
+        page.goto((file or page_file).as_uri())
         return page
 
     yield _open
@@ -61,12 +64,14 @@ def test_page_is_one_self_contained_file(page_file):
     assert not re.search(r"<link[^>]+stylesheet", text)
     assert not re.search(r"url\((?!\"?data:)", text), "CSS must only use embedded data: URLs"
     assert text.count("data:font/woff;base64,") >= 1
-    assert "data:image/png;base64," in text  # the library logo
+    # The logo is a separate file beside the page, shared by every page in the folder.
+    assert "data:image/png" not in text
+    assert (page_file.parent / "logo.png").read_bytes() == logo_path().read_bytes()
 
 
 def test_fonts_are_cut_down_to_the_quiz_letters(page_file):
-    # The two full fonts are about 2.8 MB; the whole page with logo should be far smaller.
-    assert page_file.stat().st_size < 400_000
+    # The two full fonts are about 2.8 MB; the page should be far smaller.
+    assert page_file.stat().st_size < 250_000
 
 
 def test_fallback_font_only_when_the_quiz_needs_it(tmp_path):
@@ -112,20 +117,38 @@ def test_local_image_is_put_inside_the_page(tmp_path):
     quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
     quiz["questions"][0]["image"] = "pic.png"
     (tmp_path / "pic.png").write_bytes(logo_path().read_bytes())
-    data = html_quiz.page_data(quiz, tmp_path, None)
+    data = html_quiz.page_data(quiz, tmp_path, with_logo=False)
     assert data["questions"][0]["image"].startswith("data:image/png;base64,")
     assert "logo" not in data
     quiz["questions"][0]["image"] = "missing.png"
     with pytest.raises(PageError, match="Image not found"):
-        html_quiz.page_data(quiz, tmp_path, None)
+        html_quiz.page_data(quiz, tmp_path)
 
 
 def test_command_line(tmp_path, capsys):
     assert main([str(SAMPLE_QUIZ), "--out", str(tmp_path), "--no-logo"]) == 0
     assert (tmp_path / "TST-0001.html").exists()
-    assert "data:image/png" not in (tmp_path / "TST-0001.html").read_text(encoding="utf-8")
+    assert not (tmp_path / "logo.png").exists()
+    assert '"logo"' not in (tmp_path / "TST-0001.html").read_text(encoding="utf-8")
     assert main(["ZZZ-9999", "--out", str(tmp_path)]) == 1
     assert "No quiz with ID ZZZ-9999" in capsys.readouterr().out
+
+
+def test_pages_go_to_the_site_folder_which_can_be_moved(tmp_path, monkeypatch):
+    monkeypatch.delenv("QUIZ_SITE", raising=False)
+    assert site_dir() == Path(os.environ["QUIZ_LIBRARY"]).resolve() / "site"
+    monkeypatch.setenv("QUIZ_SITE", str(tmp_path / "my-pages"))
+    assert site_dir() == tmp_path / "my-pages"
+    assert main([str(SAMPLE_QUIZ)]) == 0
+    assert (tmp_path / "my-pages" / "TST-0001.html").exists()
+    assert (tmp_path / "my-pages" / "logo.png").exists()
+
+
+def test_credit_comes_from_the_library_brand(tmp_path):
+    assert credit(tmp_path) == ""  # no brand.json: no credit line
+    (tmp_path / "brand").mkdir()
+    (tmp_path / "brand" / "brand.json").write_text('{"credit": " Made by Me. "}', encoding="utf-8")
+    assert credit(tmp_path) == "Made by Me."
 
 
 # ----- playing it ----------------------------------------------------------------------------
@@ -134,8 +157,21 @@ def test_start_screen(quiz_page, sample_quiz):
     page = quiz_page()
     assert page.inner_text("#start-title") == sample_quiz["title"]
     assert "10 questions" in page.inner_text("#start-info")
-    assert page.is_visible("#start .brand-logo")
+    page.wait_for_selector("#start .brand-logo", state="visible")  # logo.png beside the page
     assert page.is_hidden("#question")
+    assert page.inner_text("#credit") == CREDIT
+
+
+def test_missing_logo_is_simply_left_out_and_credit_still_shows(quiz_page, page_file, tmp_path):
+    lone = tmp_path / page_file.name
+    lone.write_bytes(page_file.read_bytes())  # no logo.png in this folder
+    page = quiz_page(file=lone)
+    page.wait_for_load_state("load")
+    assert page.is_hidden("#start .brand-logo")
+    assert page.inner_text("#credit") == CREDIT
+    page.click("#start-btn")
+    page.click(f".choice[data-index='{correct_index(page, 0)}']")
+    assert page.errors == []
 
 
 def test_right_answer_turns_yellow_and_scores(quiz_page):
