@@ -1,0 +1,376 @@
+{
+  "id": "AAA-0031",
+  "title": "Sexual Reproduction in Flowering Plants",
+  "subtitle": "NCERT Class 12 Biology · Chapter 1",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo101.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Panchanan Maheshwari popularised the use of which characters in taxonomy?",
+      "choices": [
+        "Embryological characters",
+        "Biochemical characters",
+        "Anatomical characters",
+        "Cytological characters"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=2"
+    },
+    {
+      "question": "What are the end products of sexual reproduction in flowering plants?",
+      "choices": [
+        "Flowers and buds",
+        "Fruits and seeds",
+        "Pollen and ovules",
+        "Roots and shoots"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=3"
+    },
+    {
+      "question": "The androecium of a flower consists of a whorl of which structures?",
+      "choices": [
+        "Carpels",
+        "Petals",
+        "Stamens",
+        "Sepals"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=4"
+    },
+    {
+      "question": "An anther in which each lobe has two theca is described as what?",
+      "choices": [
+        "Monothecous",
+        "Tetragonal",
+        "Bilocular",
+        "Dithecous"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=5"
+    },
+    {
+      "question": "Which innermost wall layer of the microsporangium nourishes developing pollen?",
+      "choices": [
+        "Tapetum",
+        "Endothecium",
+        "Epidermis",
+        "Middle layers"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=5"
+    },
+    {
+      "question": "Forming microspores from a pollen mother cell by meiosis is called what?",
+      "choices": [
+        "Megasporogenesis",
+        "Microsporogenesis",
+        "Embryogeny",
+        "Gametogenesis"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=6"
+    },
+    {
+      "question": "The hard exine of a pollen grain is made up of which substance?",
+      "choices": [
+        "Cellulose",
+        "Pectin",
+        "Sporopollenin",
+        "Lignin"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=7"
+    },
+    {
+      "question": "Which weed, which came into India with imported wheat, causes pollen allergy?",
+      "choices": [
+        "Water hyacinth",
+        "Orobanche",
+        "Striga",
+        "Parthenium"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=7"
+    },
+    {
+      "question": "Pollen grains of many species can be stored for years in what?",
+      "choices": [
+        "Liquid nitrogen",
+        "Sugar solution",
+        "Butter paper bags",
+        "Dry ice"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=8"
+    },
+    {
+      "question": "A gynoecium whose several pistils are fused together is called what?",
+      "choices": [
+        "Apocarpous",
+        "Syncarpous",
+        "Monocarpellary",
+        "Monoecious"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=8"
+    },
+    {
+      "question": "Which region of the ovule marks its junction with the funicle?",
+      "choices": [
+        "Chalaza",
+        "Micropyle",
+        "Hilum",
+        "Nucellus"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=9"
+    },
+    {
+      "question": "Embryo sac formation from a single megaspore is termed what?",
+      "choices": [
+        "Bisporic development",
+        "Free-nuclear division",
+        "Polyembryony",
+        "Monosporic development"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=10"
+    },
+    {
+      "question": "Which cells of the embryo sac bear the filiform apparatus?",
+      "choices": [
+        "Synergids",
+        "Antipodals",
+        "Egg cell",
+        "Central cell"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=11"
+    },
+    {
+      "question": "What is special about cleistogamous flowers?",
+      "choices": [
+        "They lack stamens",
+        "They do not open at all",
+        "They are wind pollinated",
+        "They are always unisexual"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=12"
+    },
+    {
+      "question": "Pollen moving to another flower on the same plant is which type of pollination?",
+      "choices": [
+        "Autogamy",
+        "Xenogamy",
+        "Geitonogamy",
+        "Cleistogamy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=12"
+    },
+    {
+      "question": "On a corn cob, the 'ears' that wave in the wind are actually what?",
+      "choices": [
+        "Bracts and petals",
+        "Anthers and filaments",
+        "Pollen tubes",
+        "Stigma and style"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=13"
+    },
+    {
+      "question": "Which of these is a water-pollinated plant named in the book?",
+      "choices": [
+        "Vallisneria",
+        "Water lily",
+        "Water hyacinth",
+        "Yucca"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=13"
+    },
+    {
+      "question": "Which animals are the dominant biotic pollinating agents?",
+      "choices": [
+        "Bats",
+        "Bees",
+        "Birds",
+        "Beetles"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=14"
+    },
+    {
+      "question": "Insects that eat pollen or nectar without pollinating flowers are called what?",
+      "choices": [
+        "Pollinators",
+        "Floral parasites",
+        "Pollen/nectar robbers",
+        "Seed predators"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=15"
+    },
+    {
+      "question": "Which plant has male and female flowers on different plants (dioecy)?",
+      "choices": [
+        "Castor",
+        "Maize",
+        "Viola",
+        "Papaya"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=15"
+    },
+    {
+      "question": "The pistil's 'dialogue' with pollen during recognition is mediated by what?",
+      "choices": [
+        "Chemical components",
+        "Electrical signals",
+        "Water currents",
+        "Light signals"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=16"
+    },
+    {
+      "question": "Removing anthers from a flower bud before they dehisce is called what?",
+      "choices": [
+        "Bagging",
+        "Emasculation",
+        "Rebagging",
+        "Pollination"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=17"
+    },
+    {
+      "question": "Fusion of a male gamete with the two polar nuclei is called what?",
+      "choices": [
+        "Syngamy",
+        "Apomixis",
+        "Triple fusion",
+        "Polyembryony"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=18"
+    },
+    {
+      "question": "The water of a tender coconut is which kind of endosperm?",
+      "choices": [
+        "Cellular endosperm",
+        "Perisperm",
+        "Residual nucellus",
+        "Free-nuclear endosperm"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=19"
+    },
+    {
+      "question": "In the grass family, the single cotyledon of the embryo is called what?",
+      "choices": [
+        "Scutellum",
+        "Coleoptile",
+        "Coleorrhiza",
+        "Plumule"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=19"
+    },
+    {
+      "question": "In a grass embryo, which hollow structure encloses the shoot apex?",
+      "choices": [
+        "Coleorrhiza",
+        "Coleoptile",
+        "Scutellum",
+        "Hypocotyl"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=20"
+    },
+    {
+      "question": "Residual, persistent nucellus in seeds like black pepper and beet is called?",
+      "choices": [
+        "Pericarp",
+        "Endosperm",
+        "Perisperm",
+        "Seed coat"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=20"
+    },
+    {
+      "question": "Apple and strawberry are false fruits because which part helps form the fruit?",
+      "choices": [
+        "Ovule",
+        "Style",
+        "Integument",
+        "Thalamus"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=20"
+    },
+    {
+      "question": "Banana is an example of which kind of fruit, developed without fertilisation?",
+      "choices": [
+        "Parthenocarpic fruit",
+        "False fruit",
+        "Apomictic fruit",
+        "Dry fruit"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=21"
+    },
+    {
+      "question": "The oldest record of a viable seed is of which plant from the Arctic Tundra?",
+      "choices": [
+        "Phoenix dactylifera",
+        "Lupinus arcticus",
+        "Ficus",
+        "Orobanche"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=22"
+    },
+    {
+      "question": "Producing seeds without fertilisation, as in some grasses, is called what?",
+      "choices": [
+        "Parthenocarpy",
+        "Polyembryony",
+        "Apomixis",
+        "Geitonogamy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=22"
+    },
+    {
+      "question": "The occurrence of more than one embryo in a seed is called what?",
+      "choices": [
+        "Apomixis",
+        "Parthenocarpy",
+        "Double fertilisation",
+        "Polyembryony"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=23"
+    },
+    {
+      "question": "According to the summary, which are the abiotic agents of pollination?",
+      "choices": [
+        "Wind and water",
+        "Insects and birds",
+        "Bats and wind",
+        "Water and insects"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo101.pdf#page=24"
+    }
+  ]
+}

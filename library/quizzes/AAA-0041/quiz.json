@@ -1,0 +1,244 @@
+{
+  "id": "AAA-0041",
+  "title": "Organisms and Populations",
+  "subtitle": "NCERT Class 12 Biology · Chapter 11",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo111.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Who is revered as the Father of Ecology in India?",
+      "choices": [
+        "W. H. Pearsall",
+        "Ramdeo Misra",
+        "Sanjay Gandhi",
+        "Salim Ali"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=2"
+    },
+    {
+      "question": "When we ask why a bird sings, what does a 'why-type' question seek?",
+      "choices": [
+        "The mechanism of the process",
+        "The voice box involved",
+        "The significance of the process",
+        "The time of the process"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=3"
+    },
+    {
+      "question": "Ecology is basically concerned with which four levels of biological organisation?",
+      "choices": [
+        "Organisms, populations, communities, biomes",
+        "Cells, tissues, organs, organisms",
+        "Molecules, cells, organisms, biomes",
+        "Genes, cells, populations, ecosystems"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=4"
+    },
+    {
+      "question": "What does the shape of a population's age pyramid reflect?",
+      "choices": [
+        "Its sex ratio only",
+        "Its growth status",
+        "Its carrying capacity",
+        "Its habitat size"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=4"
+    },
+    {
+      "question": "For one huge banyan tree among many carrot grass plants, which measures population size better?",
+      "choices": [
+        "Total number of trees",
+        "Fish caught per trap",
+        "Per cent cover or biomass",
+        "Pug marks and pellets"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=5"
+    },
+    {
+      "question": "Which two processes add to the density of a population?",
+      "choices": [
+        "Mortality and emigration",
+        "Natality and emigration",
+        "Mortality and immigration",
+        "Natality and immigration"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=6"
+    },
+    {
+      "question": "When a new habitat is just being colonised, which may add most to population growth?",
+      "choices": [
+        "Mortality",
+        "Immigration",
+        "Emigration",
+        "Birth rate"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=6"
+    },
+    {
+      "question": "In the equation dN/dt = rN, what is r called?",
+      "choices": [
+        "Carrying capacity",
+        "Per capita death rate",
+        "Intrinsic rate of natural increase",
+        "Darwinian fitness ceiling"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=7"
+    },
+    {
+      "question": "Exponential growth of a population, plotted against time, gives which curve?",
+      "choices": [
+        "J-shaped curve",
+        "Sigmoid curve",
+        "Bell-shaped curve",
+        "Flat straight line"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=7"
+    },
+    {
+      "question": "A population growing with limited resources, plotted against time, gives which curve?",
+      "choices": [
+        "J-shaped curve",
+        "Inverted pyramid",
+        "Straight rising line",
+        "Sigmoid curve"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=8"
+    },
+    {
+      "question": "Why is the logistic growth model considered more realistic than the exponential one?",
+      "choices": [
+        "Birth rates never change",
+        "Resources are finite and become limiting",
+        "Populations never emigrate",
+        "Predators are always absent"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=9"
+    },
+    {
+      "question": "Pacific salmon fish and bamboo are examples of organisms that do what?",
+      "choices": [
+        "Breed many times in life",
+        "Make many tiny offspring",
+        "Breed only once in their lifetime",
+        "Reproduce only asexually"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=9"
+    },
+    {
+      "question": "In which interaction is one species harmed while the other is unaffected?",
+      "choices": [
+        "Commensalism",
+        "Mutualism",
+        "Parasitism",
+        "Amensalism"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=10"
+    },
+    {
+      "question": "How was the invasive prickly pear cactus in Australia finally brought under control?",
+      "choices": [
+        "Introducing a cactus-feeding moth",
+        "Spraying chemical herbicides",
+        "Grazing by goats",
+        "Burning the rangeland"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=10"
+    },
+    {
+      "question": "How does the Monarch butterfly get the chemical that makes it distasteful to birds?",
+      "choices": [
+        "It makes it only as an adult",
+        "Caterpillar feeds on a poisonous weed",
+        "It absorbs it from nectar",
+        "It takes it from bird droppings"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=11"
+    },
+    {
+      "question": "In Connell's experiments on Scottish coasts, which barnacle dominated the intertidal area?",
+      "choices": [
+        "Chathamalus",
+        "Pisaster",
+        "Ophrys",
+        "Balanus"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=12"
+    },
+    {
+      "question": "Which mechanism lets competing species co-exist, e.g. by feeding at different times?",
+      "choices": [
+        "Competitive release",
+        "Resource partitioning",
+        "Competitive exclusion",
+        "Brood parasitism"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=12"
+    },
+    {
+      "question": "What has the parasitic plant Cuscuta lost in the course of evolution?",
+      "choices": [
+        "Its roots and seeds",
+        "Its flowers and fruits",
+        "Its chlorophyll and leaves",
+        "Its stem and tendrils"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=13"
+    },
+    {
+      "question": "Cattle egrets foraging near grazing cattle are a classic example of which interaction?",
+      "choices": [
+        "Commensalism",
+        "Predation",
+        "Amensalism",
+        "Competition"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=14"
+    },
+    {
+      "question": "How does the Mediterranean orchid Ophrys get a bee to pollinate it?",
+      "choices": [
+        "By 'sexual deceit'",
+        "By offering nectar",
+        "By offering pollen as food",
+        "By offering its seeds"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=15"
+    },
+    {
+      "question": "Per the chapter summary, what does the intrinsic rate of natural increase (r) measure?",
+      "choices": [
+        "Maximum size a habitat supports",
+        "Ratio of females to males",
+        "Number of immigrants per year",
+        "Inherent potential of a population to grow"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo111.pdf#page=16"
+    }
+  ]
+}

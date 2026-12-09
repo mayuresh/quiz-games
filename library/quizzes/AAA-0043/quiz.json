@@ -1,0 +1,189 @@
+{
+  "id": "AAA-0043",
+  "title": "Biodiversity and Conservation",
+  "subtitle": "NCERT Class 12 Biology · Chapter 13",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo113.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Which sociobiologist popularised the term 'biodiversity'?",
+      "choices": [
+        "Edward Wilson",
+        "Paul Ehrlich",
+        "David Tilman",
+        "Robert May"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=1"
+    },
+    {
+      "question": "Genetic diversity in Rauwolfia vomitoria shows up as varying levels of which active chemical?",
+      "choices": [
+        "Tannin",
+        "Resin",
+        "Reserpine",
+        "Lubricant"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=2"
+    },
+    {
+      "question": "Among animals, which taxonomic group is the most species-rich?",
+      "choices": [
+        "Fishes",
+        "Insects",
+        "Amphibians",
+        "Molluscs"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=3"
+    },
+    {
+      "question": "Why is the number of prokaryotic species so uncertain?",
+      "choices": [
+        "They are too large to count",
+        "They live only in the tropics",
+        "They became extinct long ago",
+        "Many cannot be cultured in labs"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=3"
+    },
+    {
+      "question": "According to the latitudinal gradient, species diversity generally...",
+      "choices": [
+        "rises from equator to poles",
+        "is the same at all latitudes",
+        "falls from equator towards poles",
+        "peaks in temperate regions"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=4"
+    },
+    {
+      "question": "Who observed that species richness rises with explored area, but only up to a limit?",
+      "choices": [
+        "Alexander von Humboldt",
+        "Edward Wilson",
+        "Paul Ehrlich",
+        "David Tilman"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=5"
+    },
+    {
+      "question": "On a normal (non-log) scale, the species-area relationship has what shape?",
+      "choices": [
+        "A straight line",
+        "A bell-shaped curve",
+        "An S-shaped curve",
+        "A rectangular hyperbola"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=5"
+    },
+    {
+      "question": "In Tilman's outdoor plot experiments, plots with more species showed what?",
+      "choices": [
+        "More invasions by aliens",
+        "Less yearly variation in biomass",
+        "Lower total productivity",
+        "Faster species extinction"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=6"
+    },
+    {
+      "question": "The 'rivet popper hypothesis', comparing an ecosystem to an airplane, was used by whom?",
+      "choices": [
+        "Robert May",
+        "Edward Wilson",
+        "Paul Ehrlich",
+        "David Tilman"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=6"
+    },
+    {
+      "question": "Which cause in the 'Evil Quartet' is the most important driver of extinction?",
+      "choices": [
+        "Habitat loss and fragmentation",
+        "Over-exploitation",
+        "Alien species invasions",
+        "Co-extinctions"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=7"
+    },
+    {
+      "question": "Introducing the Nile perch into Lake Victoria led to the extinction of which fish?",
+      "choices": [
+        "African catfish",
+        "Indigenous catfish",
+        "Steller's sea cow",
+        "Cichlid fish"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=8"
+    },
+    {
+      "question": "When a host fish species dies out and its unique parasites die with it, this is called...",
+      "choices": [
+        "Habitat fragmentation",
+        "Co-extinctions",
+        "Over-exploitation",
+        "Alien invasion"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=8"
+    },
+    {
+      "question": "The idea that every species has intrinsic value belongs to which conservation argument?",
+      "choices": [
+        "Narrowly utilitarian",
+        "Broadly utilitarian",
+        "Ethical",
+        "Economic"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=9"
+    },
+    {
+      "question": "Biodiversity hotspots are regions with very high species richness and high degree of...",
+      "choices": [
+        "endemism",
+        "glaciation",
+        "seasonality",
+        "pollution"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=9"
+    },
+    {
+      "question": "Which of these is an ex situ way of conserving threatened species?",
+      "choices": [
+        "National park",
+        "Sacred grove",
+        "Biosphere reserve",
+        "Botanical garden"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=10"
+    },
+    {
+      "question": "Per the summary, which group has more species than all vertebrate species combined?",
+      "choices": [
+        "Insects",
+        "Fungi",
+        "Bryophytes",
+        "Gymnosperms"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo113.pdf#page=11"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "AAA-0042",
+  "title": "Ecosystem",
+  "subtitle": "NCERT Class 12 Biology · Chapter 12",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo112.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Which of these is given as an example of an aquatic ecosystem?",
+      "choices": [
+        "Estuary",
+        "Grassland",
+        "Desert",
+        "Forest"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=1"
+    },
+    {
+      "question": "What is the vertical distribution of species occupying different levels in an ecosystem called?",
+      "choices": [
+        "Species composition",
+        "Stratification",
+        "Fragmentation",
+        "Humification"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=2"
+    },
+    {
+      "question": "How is net primary productivity (NPP) obtained from gross primary productivity?",
+      "choices": [
+        "GPP plus respiration losses",
+        "Secondary productivity minus R",
+        "GPP multiplied by respiration",
+        "GPP minus respiration losses"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=3"
+    },
+    {
+      "question": "What is the breakdown of detritus into smaller particles by detritivores like earthworms called?",
+      "choices": [
+        "Leaching",
+        "Fragmentation",
+        "Catabolism",
+        "Mineralisation"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=3"
+    },
+    {
+      "question": "Which dark, amorphous, colloidal substance is highly resistant to microbial action?",
+      "choices": [
+        "Detritus",
+        "Lignin",
+        "Humus",
+        "Chitin"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=4"
+    },
+    {
+      "question": "Decomposition is slower when the detritus is rich in which substances?",
+      "choices": [
+        "Sugars",
+        "Nitrogen",
+        "Water-soluble substances",
+        "Lignin and chitin"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=4"
+    },
+    {
+      "question": "Which ecosystem is the exception to the sun being the only source of energy?",
+      "choices": [
+        "Deep sea hydro-thermal ecosystem",
+        "Estuary ecosystem",
+        "Grassland ecosystem",
+        "Pond ecosystem"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=5"
+    },
+    {
+      "question": "In a terrestrial ecosystem, a much larger fraction of energy flows through which pathway?",
+      "choices": [
+        "Grazing food chain",
+        "Detritus food chain",
+        "Aquatic food chain",
+        "Pyramid of numbers"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=6"
+    },
+    {
+      "question": "What is the mass of living material at a trophic level at a particular time called?",
+      "choices": [
+        "Detritus",
+        "Biomass pyramid",
+        "Standing crop",
+        "Net productivity"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=7"
+    },
+    {
+      "question": "What does the base of each ecological pyramid represent?",
+      "choices": [
+        "Top consumers",
+        "Decomposers",
+        "Herbivores",
+        "Producers"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=8"
+    },
+    {
+      "question": "When a sparrow eats insects and worms, what kind of consumer is it?",
+      "choices": [
+        "Secondary consumer",
+        "Primary consumer",
+        "Producer",
+        "Decomposer"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=9"
+    },
+    {
+      "question": "Why can a pyramid of energy never be inverted?",
+      "choices": [
+        "Producers are fewer in number",
+        "Some energy is lost as heat",
+        "Fish outweigh phytoplankton",
+        "Decomposers return energy"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=9"
+    },
+    {
+      "question": "What is the reservoir for a sedimentary nutrient cycle such as phosphorus?",
+      "choices": [
+        "Atmosphere",
+        "Hydrosphere",
+        "Earth's crust",
+        "Ocean surface"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=10"
+    },
+    {
+      "question": "Which organisms are given no place in ecological pyramids, despite their vital role?",
+      "choices": [
+        "Herbivores",
+        "Producers",
+        "Top carnivores",
+        "Saprophytes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo112.pdf#page=10"
+    }
+  ]
+}
