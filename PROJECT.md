@@ -80,7 +80,8 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 ## Constraints and quirks
 - Rendered videos (`library/output/`) and captured frames are large and are NOT committed to git.
 - Sounds are synthesized in code — no licensed audio assets.
-- Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
+- Trivia accuracy matters: every question needs a `source` link (or, for material with no web link, a plain-text `citation`), and the owner checks every answer before rendering.
+- `reference-docs/` holds the owner's source material (e.g. course slide PDFs). It is git-ignored: never commit anything from it. Quizzes are edited as JSON only.
 - Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `library/quizzes/<ID>/` (`quiz.json` + `README.md`)
   and is listed in `library/quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
   never delete the row; also delete its page `library/site/<ID>.html` and run `renderer\site_index.py`. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).

@@ -83,6 +83,8 @@ def page_data(quiz: dict, quiz_dir: Path, with_logo: bool = True, credit: str = 
         item = {"question": q["question"], "choices": q["choices"], "correctIndex": q["correctIndex"]}
         if q.get("source"):
             item["source"] = q["source"]
+        if q.get("citation"):
+            item["citation"] = q["citation"]
         if q.get("image"):
             item["image"] = _image_src(q["image"], quiz_dir)
         questions.append(item)
@@ -94,6 +96,8 @@ def page_data(quiz: dict, quiz_dir: Path, with_logo: bool = True, credit: str = 
     }
     if quiz.get("subtitle"):
         data["subtitle"] = quiz["subtitle"]
+    if quiz.get("attribution"):
+        data["attribution"] = quiz["attribution"]
     # Where the score screen's "more quizzes" button goes: the quiz's group page
     # (renderer/grouping.py), or the site's home page for a quiz without a group.
     group, _ = split_subtitle(quiz.get("subtitle"))

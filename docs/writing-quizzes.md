@@ -45,6 +45,7 @@ A full version is in [`examples/example-quiz.json`](../examples/example-quiz.jso
 | `subtitle` | no | Shown smaller under the title, e.g. `"NCERT Class 12 Physics · Chapter 1"`. Under about 50 characters |
 | `settings.countdownSeconds` | no | Seconds to answer each question, 3 to 60. Default 10 |
 | `allowedSources` | no | A list of web addresses. If present, every question's `source` must be one of them (see [Single-source quizzes](#single-source-quizzes)) |
+| `attribution` | no | Credit for the material the quiz is based on, e.g. `"Based on the Fundamentals of Biochemical Engineering course slides, MIT ADT University (CC BY-NC-ND 4.0)."`. Shown on the quiz's web page and in the YouTube description |
 | `questions` | yes | The list of questions, in the order they are shown. At least one |
 
 ## Each question
@@ -54,7 +55,10 @@ A full version is in [`examples/example-quiz.json`](../examples/example-quiz.jso
 | `question` | yes | The question text |
 | `choices` | yes | Exactly four answers, shown as A, B, C, D |
 | `correctIndex` | yes | Which choice is right, **counting from 0**: `0` = A, `1` = B, `2` = C, `3` = D |
-| `source` | yes | A web link where the answer can be checked. Not shown in the video; it's for you and anyone checking your facts |
+| `source` | yes* | A web link where the answer can be checked. Not shown in the video; it's for you and anyone checking your facts |
+| `citation` | yes* | Instead of `source`, when the material isn't online: plain text saying where the answer is, e.g. `"Biochem Engineering Module 1, slide 8"`. Shown as text on the web page |
+
+\* Each question needs a `source` or a `citation`.
 | `image` | no | A picture shown with the question: a file name next to `quiz.json` (e.g. `"saturn.jpg"`, with the file in the same folder) or a full web address. Leave it out for no picture |
 
 The text shrinks automatically to fit, but short questions and answers read best in a video.

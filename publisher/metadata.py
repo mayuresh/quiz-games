@@ -42,7 +42,9 @@ def description(quiz: dict, brand: dict | None = None) -> str:
     sources = quiz.get("allowedSources") or []
     if sources:
         lines += ["", "Every question is based only on this source:", *sources]
-    lines += ["", " ".join((brand or DEFAULT_BRAND)["hashtags"])]
+    if quiz.get("attribution"):
+        lines += ["", clean(quiz["attribution"])]
+    lines +=["", " ".join((brand or DEFAULT_BRAND)["hashtags"])]
     return clean("\n".join(lines))[:MAX_DESCRIPTION]
 
 

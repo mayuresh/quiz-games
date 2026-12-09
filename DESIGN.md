@@ -84,7 +84,9 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 ```
 - `id` is required and must match the quiz's folder name.
 - `image` is optional (path/URL) per question.
-- `source` is required: a web link where the owner can verify the correct answer. Not shown in the video.
+- `source` is a web link where the owner can verify the correct answer. Not shown in the video. Each question needs a `source` or a `citation`.
+- `citation` is plain text naming where the answer can be checked when the material has no web link, e.g. `"Biochem Engineering Module 1, slide 8"` (#57). Shown as text on the web page, not in the video.
+- `attribution` is optional: credit for the material the quiz is based on (e.g. a course whose licence requires it). Shown on the web page's start screen and in the YouTube description (#57).
 - `subtitle` is optional: shown smaller under the title on the intro card (not the outro), e.g. book and chapter. The validator warns when the title is over 40 characters or the subtitle over 50 (measured: ≤2/3 title lines and ≤1/2 subtitle lines, horizontal/vertical); a renderer test keeps those limits true if the styling changes.
 - `allowedSources` is optional: a list of document URLs. When present, every question's `source` must be one of them (a `#page=N` fragment is allowed), so a quiz restricted to one book can't cite anything else. Not shown in the video.
 - `countdownSeconds` is optional (3–60), defaults to 10.
@@ -146,6 +148,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 
 26. Module 3, `publisher/`: uploads rendered videos to the owner's YouTube channel (public, not made for kids, Education) and adds them to a playlist. `library/uploads.csv` (in git) records every video so none is uploaded twice; videos uploaded by hand are "adopted" into the log after the owner confirms the matches. OAuth secrets live in git-ignored `secrets/`. (Issue #35)
 27. Owner-specific material lives only in `library/` (quizzes, index, quiz table, brand, upload log, videos); `QUIZ_LIBRARY` can point elsewhere. Tools and tests work with any library or none; tests use `tests/fixtures/library`. Video tags/hashtags come from `library/brand/brand.json`. Relative question images resolve beside `quiz.json`. User guides are Markdown (README, `docs/*.md`) so GitHub displays them, and nothing requires Claude. MIT licence, excluding the Quiz Quest name and logo. (Issue #37)
+28. Material without a public web link (e.g. the owner's course slides, kept out of git in `reference-docs/`) is cited per question with a plain-text `citation` instead of a `source` link, and credited with the quiz's `attribution`. (Issue #57)
 
 ## Open items
 None.

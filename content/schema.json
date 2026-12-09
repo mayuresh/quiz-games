@@ -29,6 +29,11 @@
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^https?://[^\\s#]+$" }
     },
+    "attribution": {
+      "description": "Optional. Credit for the material the quiz is based on, e.g. a course and university whose licence requires attribution. Shown on the quiz's web page.",
+      "type": "string",
+      "pattern": "\\S"
+    },
     "settings": {
       "type": "object",
       "additionalProperties": false,
@@ -52,7 +57,8 @@
     "question": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["question", "choices", "correctIndex", "source"],
+      "required": ["question", "choices", "correctIndex"],
+      "anyOf": [{ "required": ["source"] }, { "required": ["citation"] }],
       "properties": {
         "question": {
           "type": "string",
@@ -79,6 +85,11 @@
           "description": "Web link where the owner can verify the correct answer. Not shown in the video.",
           "type": "string",
           "pattern": "^https?://\\S+$"
+        },
+        "citation": {
+          "description": "Where the answer can be checked when the material has no web link, as plain text, e.g. \"Biochem Engineering Module 1, slide 8\". Each question needs a source or a citation. Shown on the quiz's web page, not in the video.",
+          "type": "string",
+          "pattern": "\\S"
         }
       }
     }
