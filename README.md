@@ -185,7 +185,8 @@ What a library holds:
 | `quizzes/<ID>/quiz.json` | A quiz. `README.md` beside it holds your notes |
 | `quiz-index.csv` | Every quiz ID ever issued (opens in Excel) |
 | `README.md` | A table of all your quizzes, kept up to date automatically |
-| `brand/logo.png`, `brand/brand.json` | Optional logo and YouTube tags/hashtags |
+| `brand/logo.png`, `brand/brand.json` | Optional logo, YouTube tags/hashtags, and the credit line on web pages |
+| `site/` | Quiz web pages made by `renderer/html_quiz.py`, published to GitHub Pages (move it with `QUIZ_SITE`) |
 | `uploads.csv` | Which videos are on YouTube (made by the publisher) |
 | `output/` | Rendered videos. Not kept in git; back them up yourself |
 
@@ -202,7 +203,7 @@ Run from the project folder with the environment activated.
 | Check the whole library | `python content/validate.py --all` (also refreshes the table in `library/README.md`) |
 | Preview | `python renderer/preview.py <ID> [--orientation vertical]` |
 | Render | `python renderer/render.py <ID> [--orientation vertical \| --both] [--workers N]` |
-| Web page | `python renderer/html_quiz.py <ID> ...`: one self-contained, playable `<ID>.html` in `library/output/<ID>/` (open it, or put it on GitHub Pages) |
+| Web page | `python renderer/html_quiz.py <ID> ...`: one self-contained, playable `<ID>.html` in `library/site/` (open it; on GitHub it is published to GitHub Pages, see the [runbook](docs/runbook.html)) |
 | Publish to YouTube | `python publisher/upload.py upload --playlist "<name>" <ID> ...` (see [the guide](docs/publishing-to-youtube.md)) |
 | Run the tests | `python -m pytest` |
 
@@ -220,11 +221,12 @@ hand; always create quizzes with `new_quiz.py`.
 - **Logo:** put a square PNG with a transparent background, about 480×480 px, at `library/brand/logo.png`.
   It appears large on the opening and closing cards and as a small watermark in the corner during
   the questions. Remove the file for no logo.
-- **YouTube tags and hashtags:** `library/brand/brand.json`:
+- **YouTube tags and hashtags, and the web pages' credit line:** `library/brand/brand.json`:
   ```json
   {
     "tags": ["quiz", "My Channel"],
-    "hashtags": ["#quiz", "#MyChannel"]
+    "hashtags": ["#quiz", "#MyChannel"],
+    "credit": "Created by My Channel. All rights reserved."
   }
   ```
 - **Colours and fonts:** variables at the top of `renderer/web/style.css` (`--accent` is the yellow,
