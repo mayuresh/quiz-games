@@ -31,3 +31,6 @@ playwright-report/
 Thumbs.db
 .vscode/
 .idea/
+
+# Owner's source material (course PDFs etc.): never committed
+reference-docs/
