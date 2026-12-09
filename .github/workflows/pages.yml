@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     env:
       PAGES_DIR: ${{ vars.PAGES_DIR || 'library/site' }}
     steps:
@@ -41,5 +41,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ env.PAGES_DIR }}
+      # Right after the upload, GitHub sometimes hasn't registered it yet and the deploy fails with
+      # "No artifacts named github-pages were found" (issue #61). So: if the first attempt fails,
+      # wait and try once more. A second failure fails the run as usual.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
