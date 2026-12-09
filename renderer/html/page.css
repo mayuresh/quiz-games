@@ -190,6 +190,17 @@ a:hover { color: var(--text); }
 #final-percent { margin: 14px 0 0; font-size: clamp(18px, 2.6vw, 24px); font-weight: 700; }
 #final-message { margin: 18px 0 0; font-size: clamp(20px, 3vw, 28px); font-weight: 800; }
 .end-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.more-link {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: clamp(16px, 2.2vw, 19px);
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  text-wrap: balance;
+}
+.more-link:hover { text-decoration: underline; color: var(--accent); }
+.more-link::after { content: " →"; }
 
 /* ---------- review ---------- */
 
