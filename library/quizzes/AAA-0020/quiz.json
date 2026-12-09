@@ -1,0 +1,266 @@
+{
+  "id": "AAA-0020",
+  "title": "Atoms",
+  "subtitle": "NCERT Class 12 Physics · Chapter 12",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph204.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Whose experiments on electric discharge through gases showed that atoms contain electrons?",
+      "choices": [
+        "J. J. Thomson",
+        "Ernst Rutherford",
+        "Niels Bohr",
+        "Hans Geiger"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=1"
+    },
+    {
+      "question": "Thomson's model, with electrons embedded like seeds in a watermelon, was popularly called the…?",
+      "choices": [
+        "Planetary model",
+        "Plum pudding model",
+        "Nuclear model",
+        "Liquid-drop model"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=1"
+    },
+    {
+      "question": "Light emitted by a rarefied gas excited in a glow tube contains what?",
+      "choices": [
+        "A continuous band of wavelengths",
+        "Only infrared wavelengths",
+        "Only certain discrete wavelengths",
+        "All wavelengths at equal intensity"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=2"
+    },
+    {
+      "question": "Who, in 1885, gave a simple empirical formula for wavelengths of a group of hydrogen lines?",
+      "choices": [
+        "Ernst Marsden",
+        "Louis de Broglie",
+        "Hans Geiger",
+        "Johann Jakob Balmer"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=2"
+    },
+    {
+      "question": "In the Geiger–Marsden experiment, the α-particle beam was aimed at a thin foil of which metal?",
+      "choices": [
+        "Lead",
+        "Gold",
+        "Copper",
+        "Silver"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=3"
+    },
+    {
+      "question": "How were the scattered α-particles observed in the Geiger–Marsden experiment?",
+      "choices": [
+        "Photographic plate and lens",
+        "Gold-leaf electroscope",
+        "Zinc sulphide screen and microscope",
+        "Cloud chamber and camera"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=3"
+    },
+    {
+      "question": "Why do most α-particles go straight through a thin gold foil?",
+      "choices": [
+        "Most of an atom is empty space",
+        "The foil has tiny holes in it",
+        "α-particles carry no charge",
+        "Electrons pull them forward"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=4"
+    },
+    {
+      "question": "Why do atomic electrons hardly affect the path of an α-particle?",
+      "choices": [
+        "Electrons are neutral",
+        "Electrons move too slowly",
+        "Electrons sit inside the nucleus",
+        "Electrons are very light"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=4"
+    },
+    {
+      "question": "An α-particle with a small impact parameter passes close to the nucleus. What happens to it?",
+      "choices": [
+        "It goes nearly undeviated",
+        "It is scattered through a large angle",
+        "It is captured by the nucleus",
+        "It is absorbed by an electron"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=5"
+    },
+    {
+      "question": "Rutherford scattering is a powerful way to find which quantity?",
+      "choices": [
+        "The charge of the electron",
+        "The mass of the α-particle",
+        "An upper limit to the size of the nucleus",
+        "The Bohr radius of hydrogen"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=5"
+    },
+    {
+      "question": "In Rutherford's model, what supplies the centripetal force keeping electrons in orbit?",
+      "choices": [
+        "Gravitational pull of the nucleus",
+        "Magnetic force of the electrons",
+        "Repulsion between electrons",
+        "Electrostatic attraction to the nucleus"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=6"
+    },
+    {
+      "question": "What does the negative total energy of the electron in a hydrogen atom signify?",
+      "choices": [
+        "The electron is bound to the nucleus",
+        "The electron is moving freely",
+        "The electron has negative mass",
+        "The electron is radiating energy"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=7"
+    },
+    {
+      "question": "Dark lines seen when white light passes through a gas make up the gas's…?",
+      "choices": [
+        "Emission line spectrum",
+        "Absorption spectrum",
+        "Continuous spectrum",
+        "Band spectrum"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=8"
+    },
+    {
+      "question": "By classical electromagnetic theory, what should happen to an electron orbiting a nucleus?",
+      "choices": [
+        "It escapes from the atom",
+        "It orbits forever without radiating",
+        "It jumps to a higher orbit",
+        "It spirals inward into the nucleus"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=8"
+    },
+    {
+      "question": "Bohr's first postulate says an electron can revolve in certain stable orbits without doing what?",
+      "choices": [
+        "Changing its speed",
+        "Feeling any force",
+        "Emitting radiant energy",
+        "Having angular momentum"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=9"
+    },
+    {
+      "question": "Bohr's second postulate requires the electron's angular momentum to be an integral multiple of what?",
+      "choices": [
+        "h/2π",
+        "hν",
+        "h²/2π",
+        "2πh"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=10"
+    },
+    {
+      "question": "What is the lowest energy state of an atom, with the electron in the smallest orbit, called?",
+      "choices": [
+        "Excited state",
+        "Ground state",
+        "Ionised state",
+        "Continuum state"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=11"
+    },
+    {
+      "question": "The minimum energy needed to free the electron from hydrogen's ground state is called the…?",
+      "choices": [
+        "Excitation energy",
+        "Binding force",
+        "Ionisation energy",
+        "Kinetic energy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=11"
+    },
+    {
+      "question": "Who explained Bohr's quantisation of angular momentum in 1923 using the wave nature of electrons?",
+      "choices": [
+        "C. J. Davisson",
+        "L. H. Germer",
+        "Max Planck",
+        "Louis de Broglie"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=12"
+    },
+    {
+      "question": "Which feature of the hydrogen spectrum is Bohr's model unable to explain?",
+      "choices": [
+        "Relative intensities of the lines",
+        "Frequencies of the lines",
+        "Discreteness of the lines",
+        "Existence of emission lines"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=13"
+    },
+    {
+      "question": "In a hydrogen atom, states with principal quantum number n > 1 are called what?",
+      "choices": [
+        "Ground states",
+        "Ionised states",
+        "Free states",
+        "Excited states"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=14"
+    },
+    {
+      "question": "According to Points to Ponder, why is Thomson's model of the atom unstable?",
+      "choices": [
+        "It is unstable electrostatically",
+        "Its electrons radiate and spiral in",
+        "Its nucleus is too small",
+        "Its electrons behave as waves"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=15"
+    },
+    {
+      "question": "Though not strictly correct, why is Bohr's model still useful?",
+      "choices": [
+        "It works for many-electron atoms",
+        "It explains line intensities",
+        "It explains most hydrogen spectrum features",
+        "It obeys the uncertainty principle"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph204.pdf#page=16"
+    }
+  ]
+}

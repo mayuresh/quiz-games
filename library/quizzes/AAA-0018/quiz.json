@@ -1,0 +1,288 @@
+{
+  "id": "AAA-0018",
+  "title": "Wave Optics",
+  "subtitle": "NCERT Class 12 Physics · Chapter 10",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph202.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Who gave the corpuscular model of light in 1637 and derived Snell's law?",
+      "choices": [
+        "Isaac Newton",
+        "Descartes",
+        "Christiaan Huygens",
+        "Foucault"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=1"
+    },
+    {
+      "question": "Who showed experimentally in 1850 that light is slower in water than in air?",
+      "choices": [
+        "Thomas Young",
+        "Maxwell",
+        "Foucault",
+        "Heinrich Hertz"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=1"
+    },
+    {
+      "question": "What is the branch of optics that completely neglects the finiteness of the wavelength?",
+      "choices": [
+        "Wave optics",
+        "Quantum optics",
+        "Physical optics",
+        "Geometrical optics"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=2"
+    },
+    {
+      "question": "Whose theory explained how light waves could travel through vacuum?",
+      "choices": [
+        "Maxwell",
+        "Huygens",
+        "Newton",
+        "Descartes"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=2"
+    },
+    {
+      "question": "A wavefront is defined as a surface of constant what?",
+      "choices": [
+        "Amplitude",
+        "Phase",
+        "Speed",
+        "Intensity"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=3"
+    },
+    {
+      "question": "How did Huygens explain the absence of the backwave?",
+      "choices": [
+        "Wavelets cancel by interference",
+        "The medium absorbs it",
+        "The backwave is too slow",
+        "Wavelet amplitude is zero backwards"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=4"
+    },
+    {
+      "question": "What is the relation n₁ sin i = n₂ sin r called?",
+      "choices": [
+        "Snell's law",
+        "Malus' law",
+        "Law of reflection",
+        "Huygens principle"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=5"
+    },
+    {
+      "question": "When a wave is refracted into a denser medium, which quantity stays the same?",
+      "choices": [
+        "Speed",
+        "Wavelength",
+        "Frequency",
+        "Direction"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=6"
+    },
+    {
+      "question": "A plane wave passing through a thin convex lens emerges as what kind of wavefront?",
+      "choices": [
+        "A tilted plane wavefront",
+        "A converging spherical one",
+        "A diverging spherical one",
+        "An unchanged plane wavefront"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=7"
+    },
+    {
+      "question": "Two sources are called coherent when the phase difference between their waves at a point does what?",
+      "choices": [
+        "Changes rapidly",
+        "Keeps reversing sign",
+        "Does not change with time",
+        "Grows steadily"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=8"
+    },
+    {
+      "question": "According to the book, the energy carried by a light wave depends on its what?",
+      "choices": [
+        "Amplitude",
+        "Speed of propagation",
+        "Direction of travel",
+        "Refractive index"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=8"
+    },
+    {
+      "question": "Two in-phase coherent sources each give intensity I₀. What is the intensity on their perpendicular bisector?",
+      "choices": [
+        "I₀",
+        "2I₀",
+        "Zero",
+        "4I₀"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=9"
+    },
+    {
+      "question": "For two coherent in-phase sources, destructive interference occurs when the path difference is?",
+      "choices": [
+        "nλ",
+        "(n + ½)λ",
+        "2nλ",
+        "nλ/4"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=10"
+    },
+    {
+      "question": "Why do two separate sodium lamps lighting two pinholes give no interference fringes?",
+      "choices": [
+        "Their light is too dim",
+        "Their wavelengths differ",
+        "Their light is polarised",
+        "They are incoherent"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=11"
+    },
+    {
+      "question": "In Young's experiment, how are the bright and dark fringes spaced?",
+      "choices": [
+        "Equally spaced",
+        "Closer near the centre",
+        "Wider near the centre",
+        "Randomly spaced"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=12"
+    },
+    {
+      "question": "Why do we not notice diffraction of light in everyday observations?",
+      "choices": [
+        "Light travels too fast",
+        "Light is a transverse wave",
+        "Its wavelength is very small",
+        "Light needs no medium"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=12"
+    },
+    {
+      "question": "The colours seen when a CD is viewed are due to which phenomenon?",
+      "choices": [
+        "Polarisation",
+        "Refraction",
+        "Total internal reflection",
+        "Diffraction"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=13"
+    },
+    {
+      "question": "As quoted by Feynman, when is the word 'diffraction' more often used than 'interference'?",
+      "choices": [
+        "With only two sources",
+        "With a large number of sources",
+        "With white light sources",
+        "With polarised sources"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=14"
+    },
+    {
+      "question": "What happens to light energy in interference and diffraction?",
+      "choices": [
+        "It is redistributed",
+        "It is lost at dark fringes",
+        "It is created at bright fringes",
+        "It turns into heat"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=14"
+    },
+    {
+      "question": "A string wave travels along x with its displacement along y. What is this wave often called?",
+      "choices": [
+        "Longitudinal wave",
+        "Unpolarised wave",
+        "y-polarised wave",
+        "x-polarised wave"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=15"
+    },
+    {
+      "question": "How is the pass-axis of a polaroid oriented relative to its aligned long-chain molecules?",
+      "choices": [
+        "Parallel to them",
+        "At 45° to them",
+        "At 60° to them",
+        "Perpendicular to them"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=16"
+    },
+    {
+      "question": "Which law states I = I₀ cos²θ for polarised light passing through a polaroid?",
+      "choices": [
+        "Snell's law",
+        "Malus' law",
+        "Huygens principle",
+        "Superposition principle"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=16"
+    },
+    {
+      "question": "Which of these is named in the book as a use of polaroids?",
+      "choices": [
+        "Optical fibres",
+        "Periscopes",
+        "Sunglasses",
+        "Hearing aids"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=17"
+    },
+    {
+      "question": "Which phenomenon is special to transverse waves and does not occur for sound in air?",
+      "choices": [
+        "Polarisation",
+        "Interference",
+        "Diffraction",
+        "Superposition"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=18"
+    },
+    {
+      "question": "Besides the same frequency, what must two sources have for the interference term to matter?",
+      "choices": [
+        "The same amplitude",
+        "A stable phase difference",
+        "The same polarisation",
+        "Equal distance from screen"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph202.pdf#page=18"
+    }
+  ]
+}
