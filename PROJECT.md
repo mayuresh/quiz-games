@@ -19,8 +19,9 @@ with sound built (`renderer/render.py`, `renderer/audio.py`): a video takes roug
 |---|---|---|
 | Content | `content/` | Quiz Q&A data as JSON (one file per quiz), validated by `content/schema.json`. Drafted with Claude's help, then hand-reviewed by the user. |
 | Renderer | `renderer/` | HTML/CSS/JS quiz page driven by a virtual clock (`renderFrame(t)`), captured frame-by-frame by `render.py` (Playwright for Python) and assembled to MP4 with ffmpeg. |
+| Web page | `renderer/html_quiz.py`, `renderer/html/` | Turns a quiz into one self-contained interactive HTML page (click to answer, countdown, score, review) in `library/site/`; fonts cut down with fontTools; logo shared beside the pages; credit line from `brand.json`. |
 | Publisher | `publisher/` | Uploads rendered videos to the owner's YouTube channel and playlist (YouTube Data API v3); `library/uploads.csv` records every video so none is uploaded twice. |
-| Library | `library/` | **Everything owner-specific**: quizzes, `quiz-index.csv`, the quiz table (`README.md`), brand (logo, YouTube tags), `uploads.csv`, rendered videos (`output/`, git-ignored). `content/library.py` locates it (`QUIZ_LIBRARY` overrides). |
+| Library | `library/` | **Everything owner-specific**: quizzes, `quiz-index.csv`, the quiz table (`README.md`), brand (logo, YouTube tags), `uploads.csv`, rendered videos (`output/`, git-ignored), quiz web pages (`site/`, in git, served by GitHub Pages). `content/library.py` locates it (`QUIZ_LIBRARY` overrides). |
 
 ## Technology stack
 - Pipeline and tooling: **Python** (owner's strongest language — keep all non-browser code in Python)
@@ -56,6 +57,11 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
              → `library/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
+- Web page:  `.\.venv\Scripts\python.exe renderer\html_quiz.py <ID>... | --all [--out <folder>] [--no-logo]`
+             (also refreshes the site home page `index.html` and one page per subtitle group, e.g. `ncert-class-12-chemistry.html`;
+             `renderer\site_index.py` does only that)
+             → `library/site/<ID>.html` (+ shared `logo.png`): one self-contained interactive page. The site folder (`QUIZ_SITE`)
+             is committed and published to GitHub Pages by `.github/workflows/pages.yml` (repo variable `PAGES_DIR`).
 
 - Publish:   `.\.venv\Scripts\python.exe publisher\upload.py upload --playlist "<title or id>" <ID>... [--dry-run]`
              (also `playlists`, `status`, and `adopt ... [--yes]` for videos uploaded by hand). Needs the one-time
@@ -77,7 +83,7 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
 - Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `library/quizzes/<ID>/` (`quiz.json` + `README.md`)
   and is listed in `library/quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
-  never delete the row. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
+  never delete the row; also delete its page `library/site/<ID>.html` and run `renderer\site_index.py`. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
   The ID never appears in the video. Everything produced for a quiz carries its ID.
 - The system is topic-agnostic and owner-agnostic: never hardcode a particular quiz, subject, logo or channel in the tools;
   owner material goes in `library/` only. Tests run against `tests/fixtures/library` (set in `tests/conftest.py`), never the real

@@ -1,6 +1,6 @@
 id,title,created,status
 AAA-0001,Bollywood Movies of the 90s,2026-12-07,active
-AAA-0002,Electric Charges and Fields,2026-12-08,active
+AAA-0002,Electric Charges and Fields,2026-12-08,retired
 AAA-0003,Bollywood Movies of the 2000s,2026-12-08,active
 AAA-0004,Electric Charges and Fields,2026-12-08,active
 AAA-0005,Electrostatic Potential and Capacitance,2026-12-08,active
@@ -15,3 +15,14 @@ AAA-0013,"Alcohols, Phenols and Ethers",2026-12-08,active
 AAA-0014,"Aldehydes, Ketones and Carboxylic Acids",2026-12-08,active
 AAA-0015,Amines,2026-12-08,active
 AAA-0016,Biomolecules,2026-12-08,active
+AAA-0017,Ray Optics and Optical Instruments,2026-12-09,active
+AAA-0018,Wave Optics,2026-12-09,active
+AAA-0019,Dual Nature of Radiation and Matter,2026-12-09,active
+AAA-0020,Atoms,2026-12-09,active
+AAA-0021,Nuclei,2026-12-09,active
+AAA-0022,Semiconductor Electronics,2026-12-09,active
+AAA-0023,Solutions,2026-12-09,active
+AAA-0024,Electrochemistry,2026-12-09,active
+AAA-0025,Chemical Kinetics,2026-12-09,active
+AAA-0026,The d- and f-Block Elements,2026-12-09,active
+AAA-0027,Coordination Compounds,2026-12-09,active

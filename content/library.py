@@ -9,6 +9,7 @@ by default `library/` in the project:
     library/brand/                   optional: logo.png and brand.json (channel name, hashtags)
     library/uploads.csv              what is on YouTube (written by the publisher)
     library/output/                  rendered videos (not kept in git)
+    library/site/                    web pages of quizzes, for GitHub Pages (kept in git; QUIZ_SITE moves it)
 
 The tools never assume any particular quiz exists. Delete the folder and the
 next `content/new_quiz.py` starts a fresh library at AAA-0001.
@@ -41,12 +42,26 @@ def load_env(path: Path | None = None) -> None:
             os.environ[key] = value.strip("\"'")
 
 
+SITE_ENV_VAR = "QUIZ_SITE"
+
+
+def _project_path(value: str) -> Path:
+    path = Path(value).expanduser()
+    return (path if path.is_absolute() else ROOT / path).resolve()
+
+
+def site_dir() -> Path:
+    """Where quiz web pages go (renderer/html_quiz.py): QUIZ_SITE if set (relative paths are
+    from the project folder), else site/ inside the library. Kept in git and served by GitHub Pages."""
+    load_env()
+    value = os.environ.get(SITE_ENV_VAR)
+    return _project_path(value) if value else library_dir() / "site"
+
+
 def library_dir() -> Path:
     """The library folder: QUIZ_LIBRARY if set (relative paths are from the project folder), else library/."""
     load_env()
-    value = os.environ.get(ENV_VAR) or DEFAULT
-    path = Path(value).expanduser()
-    return (path if path.is_absolute() else ROOT / path).resolve()
+    return _project_path(os.environ.get(ENV_VAR) or DEFAULT)
 
 
 def show(path: Path) -> str:
@@ -73,3 +88,22 @@ def brand(library: Path | None = None) -> dict:
     path = (library if library is not None else library_dir()) / "brand" / "brand.json"
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     return {key: list(data.get(key, default)) for key, default in DEFAULT_BRAND.items()}
+
+
+def site_title(library: Path | None = None) -> str:
+    """The heading of the site's home page, from brand.json's "siteTitle" (default "Quizzes")."""
+    import json
+
+    path = (library if library is not None else library_dir()) / "brand" / "brand.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return str(data.get("siteTitle") or "").strip() or "Quizzes"
+
+
+def credit(library: Path | None = None) -> str:
+    """The credit line for web pages ("Created by ... All rights reserved."), from
+    library/brand/brand.json's "credit". Empty when not set: pages then show no credit."""
+    import json
+
+    path = (library if library is not None else library_dir()) / "brand" / "brand.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return str(data.get("credit") or "").strip()

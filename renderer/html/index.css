@@ -1,0 +1,85 @@
+/*
+ * Site home page: the list of quizzes. Same dark theme as the quiz pages (page.css).
+ * The @font-face rules are added by site_index.py.
+ */
+
+:root {
+  --bg: #0b0d12;
+  --bg-glow: #1b2233;
+  --text: #ffffff;
+  --muted: #9aa3b2;
+  --accent: #ffd60a;
+  --tile: #171b25;
+  --tile-hover: #1f2431;
+  --tile-border: #2b3242;
+  --font: "Montserrat", "Noto Sans", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, var(--bg-glow) 0%, var(--bg) 70%) fixed, var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 32px; }
+
+.hero { text-align: center; margin-bottom: 16px; }
+.logo { width: clamp(110px, 18vw, 170px); height: auto; aspect-ratio: 1; margin-bottom: 18px; }
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: clamp(13px, 2vw, 18px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+h1 { margin: 0; font-size: clamp(36px, 7vw, 68px); font-weight: 900; line-height: 1.05; text-wrap: balance; }
+.muted { color: var(--muted); }
+.hero p { margin: 14px 0 0; font-size: clamp(16px, 2.2vw, 20px); font-weight: 600; }
+.rule { width: 96px; height: 7px; border-radius: 4px; background: var(--accent); margin: 28px auto 0; }
+
+.group { margin-top: 44px; }
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--tile-border); padding-bottom: 10px; margin-bottom: 18px; }
+.group h2 { margin: 0; font-size: clamp(22px, 3.6vw, 32px); font-weight: 900; }
+.group-count { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 2px solid var(--tile-border);
+  background: var(--tile);
+  color: var(--text);
+  text-decoration: none;
+}
+.card:hover { background: var(--tile-hover); border-color: var(--accent); }
+.card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.card-detail { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.card-title { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; line-height: 1.2; }
+.card-meta { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+.card.collection { border-color: #3c4558; }
+.card.collection .card-title { font-size: clamp(20px, 2.8vw, 26px); }
+.card-go { color: var(--accent); font-weight: 800; }
+
+.nav { margin-bottom: 8px; }
+.nav a { color: var(--muted); font-weight: 700; text-decoration: none; font-size: 15px; }
+.nav a:hover { color: var(--text); }
+.nav a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
+
+.empty { text-align: center; margin-top: 40px; }
+
+footer { padding: 8px 16px 24px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); opacity: 0.8; }

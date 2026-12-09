@@ -1,0 +1,332 @@
+{
+  "id": "AAA-0027",
+  "title": "Coordination Compounds",
+  "subtitle": "NCERT Class 12 Chemistry · Unit 5",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lech105.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Chlorophyll is a coordination compound of which metal?",
+      "choices": [
+        "Iron",
+        "Cobalt",
+        "Magnesium",
+        "Copper"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=1"
+    },
+    {
+      "question": "In Werner's theory, the secondary valence of a metal is equal to what?",
+      "choices": [
+        "Its oxidation number",
+        "Its coordination number",
+        "The number of counter ions",
+        "Its primary valence"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=2"
+    },
+    {
+      "question": "How does a double salt such as Mohr's salt behave when dissolved in water?",
+      "choices": [
+        "It dissociates fully into simple ions",
+        "It keeps its complex ion intact",
+        "It releases only its counter ions",
+        "It forms a new coordination sphere"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=3"
+    },
+    {
+      "question": "Central atoms/ions in coordination entities are also referred to as what?",
+      "choices": [
+        "Lewis bases",
+        "Counter ions",
+        "Ligands",
+        "Lewis acids"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=4"
+    },
+    {
+      "question": "EDTA⁴⁻ binds a metal through two nitrogen and four oxygen atoms. What kind of ligand is it?",
+      "choices": [
+        "Didentate",
+        "Ambidentate",
+        "Hexadentate",
+        "Unidentate"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=4"
+    },
+    {
+      "question": "The ambidentate ligand SCN⁻ can coordinate to a metal through which atoms?",
+      "choices": [
+        "Sulphur or nitrogen",
+        "Carbon or nitrogen",
+        "Sulphur or carbon",
+        "Nitrogen only"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=4"
+    },
+    {
+      "question": "The coordination number of a central atom counts only which bonds formed by the ligands?",
+      "choices": [
+        "Pi bonds",
+        "Sigma bonds",
+        "Ionic bonds",
+        "Hydrogen bonds"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=5"
+    },
+    {
+      "question": "What is a complex called if its metal is bound to only one kind of donor group?",
+      "choices": [
+        "Heteroleptic",
+        "Polydentate",
+        "Ambidentate",
+        "Homoleptic"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=5"
+    },
+    {
+      "question": "In naming coordination compounds, the neutral ligand NH₃ is given which name?",
+      "choices": [
+        "ammine",
+        "amine",
+        "ammonia",
+        "amido"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=6"
+    },
+    {
+      "question": "What is the IUPAC name of [Cr(NH₃)₃(H₂O)₃]Cl₃?",
+      "choices": [
+        "triaquatriamminechromium(III) chloride",
+        "triamminetriaquachromium(II) chloride",
+        "triamminetriaquachromium(III) chloride",
+        "triamminetriaquachromate(III) chloride"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=7"
+    },
+    {
+      "question": "Which of these is a type of stereoisomerism?",
+      "choices": [
+        "Linkage isomerism",
+        "Optical isomerism",
+        "Ionisation isomerism",
+        "Solvate isomerism"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=8"
+    },
+    {
+      "question": "Geometrical isomerism arises in which kind of complexes?",
+      "choices": [
+        "Homoleptic complexes",
+        "Double salts",
+        "Metal carbonyls only",
+        "Heteroleptic complexes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=8"
+    },
+    {
+      "question": "In an octahedral [Ma₃b₃] complex, what is the isomer with three identical donors on one face called?",
+      "choices": [
+        "Facial (fac)",
+        "Meridional (mer)",
+        "Cis isomer",
+        "Trans isomer"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=9"
+    },
+    {
+      "question": "Linkage isomerism arises in compounds containing which type of ligand?",
+      "choices": [
+        "Chelate",
+        "Hexadentate",
+        "Ambidentate",
+        "Neutral"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=10"
+    },
+    {
+      "question": "[Co(NH₃)₅(SO₄)]Br and [Co(NH₃)₅Br]SO₄ are an example of which type of isomerism?",
+      "choices": [
+        "Coordination",
+        "Ionisation",
+        "Linkage",
+        "Solvate"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=10"
+    },
+    {
+      "question": "Solvate isomerism is called hydrate isomerism when the solvent is what?",
+      "choices": [
+        "Ammonia",
+        "Ethane-1,2-diamine",
+        "Carbon monoxide",
+        "Water"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=11"
+    },
+    {
+      "question": "[CoF₆]³⁻ uses outer 4d orbitals in its sp³d² hybridisation. What is it called?",
+      "choices": [
+        "Inner orbital complex",
+        "Low spin complex",
+        "Outer orbital complex",
+        "Spin paired complex"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=12"
+    },
+    {
+      "question": "Which hybridisation is involved in square planar complexes such as [Ni(CN)₄]²⁻?",
+      "choices": [
+        "dsp²",
+        "sp³",
+        "sp³d²",
+        "d²sp³"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=13"
+    },
+    {
+      "question": "Which is a shortcoming of valence bond theory?",
+      "choices": [
+        "It cannot explain magnetism at all",
+        "It does not explain colour of complexes",
+        "It does not use hybridisation",
+        "It treats ligands as point charges"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=14"
+    },
+    {
+      "question": "In an octahedral crystal field, which set of d orbitals is lower in energy?",
+      "choices": [
+        "eg set of two orbitals",
+        "eg set of three orbitals",
+        "t₂g set of two orbitals",
+        "t₂g set of three orbitals"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=14"
+    },
+    {
+      "question": "The spectrochemical series arranges ligands in the order of what?",
+      "choices": [
+        "Increasing field strength",
+        "Increasing molar mass",
+        "Decreasing denticity",
+        "Increasing ionic charge"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=15"
+    },
+    {
+      "question": "Ligands for which Δₒ < P (pairing energy) form what kind of complexes?",
+      "choices": [
+        "Low spin complexes",
+        "Inner orbital complexes",
+        "High spin complexes",
+        "Diamagnetic complexes"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=15"
+    },
+    {
+      "question": "If a complex absorbs green light, what colour does it appear?",
+      "choices": [
+        "Green",
+        "Red",
+        "Violet",
+        "Yellow"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=16"
+    },
+    {
+      "question": "Why does removing water from [Ti(H₂O)₆]Cl₃ by heating make it colourless?",
+      "choices": [
+        "Ti³⁺ loses its only d electron",
+        "Its eg level becomes filled",
+        "It turns into a double salt",
+        "No ligand, so no crystal field splitting"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=17"
+    },
+    {
+      "question": "Which weakness of crystal field theory does the unit point out?",
+      "choices": [
+        "It ignores covalent character of bonds",
+        "It cannot explain colour at all",
+        "It cannot explain magnetic properties",
+        "It relies on hybrid orbitals"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=18"
+    },
+    {
+      "question": "In metal carbonyls, the M–C π bond forms when metal d electrons are donated into which orbital?",
+      "choices": [
+        "Lone pair orbital on carbon",
+        "Filled σ orbital of CO",
+        "Vacant antibonding π* orbital of CO",
+        "Vacant 4s orbital of the metal"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=19"
+    },
+    {
+      "question": "Hardness of water is estimated by simple titration with which reagent?",
+      "choices": [
+        "DMG",
+        "Na₂EDTA",
+        "Cupron",
+        "Hypo solution"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=19"
+    },
+    {
+      "question": "Wilkinson catalyst, a rhodium complex, is used for which process?",
+      "choices": [
+        "Extraction of gold",
+        "Fixing photographic film",
+        "Purification of nickel",
+        "Hydrogenation of alkenes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=20"
+    },
+    {
+      "question": "According to the unit summary, what gives metal carbonyls their stability?",
+      "choices": [
+        "Purely ionic M–C bonds",
+        "The chelate effect",
+        "Unique synergic bonding",
+        "Counter ions outside the bracket"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech105.pdf#page=21"
+    }
+  ]
+}

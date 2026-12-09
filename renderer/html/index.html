@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="generator" content="{{GENERATOR}}">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<!--
+  Made by renderer/site_index.py from the quiz pages in this folder: the home page and
+  one page per quiz group. Rebuilt every time quiz pages are built; don't edit by hand.
+-->
+<main>
+{{NAV}}
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="" onload="this.hidden=false" hidden>
+    <div class="eyebrow">{{EYEBROW}}</div>
+    <h1>{{HEADING}}</h1>
+    <p class="muted">{{SUMMARY}}</p>
+    <div class="rule"></div>
+  </header>
+{{SECTIONS}}
+</main>
+{{CREDIT}}
+</body>
+</html>

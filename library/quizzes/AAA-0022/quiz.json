@@ -1,0 +1,321 @@
+{
+  "id": "AAA-0022",
+  "title": "Semiconductor Electronics",
+  "subtitle": "NCERT Class 12 Physics · Chapter 14",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph206.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Before the transistor arrived in 1948, electronic devices with controlled electron flow were mostly what?",
+      "choices": [
+        "Vacuum tubes",
+        "Galena crystals",
+        "Junction diodes",
+        "LCD panels"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=1"
+    },
+    {
+      "question": "Long before semiconductor theory was understood, which natural crystal was used to detect radio waves?",
+      "choices": [
+        "Silicon",
+        "Galena (lead sulphide)",
+        "Gallium arsenide",
+        "Cadmium sulphide"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=2"
+    },
+    {
+      "question": "Which of these is an example of an organic polymer semiconductor?",
+      "choices": [
+        "Indium phosphide",
+        "Cadmium selenide",
+        "Polyaniline",
+        "Germanium"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=2"
+    },
+    {
+      "question": "In metallic conductors, how is the conduction band placed relative to the valence band?",
+      "choices": [
+        "Separated by a large gap",
+        "Separated by a small gap",
+        "Far above, always empty",
+        "It overlaps the valence band"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=3"
+    },
+    {
+      "question": "The energy band gap Eg is the gap between which two energy levels?",
+      "choices": [
+        "Top of valence, bottom of conduction",
+        "Bottom of valence, top of conduction",
+        "Donor level and acceptor level",
+        "Top of conduction band and vacuum"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=4"
+    },
+    {
+      "question": "Why can't thermal excitation push electrons into the conduction band of an insulator?",
+      "choices": [
+        "Its valence band is empty",
+        "Its energy gap is too large",
+        "Its bands overlap",
+        "It has no valence electrons"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=5"
+    },
+    {
+      "question": "In a semiconductor, what name is given to a bond vacancy that carries an effective positive charge?",
+      "choices": [
+        "Donor",
+        "Ion core",
+        "Hole",
+        "Dopant"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=5"
+    },
+    {
+      "question": "In an intrinsic semiconductor at equilibrium, how do carrier generation and recombination compare?",
+      "choices": [
+        "Generation is always faster",
+        "Recombination is always faster",
+        "Recombination does not occur",
+        "Their rates are equal"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=6"
+    },
+    {
+      "question": "So that a dopant does not distort the Si or Ge lattice, what must be true of the dopant atoms?",
+      "choices": [
+        "Nearly the same size as host atoms",
+        "Much smaller than host atoms",
+        "Much larger than host atoms",
+        "Same valency as host atoms"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=7"
+    },
+    {
+      "question": "A pentavalent impurity like arsenic in silicon gives one extra electron. What is it called?",
+      "choices": [
+        "Acceptor impurity",
+        "Donor impurity",
+        "Intrinsic impurity",
+        "Trivalent impurity"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=8"
+    },
+    {
+      "question": "The number of conduction electrons supplied by donor atoms depends strongly on what?",
+      "choices": [
+        "Room temperature",
+        "Applied voltage",
+        "Doping level",
+        "Crystal size"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=8"
+    },
+    {
+      "question": "When silicon is doped with boron, a trivalent atom, which carriers become the majority carriers?",
+      "choices": [
+        "Free electrons",
+        "Donor ions",
+        "Acceptor ions",
+        "Holes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=9"
+    },
+    {
+      "question": "In the energy band diagram of n-type Si, where does the donor energy level ED lie?",
+      "choices": [
+        "Just below the conduction band",
+        "Just above the valence band",
+        "Exactly mid-gap",
+        "Inside the valence band"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=9"
+    },
+    {
+      "question": "Tin (Sn) is a group IV element like Si and Ge. Why is it a metal?",
+      "choices": [
+        "It has five valence electrons",
+        "Its energy gap is 0 eV",
+        "Its energy gap is 5.4 eV",
+        "It is always heavily doped"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=10"
+    },
+    {
+      "question": "While a p-n junction forms, what makes holes diffuse from the p-side to the n-side?",
+      "choices": [
+        "The barrier potential",
+        "An external battery",
+        "The concentration gradient",
+        "Attraction by ion cores"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=11"
+    },
+    {
+      "question": "What is the motion of charge carriers caused by the junction's electric field called?",
+      "choices": [
+        "Diffusion",
+        "Injection",
+        "Recombination",
+        "Drift"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=11"
+    },
+    {
+      "question": "In a p-n junction at equilibrium, what is the net current across the junction?",
+      "choices": [
+        "No net current",
+        "Equal to diffusion current",
+        "Equal to drift current",
+        "A few milliamperes"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=12"
+    },
+    {
+      "question": "Why can't a p-n junction be made by pressing a p-type slab against an n-type slab?",
+      "choices": [
+        "The slabs would repel",
+        "Surface roughness exceeds atomic spacing",
+        "Dopants would evaporate",
+        "The barrier would vanish"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=12"
+    },
+    {
+      "question": "For a diode to be forward biased, how is the battery connected?",
+      "choices": [
+        "n-side to positive terminal",
+        "Both sides to positive terminal",
+        "p-side to positive terminal",
+        "p-side to an ac source only"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=12"
+    },
+    {
+      "question": "Under forward bias, electrons cross to the p-side and holes to the n-side. What is this process called?",
+      "choices": [
+        "Drift current",
+        "Avalanche breakdown",
+        "Thermal generation",
+        "Minority carrier injection"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=13"
+    },
+    {
+      "question": "What happens to the barrier height and depletion region when a diode is reverse biased?",
+      "choices": [
+        "Both increase",
+        "Both decrease",
+        "Barrier falls, region widens",
+        "Barrier rises, region narrows"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=13"
+    },
+    {
+      "question": "At what critical reverse voltage does a diode's reverse current suddenly rise sharply?",
+      "choices": [
+        "Cut-in voltage",
+        "Breakdown voltage",
+        "Barrier potential",
+        "Peak ac voltage"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=14"
+    },
+    {
+      "question": "What is the approximate threshold (cut-in) voltage of a silicon diode?",
+      "choices": [
+        "0.2 V",
+        "0.05 V",
+        "0.7 V",
+        "1.1 V"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=15"
+    },
+    {
+      "question": "A full-wave rectifier using two diodes needs what kind of transformer?",
+      "choices": [
+        "Step-up transformer",
+        "Primary-tap transformer",
+        "Three-phase transformer",
+        "Centre-tap transformer"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=16"
+    },
+    {
+      "question": "How is a capacitor connected to smooth the pulsating output of a rectifier?",
+      "choices": [
+        "In parallel with the load",
+        "In series with the load",
+        "In series with the diode",
+        "Across the transformer primary"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=17"
+    },
+    {
+      "question": "To make the time constant large, what kind of capacitor do capacitor input filters use?",
+      "choices": [
+        "A very small one",
+        "A large one",
+        "A variable one",
+        "One in series with RL"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=17"
+    },
+    {
+      "question": "Per the Summary, what decides whether a material is an insulator, metal or semiconductor?",
+      "choices": [
+        "Only its temperature",
+        "Only its colour and density",
+        "Lattice and atomic structure",
+        "The applied voltage"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=18"
+    },
+    {
+      "question": "Besides doping, what can change the type of a compound semiconductor such as GaAs?",
+      "choices": [
+        "Its lattice spacing",
+        "Its colour",
+        "Its surface area",
+        "Its stoichiometric ratio"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph206.pdf#page=19"
+    }
+  ]
+}

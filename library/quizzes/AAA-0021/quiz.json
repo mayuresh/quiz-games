@@ -1,0 +1,255 @@
+{
+  "id": "AAA-0021",
+  "title": "Nuclei",
+  "subtitle": "NCERT Class 12 Physics · Chapter 13",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/leph205.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Roughly what share of an atom's mass is held in its nucleus?",
+      "choices": [
+        "More than 99.9%",
+        "About 50%",
+        "About 75%",
+        "About 0.1%"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=1"
+    },
+    {
+      "question": "The atomic mass unit (u) is defined as what fraction of the mass of one ¹²C atom?",
+      "choices": [
+        "1/6",
+        "1/16",
+        "1/12",
+        "1/14"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=2"
+    },
+    {
+      "question": "Which isotope of hydrogen does not occur naturally and is made in laboratories?",
+      "choices": [
+        "Deuterium",
+        "Tritium",
+        "Protium",
+        "Helium-3"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=2"
+    },
+    {
+      "question": "In Chadwick's 1932 experiment, which nuclei were bombarded with α-particles?",
+      "choices": [
+        "Gold",
+        "Nitrogen",
+        "Uranium",
+        "Beryllium"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=3"
+    },
+    {
+      "question": "³H and ³He share the same mass number. What are such nuclides called?",
+      "choices": [
+        "Isobars",
+        "Isotopes",
+        "Isotones",
+        "Isomers"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=4"
+    },
+    {
+      "question": "Nuclides with the same neutron number N but different Z, like ¹⁹⁸Hg and ¹⁹⁷Au, are called:",
+      "choices": [
+        "Isotopes",
+        "Isobars",
+        "Nucleons",
+        "Isotones"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=4"
+    },
+    {
+      "question": "Since nuclear radius R = R₀A¹ᐟ³, how does nuclear density vary with mass number A?",
+      "choices": [
+        "It grows in proportion to A",
+        "It is independent of A",
+        "It falls as A increases",
+        "It grows as A¹ᐟ³"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=4"
+    },
+    {
+      "question": "What did Einstein's special relativity show about mass?",
+      "choices": [
+        "It is conserved separately",
+        "It cannot change in reactions",
+        "It is a form of energy",
+        "It depends only on charge"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=5"
+    },
+    {
+      "question": "What is the mass defect of a nucleus?",
+      "choices": [
+        "Mass of constituents minus nuclear mass",
+        "Nuclear mass minus electron mass",
+        "Mass lost in radioactive decay",
+        "Mass of neutrons minus protons"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=6"
+    },
+    {
+      "question": "The energy equivalent of one atomic mass unit is about:",
+      "choices": [
+        "0.511 MeV",
+        "8.75 MeV",
+        "931.5 MeV",
+        "200 MeV"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=6"
+    },
+    {
+      "question": "The binding energy per nucleon curve peaks near which mass number?",
+      "choices": [
+        "A = 4",
+        "A = 120",
+        "A = 238",
+        "A = 56"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=7"
+    },
+    {
+      "question": "A nucleon being affected only by nearby nucleons is called what property of the nuclear force?",
+      "choices": [
+        "Charge independence",
+        "Saturation",
+        "Repulsion",
+        "Long-range action"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=8"
+    },
+    {
+      "question": "Two nucleons closer than about 0.8 fm experience what kind of nuclear force?",
+      "choices": [
+        "Strongly attractive",
+        "Zero force",
+        "Strongly repulsive",
+        "Weakly attractive"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=8"
+    },
+    {
+      "question": "How does the nuclear force between n-n, p-n and p-p pairs compare?",
+      "choices": [
+        "About the same for all",
+        "Strongest for p-p",
+        "Strongest for n-n",
+        "Zero for p-p"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=9"
+    },
+    {
+      "question": "About how much energy is released per uranium nucleus that undergoes fission?",
+      "choices": [
+        "About 8 MeV",
+        "About 0.42 MeV",
+        "About 26.7 MeV",
+        "About 200 MeV"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=10"
+    },
+    {
+      "question": "Fusion achieved by heating particles enough to overcome Coulomb repulsion is called:",
+      "choices": [
+        "Thermonuclear fusion",
+        "Controlled fission",
+        "Radioactive decay",
+        "Chain reaction"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=11"
+    },
+    {
+      "question": "In the sun's proton-proton cycle, hydrogen is burned into which element?",
+      "choices": [
+        "Carbon",
+        "Helium",
+        "Deuterium only",
+        "Lithium"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=11"
+    },
+    {
+      "question": "What is the main challenge in building a controlled fusion reactor?",
+      "choices": [
+        "Finding enough uranium",
+        "Cooling the fuel to 0 K",
+        "Slowing fast neutrons",
+        "Confining the hot plasma"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=12"
+    },
+    {
+      "question": "Why is mass-energy conversion in chemical reactions usually overlooked?",
+      "choices": [
+        "Mass is not involved",
+        "Mass defects are tiny",
+        "Energy is not conserved",
+        "Electrons have no mass"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=13"
+    },
+    {
+      "question": "According to the Summary, γ-rays are electromagnetic waves shorter in wavelength than:",
+      "choices": [
+        "X-rays",
+        "Ultraviolet light",
+        "Radio waves",
+        "Visible light"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=14"
+    },
+    {
+      "question": "Why do electron and α-particle scattering give slightly different nuclear radii?",
+      "choices": [
+        "α-particles are too slow",
+        "Electrons are absorbed",
+        "Electrons sense charge, not matter",
+        "α-particles sense only charge"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=15"
+    },
+    {
+      "question": "Peaks in the binding energy curve at ⁴He and ¹⁶O suggest what about nuclei?",
+      "choices": [
+        "A liquid core",
+        "Electrons inside",
+        "Zero binding",
+        "A shell structure"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/leph205.pdf#page=15"
+    }
+  ]
+}
