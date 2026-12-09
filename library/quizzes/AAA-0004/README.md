@@ -17,4 +17,4 @@
 ## Worth checking first
 - Formula, unit and direction questions (Q15, Q16, Q27, Q28, Q29, Q30, Q31, Q34, Q36, Q37, Q40, Q41) were read from the page images; the surrounding text is garbled, so check the formula on the cited page.
 - Q44 (k ≈ 9 × 10⁹ N m² C⁻²): the value is on page 38, in the Summary.
-- Overlaps in topic (not wording) with the short chapter 1 quiz AAA-0002.
+- Overlaps in topic (not wording) with the short chapter 1 quiz AAA-0002 (retired 2026-12-09; this quiz replaces it).

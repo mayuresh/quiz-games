@@ -211,7 +211,8 @@ Instead of an ID, `validate`, `preview` and `render` also accept a path to a qui
 
 **Renaming a quiz:** change `"title"` in its `quiz.json` *and* in `quiz-index.csv`. The validator tells you
 if the two differ. **Deleting a quiz:** delete its folder and change its status in `quiz-index.csv` from
-`active` to `retired`. Don't delete the row: it stops the ID from being used again. Never change IDs by
+`active` to `retired`. Don't delete the row: it stops the ID from being used again. If it has a web page, delete
+`library/site/<ID>.html` and run `python renderer/site_index.py` to update the home page. Never change IDs by
 hand; always create quizzes with `new_quiz.py`.
 
 ---
