@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="generator" content="quiz-games renderer/site_index.py">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<!--
+  The site's home page, made by renderer/site_index.py from the quiz pages in this folder.
+  It is rebuilt every time quiz pages are built; don't edit it by hand.
+-->
+<main>
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="" onload="this.hidden=false" hidden>
+    <div class="eyebrow">Quiz time</div>
+    <h1>{{HEADING}}</h1>
+    <p class="muted">{{SUMMARY}}</p>
+    <div class="rule"></div>
+  </header>
+{{GROUPS}}
+</main>
+{{CREDIT}}
+</body>
+</html>

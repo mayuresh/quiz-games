@@ -46,6 +46,9 @@ library's logo beside it as <code>library/site/logo.png</code>. Several IDs can 
 elsewhere and <code>--no-logo</code> leaves the logo off. Double-click the page to play. Commit the site folder, merge to main, and the
 <em>Publish quiz pages</em> workflow puts it on GitHub Pages: <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/AAA-0015.html</code>.
 Rebuild a page after changing its quiz; never edit the HTML. The right answers are inside the page, so it suits practice, not exams.</p>
+<p><code>html_quiz.py --all</code> rebuilds every active quiz. Every run also refreshes the home page, <code>library/site/index.html</code>,
+which lists all the pages in the folder grouped by subtitle (the part before " · "); <code>renderer\site_index.py</code> refreshes it alone.
+Its heading is <code>"siteTitle"</code> in <code>brand.json</code>.</p>
 <p>Without <code>logo.png</code> beside it, a page simply has no logo. The credit line at the bottom is <code>"credit"</code> in
 <code>library/brand/brand.json</code>; leave it out for none.</p>
 <p><strong>One-time GitHub setup:</strong> Settings &rarr; Pages &rarr; Build and deployment &rarr; Source: <em>GitHub Actions</em>.

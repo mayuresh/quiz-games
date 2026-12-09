@@ -2,6 +2,9 @@
 
     python renderer/html_quiz.py AAA-0015            -> library/site/AAA-0015.html (+ logo.png)
     python renderer/html_quiz.py AAA-0012 AAA-0013 --out somewhere/
+    python renderer/html_quiz.py --all              -> a page for every active quiz
+
+Every run also refreshes the folder's home page, index.html (renderer/site_index.py).
 
 The page is a single file: styles, script, quiz data and fonts are all inside
 it, so it opens straight from disk (double-click) and can be put on any static
@@ -39,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 
 from content.library import credit as library_credit, logo_path, show, site_dir  # noqa: E402
-from content.quiz_ids import is_valid_id, resolve_quiz  # noqa: E402
+from content.quiz_ids import is_valid_id, read_index, resolve_quiz  # noqa: E402
 from content.validate import validate_file  # noqa: E402
 
 TEMPLATE_DIR = ROOT / "renderer" / "html"
@@ -183,6 +186,16 @@ def build_page(quiz_path: Path, with_logo: bool = True, credit: str = "") -> str
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values[m.group(1)], template)
 
 
+def write_if_changed(path: Path, text: str) -> bool:
+    """Write `text` unless the file already holds it. Line endings don't count: git on Windows
+    may have checked the file out with CRLF, and rewriting it would look like a change."""
+    path = Path(path)
+    if path.exists() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == text:
+        return False
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
+
 def write_page(quiz_path: Path, out_dir: Path | None = None, logo: Path | None = None,
                credit: str = "") -> Path:
     """Build the page and write it to `out_dir` (default: the site folder) as <ID>.html.
@@ -196,17 +209,24 @@ def write_page(quiz_path: Path, out_dir: Path | None = None, logo: Path | None =
         if not target.exists() or target.read_bytes() != Path(logo).read_bytes():
             shutil.copyfile(logo, target)
     out = out_dir / f"{quiz_id}.html"
-    out.write_text(page, encoding="utf-8", newline="\n")
+    write_if_changed(out, page)
     return out
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Make a self-contained interactive HTML page for each quiz.")
-    parser.add_argument("quiz", nargs="+", help="quiz ID (e.g. AAA-0001) or path to a quiz JSON file")
+    parser = argparse.ArgumentParser(
+        description="Make a self-contained interactive HTML page for each quiz, then refresh the "
+                    "folder's home page (index.html) listing them all.")
+    parser.add_argument("quiz", nargs="*", help="quiz ID (e.g. AAA-0001) or path to a quiz JSON file")
+    parser.add_argument("--all", action="store_true", help="every active quiz in the library")
     parser.add_argument("--out", type=Path,
                         help="folder for the pages (default: library/site/, or QUIZ_SITE)")
     parser.add_argument("--no-logo", action="store_true", help="no logo on the pages, and none copied")
     args = parser.parse_args(argv)
+    if args.all:
+        args.quiz = args.quiz + [r["id"] for r in read_index() if r["status"] == "active"]
+    if not args.quiz:
+        parser.error("give one or more quiz IDs, or --all")
 
     logo = None if args.no_logo else logo_path()
     credit = library_credit()
@@ -224,6 +244,11 @@ def main(argv: list[str] | None = None) -> int:
             failed += 1
             continue
         print(f"{arg}: {show(out)} ({out.stat().st_size / 1024:.0f} KB)")
+
+    # Keep the home page in step with the pages now in the folder.
+    from renderer.site_index import read_entries, write_index
+    index = write_index(args.out)
+    print(f"Home page: {show(index)} ({len(read_entries(index.parent))} quizzes)")
     return 1 if failed else 0
 
 

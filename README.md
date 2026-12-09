@@ -203,7 +203,7 @@ Run from the project folder with the environment activated.
 | Check the whole library | `python content/validate.py --all` (also refreshes the table in `library/README.md`) |
 | Preview | `python renderer/preview.py <ID> [--orientation vertical]` |
 | Render | `python renderer/render.py <ID> [--orientation vertical \| --both] [--workers N]` |
-| Web page | `python renderer/html_quiz.py <ID> ...`: one self-contained, playable `<ID>.html` in `library/site/` (open it; on GitHub it is published to GitHub Pages, see the [runbook](docs/runbook.html)) |
+| Web page | `python renderer/html_quiz.py <ID> ...` (or `--all`), which also refreshes the home page `index.html`: one self-contained, playable `<ID>.html` in `library/site/` (open it; on GitHub it is published to GitHub Pages, see the [runbook](docs/runbook.html)) |
 | Publish to YouTube | `python publisher/upload.py upload --playlist "<name>" <ID> ...` (see [the guide](docs/publishing-to-youtube.md)) |
 | Run the tests | `python -m pytest` |
 
@@ -221,12 +221,13 @@ hand; always create quizzes with `new_quiz.py`.
 - **Logo:** put a square PNG with a transparent background, about 480×480 px, at `library/brand/logo.png`.
   It appears large on the opening and closing cards and as a small watermark in the corner during
   the questions. Remove the file for no logo.
-- **YouTube tags and hashtags, and the web pages' credit line:** `library/brand/brand.json`:
+- **YouTube tags and hashtags, and the web pages' credit line and home page heading:** `library/brand/brand.json`:
   ```json
   {
     "tags": ["quiz", "My Channel"],
     "hashtags": ["#quiz", "#MyChannel"],
-    "credit": "Created by My Channel. All rights reserved."
+    "credit": "Created by My Channel. All rights reserved.",
+    "siteTitle": "My Channel"
   }
   ```
 - **Colours and fonts:** variables at the top of `renderer/web/style.css` (`--accent` is the yellow,

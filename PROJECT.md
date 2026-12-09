@@ -57,7 +57,8 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
              → `library/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
-- Web page:  `.\.venv\Scripts\python.exe renderer\html_quiz.py <ID>... [--out <folder>] [--no-logo]`
+- Web page:  `.\.venv\Scripts\python.exe renderer\html_quiz.py <ID>... | --all [--out <folder>] [--no-logo]`
+             (also refreshes the site home page `index.html`, grouped by subtitle; `renderer\site_index.py` does only that)
              → `library/site/<ID>.html` (+ shared `logo.png`): one self-contained interactive page. The site folder (`QUIZ_SITE`)
              is committed and published to GitHub Pages by `.github/workflows/pages.yml` (repo variable `PAGES_DIR`).
 
