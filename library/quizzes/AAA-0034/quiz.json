@@ -1,0 +1,387 @@
+{
+  "id": "AAA-0034",
+  "title": "Principles of Inheritance and Variation",
+  "subtitle": "NCERT Class 12 Biology · Chapter 4",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo104.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "In 1953 Watson and Crick proposed which structure for DNA?",
+      "choices": [
+        "Double helix",
+        "Single-stranded helix",
+        "Triple helix",
+        "Closed circular loop"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=2"
+    },
+    {
+      "question": "What is the process by which characters are passed from parent to progeny?",
+      "choices": [
+        "Variation",
+        "Inheritance",
+        "Mutation",
+        "Recombination"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=3"
+    },
+    {
+      "question": "On which plant did Mendel carry out hybridisation experiments for seven years?",
+      "choices": [
+        "Snapdragon",
+        "Mango",
+        "Garden pea",
+        "Maize"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=4"
+    },
+    {
+      "question": "What is a line showing stable trait inheritance after continuous self-pollination?",
+      "choices": [
+        "Hybrid line",
+        "Test cross line",
+        "Heterozygous line",
+        "True-breeding line"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=4"
+    },
+    {
+      "question": "When Mendel crossed tall and dwarf pea plants, what were the F1 plants like?",
+      "choices": [
+        "All dwarf",
+        "All tall",
+        "Half tall, half dwarf",
+        "Intermediate in height"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=5"
+    },
+    {
+      "question": "What are slightly different forms of the same gene called?",
+      "choices": [
+        "Factors",
+        "Autosomes",
+        "Phenotypes",
+        "Alleles"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=6"
+    },
+    {
+      "question": "Descriptive terms like 'tall' and 'dwarf' describe a plant's what?",
+      "choices": [
+        "Phenotype",
+        "Genotype",
+        "Allele",
+        "Karyotype"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=6"
+    },
+    {
+      "question": "Who developed the Punnett Square?",
+      "choices": [
+        "Thomas Hunt Morgan",
+        "Alfred Sturtevant",
+        "Reginald C. Punnett",
+        "Walter Sutton"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=7"
+    },
+    {
+      "question": "In a test cross, a plant with a dominant phenotype is crossed with what?",
+      "choices": [
+        "A true-breeding dominant parent",
+        "Itself (self-cross)",
+        "The recessive parent",
+        "An F1 hybrid"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=8"
+    },
+    {
+      "question": "Which law says a gamete receives only one of the two factors of a pair?",
+      "choices": [
+        "Law of Segregation",
+        "Law of Dominance",
+        "Independent Assortment",
+        "Law of Linkage"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=9"
+    },
+    {
+      "question": "In snapdragon, what colour were the F1 (Rr) flowers from a red × white cross?",
+      "choices": [
+        "Red",
+        "White",
+        "Red and white patches",
+        "Pink"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=10"
+    },
+    {
+      "question": "In co-dominance, how does the F1 generation compare with its parents?",
+      "choices": [
+        "It resembles one parent",
+        "It resembles both parents",
+        "It is in-between",
+        "It resembles neither"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=11"
+    },
+    {
+      "question": "Multiple alleles of a gene can be found only when what is studied?",
+      "choices": [
+        "A single individual",
+        "A single gamete",
+        "One chromosome",
+        "A population"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=12"
+    },
+    {
+      "question": "In Mendel's dihybrid cross of Figure 4.7, the parents differed in which traits?",
+      "choices": [
+        "Stem height and flower colour",
+        "Pod shape and pod colour",
+        "Seed colour and seed shape",
+        "Flower position and height"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=13"
+    },
+    {
+      "question": "Which law: segregation of one pair of characters is independent of another pair?",
+      "choices": [
+        "Law of Segregation",
+        "Independent Assortment",
+        "Law of Dominance",
+        "Law of Linkage"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=14"
+    },
+    {
+      "question": "Which scientists independently rediscovered Mendel's results in 1900?",
+      "choices": [
+        "de Vries, Correns, von Tschermak",
+        "Sutton, Boveri, Morgan",
+        "Watson, Crick, Benzer",
+        "Morgan, Sturtevant, Henking"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=15"
+    },
+    {
+      "question": "In which division can two chromosome pairs align independently of each other?",
+      "choices": [
+        "Meiosis I",
+        "Meiosis II",
+        "Mitosis",
+        "Cytokinesis"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=16"
+    },
+    {
+      "question": "Who named the chromosomal theory of inheritance?",
+      "choices": [
+        "Gregor Mendel",
+        "Walter Sutton",
+        "Thomas Hunt Morgan",
+        "Alfred Sturtevant"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=17"
+    },
+    {
+      "question": "What term did Morgan coin for the generation of non-parental gene combinations?",
+      "choices": [
+        "Linkage",
+        "Segregation",
+        "Recombination",
+        "Mutation"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=17"
+    },
+    {
+      "question": "Genetic maps are used as a starting point for what kind of work?",
+      "choices": [
+        "ABO blood grouping",
+        "Sex determination tests",
+        "Counting chromosomes",
+        "Sequencing whole genomes"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=18"
+    },
+    {
+      "question": "Traits like human height, controlled by three or more genes, are called what?",
+      "choices": [
+        "Pleiotropic traits",
+        "Polygenic traits",
+        "Sex-linked traits",
+        "Co-dominant traits"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=19"
+    },
+    {
+      "question": "What did Henking (1891) name the structure he traced through spermatogenesis?",
+      "choices": [
+        "Y body",
+        "Z body",
+        "Barr body",
+        "X body"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=19"
+    },
+    {
+      "question": "Which insect is given as an example of XO type sex determination?",
+      "choices": [
+        "Grasshopper",
+        "Honey bee",
+        "Drosophila",
+        "Housefly"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=20"
+    },
+    {
+      "question": "In humans, what decides the sex of the child?",
+      "choices": [
+        "Genetic makeup of the ovum",
+        "The number of autosomes",
+        "Genetic makeup of the sperm",
+        "The mother's chromosome count"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=21"
+    },
+    {
+      "question": "In honey bees, how does a male (drone) develop?",
+      "choices": [
+        "From a fertilised egg",
+        "By budding of a worker",
+        "From an unfertilised egg",
+        "From a diploid zygote"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=21"
+    },
+    {
+      "question": "What is a mutation caused by a change in a single base pair of DNA called?",
+      "choices": [
+        "Point mutation",
+        "Frame-shift mutation",
+        "Aneuploidy",
+        "Polyploidy"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=22"
+    },
+    {
+      "question": "What is the analysis of a trait across several generations of a family called?",
+      "choices": [
+        "Test cross",
+        "Karyotype analysis",
+        "Punnett square",
+        "Pedigree analysis"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=22"
+    },
+    {
+      "question": "Mendelian disorders are mainly caused by alteration in what?",
+      "choices": [
+        "A whole set of chromosomes",
+        "A single gene",
+        "An extra autosome",
+        "A missing X chromosome"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=23"
+    },
+    {
+      "question": "In haemophilia, which body process is affected?",
+      "choices": [
+        "Oxygen transport",
+        "Starch synthesis",
+        "Breakdown of phenylalanine",
+        "Clotting of blood"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=24"
+    },
+    {
+      "question": "How does thalassemia differ from sickle-cell anaemia?",
+      "choices": [
+        "An incorrectly functioning globin",
+        "Extra chromosome 21 is present",
+        "Too few globin molecules made",
+        "One X chromosome is lost"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=25"
+    },
+    {
+      "question": "What causes Down's syndrome?",
+      "choices": [
+        "Loss of an X chromosome",
+        "An extra copy of chromosome 21",
+        "An extra X chromosome",
+        "Mutation in the HBB gene"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=26"
+    },
+    {
+      "question": "What karyotype is found in Klinefelter's syndrome?",
+      "choices": [
+        "47, XXY",
+        "45, X0",
+        "47, XX + 21",
+        "46, XY"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=26"
+    },
+    {
+      "question": "Genes on the same chromosome that do not assort independently are called what?",
+      "choices": [
+        "Linked genes",
+        "Pleiotropic genes",
+        "Polygenic genes",
+        "Multiple alleles"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=27"
+    },
+    {
+      "question": "According to the summary, chromosomal disorders can easily be studied by what?",
+      "choices": [
+        "Punnett square diagrams",
+        "Analysis of karyotypes",
+        "Test crosses",
+        "Dihybrid crosses"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo104.pdf#page=28"
+    }
+  ]
+}

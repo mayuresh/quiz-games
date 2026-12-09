@@ -1,0 +1,178 @@
+{
+  "id": "AAA-0033",
+  "title": "Reproductive Health",
+  "subtitle": "NCERT Class 12 Biology · Chapter 3",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo103.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "According to WHO, what does reproductive health mean?",
+      "choices": [
+        "Total well-being in all aspects of reproduction",
+        "Only healthy reproductive organs",
+        "Absence of sexually transmitted diseases",
+        "Ability to have many children"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=1"
+    },
+    {
+      "question": "What were India's national reproductive health programmes, begun in 1951, called?",
+      "choices": [
+        "Child immunisation",
+        "Family planning",
+        "Population census",
+        "Sex education"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=1"
+    },
+    {
+      "question": "Why is amniocentesis for sex-determination banned by law in India?",
+      "choices": [
+        "To reduce infant mortality",
+        "To prevent genetic disorders",
+        "To check female foeticide",
+        "To lower population growth"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=2"
+    },
+    {
+      "question": "Which Indian institute developed the oral contraceptive Saheli?",
+      "choices": [
+        "ICMR, New Delhi",
+        "AIIMS, New Delhi",
+        "NII, New Delhi",
+        "CDRI, Lucknow"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=3"
+    },
+    {
+      "question": "Which is a feature of an ideal contraceptive?",
+      "choices": [
+        "Reversible with least side-effects",
+        "Permanent and irreversible",
+        "Lowers the sexual drive",
+        "Available only in hospitals"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=3"
+    },
+    {
+      "question": "The lactational amenorrhea method of contraception is based on which fact?",
+      "choices": [
+        "Sperm motility falls after birth",
+        "No ovulation during intense lactation",
+        "Cervical mucus thickens",
+        "Uterus rejects implantation"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=4"
+    },
+    {
+      "question": "What do the copper ions released by an IUD such as CuT do?",
+      "choices": [
+        "Kill the ovum",
+        "Block the fallopian tube",
+        "Suppress sperm motility",
+        "Stop ovulation"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=4"
+    },
+    {
+      "question": "How often is the oral contraceptive Saheli taken?",
+      "choices": [
+        "Daily for 21 days",
+        "Once a month",
+        "Within 72 hours of coitus",
+        "Once a week"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=5"
+    },
+    {
+      "question": "In vasectomy, which part is removed or tied up?",
+      "choices": [
+        "Vas deferens",
+        "Fallopian tube",
+        "Epididymis",
+        "Urethra"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=6"
+    },
+    {
+      "question": "During which period is MTP considered relatively safe?",
+      "choices": [
+        "The third trimester",
+        "The first trimester",
+        "After 24 weeks",
+        "The second trimester"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=6"
+    },
+    {
+      "question": "Which of these STIs is NOT completely curable even if detected early?",
+      "choices": [
+        "Gonorrhoea",
+        "Syphilis",
+        "Genital herpes",
+        "Trichomoniasis"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=7"
+    },
+    {
+      "question": "Which two STIs can also spread through shared injection needles?",
+      "choices": [
+        "Syphilis and gonorrhoea",
+        "Genital warts and chlamydiasis",
+        "Trichomoniasis and syphilis",
+        "Hepatitis-B and HIV"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=7"
+    },
+    {
+      "question": "In ZIFT, where is the zygote or early embryo transferred?",
+      "choices": [
+        "Fallopian tube",
+        "Uterus",
+        "Vagina",
+        "Cervix"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=8"
+    },
+    {
+      "question": "What happens in intra cytoplasmic sperm injection (ICSI)?",
+      "choices": [
+        "Semen is placed in the uterus",
+        "A sperm is injected into the ovum",
+        "An ovum is put in the fallopian tube",
+        "An embryo is put in the uterus"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=8"
+    },
+    {
+      "question": "The 'Test Tube Baby' programme refers to which method?",
+      "choices": [
+        "Artificial insemination",
+        "Gamete intra fallopian transfer",
+        "IVF followed by embryo transfer",
+        "Intra-uterine insemination"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo103.pdf#page=9"
+    }
+  ]
+}

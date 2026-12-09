@@ -1,0 +1,244 @@
+{
+  "id": "AAA-0039",
+  "title": "Biotechnology: Principles and Processes",
+  "subtitle": "NCERT Class 12 Biology · Chapter 9",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo109.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Boyer found that certain E. coli restriction enzymes cut DNA leaving what on the strands?",
+      "choices": [
+        "Blunt ends",
+        "Primer sites",
+        "Sticky ends",
+        "Palindromes"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=2"
+    },
+    {
+      "question": "Whose definition of biotechnology covers both the traditional view and modern molecular biotechnology?",
+      "choices": [
+        "European Federation of Biotechnology",
+        "World Health Organization",
+        "Indian Council of Biotechnology",
+        "International Union of Biology"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=3"
+    },
+    {
+      "question": "What is the specific DNA sequence in a chromosome that initiates replication?",
+      "choices": [
+        "Recognition site",
+        "Origin of replication",
+        "Selectable marker",
+        "Cloning site"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=4"
+    },
+    {
+      "question": "The first recombinant DNA linked an antibiotic resistance gene to a native plasmid of which bacterium?",
+      "choices": [
+        "Escherichia coli",
+        "Thermus aquaticus",
+        "Agrobacterium tumifaciens",
+        "Salmonella typhimurium"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=4"
+    },
+    {
+      "question": "Which enzyme joined the antibiotic resistance gene to the plasmid vector?",
+      "choices": [
+        "DNA ligase",
+        "DNA polymerase",
+        "Restriction endonuclease",
+        "Exonuclease"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=5"
+    },
+    {
+      "question": "Which was the first restriction endonuclease whose action depended on a specific DNA sequence?",
+      "choices": [
+        "EcoRI",
+        "BamH I",
+        "Hind II",
+        "Pst I"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=5"
+    },
+    {
+      "question": "What do exonucleases do to DNA?",
+      "choices": [
+        "Cut it at specific internal sites",
+        "Remove nucleotides from the ends",
+        "Join the ends of cut DNA",
+        "Add methyl groups to it"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=6"
+    },
+    {
+      "question": "Why are the overhanging ends left by restriction enzymes called sticky ends?",
+      "choices": [
+        "They are coated with glue proteins",
+        "They bind tightly to the enzyme",
+        "They stick to the agarose gel",
+        "They pair with complementary cut ends"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=7"
+    },
+    {
+      "question": "Agarose, the usual matrix in gel electrophoresis, is a natural polymer extracted from what?",
+      "choices": [
+        "Sea weeds",
+        "Bacteria",
+        "Fungi",
+        "Cotton"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=8"
+    },
+    {
+      "question": "What is the step of cutting DNA bands out of the agarose gel and extracting them called?",
+      "choices": [
+        "Spooling",
+        "Ligation",
+        "Elution",
+        "Annealing"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=8"
+    },
+    {
+      "question": "Which feature of a cloning vector also controls the copy number of the linked DNA?",
+      "choices": [
+        "Selectable marker",
+        "Origin of replication",
+        "Cloning site",
+        "rop gene"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=9"
+    },
+    {
+      "question": "If foreign DNA is ligated at the BamH I site of pBR322, recombinants lose resistance to what?",
+      "choices": [
+        "Ampicillin",
+        "Kanamycin",
+        "Chloramphenicol",
+        "Tetracycline"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=9"
+    },
+    {
+      "question": "With a chromogenic substrate, how do colonies with an insert in the β-galactosidase gene look?",
+      "choices": [
+        "Colourless",
+        "Blue",
+        "Orange",
+        "Green"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=10"
+    },
+    {
+      "question": "Which plasmid of Agrobacterium tumifaciens has been modified into a cloning vector for plants?",
+      "choices": [
+        "pBR322",
+        "Ti plasmid",
+        "T-DNA phage",
+        "Ri plasmid"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=10"
+    },
+    {
+      "question": "In biolistics (the gene gun), plant cells are bombarded with micro-particles of which metals?",
+      "choices": [
+        "Iron or copper",
+        "Silver or zinc",
+        "Gold or tungsten",
+        "Platinum or lead"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=11"
+    },
+    {
+      "question": "Which enzyme is used to break open fungal cells to release their DNA?",
+      "choices": [
+        "Lysozyme",
+        "Cellulase",
+        "Protease",
+        "Chitinase"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=11"
+    },
+    {
+      "question": "During gel electrophoresis, DNA moves towards the anode because it is what?",
+      "choices": [
+        "Negatively charged",
+        "Positively charged",
+        "Electrically neutral",
+        "Hydrophobic"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=12"
+    },
+    {
+      "question": "The thermostable DNA polymerase used in PCR is isolated from which bacterium?",
+      "choices": [
+        "Escherichia coli",
+        "Thermus aquaticus",
+        "Salmonella typhimurium",
+        "Agrobacterium tumifaciens"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=13"
+    },
+    {
+      "question": "In a stirred-tank bioreactor, what does the stirrer provide?",
+      "choices": [
+        "Sterile air bubbles only",
+        "Light and heat",
+        "Even mixing and oxygen",
+        "Control of pH"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=14"
+    },
+    {
+      "question": "Separation and purification of the product after the biosynthetic stage are together called what?",
+      "choices": [
+        "Upstream processing",
+        "Elution",
+        "Spooling",
+        "Downstream processing"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=15"
+    },
+    {
+      "question": "According to the chapter summary, large-scale production of biotech products uses what?",
+      "choices": [
+        "Gene guns",
+        "Bioreactors",
+        "Agarose gels",
+        "Shake flasks"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo109.pdf#page=15"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "AAA-0038",
+  "title": "Microbes in Human Welfare",
+  "subtitle": "NCERT Class 12 Biology · Chapter 8",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lebo108.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "What are prions, as described in this chapter?",
+      "choices": [
+        "Thermal-vent bacteria",
+        "Small plant viruses",
+        "Proteinaceous infectious agents",
+        "Soil-dwelling fungi"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=1"
+    },
+    {
+      "question": "Adenovirus is a virus that causes which kind of illness?",
+      "choices": [
+        "Respiratory infections",
+        "Mosaic disease of tobacco",
+        "Skin infections",
+        "Stomach ulcers"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=2"
+    },
+    {
+      "question": "Besides curdling milk, how do lactic acid bacteria improve its nutritional quality?",
+      "choices": [
+        "By adding calcium",
+        "By removing fat",
+        "By adding vitamin C",
+        "By increasing vitamin B12"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=3"
+    },
+    {
+      "question": "Which bacterium makes the large holes in Swiss cheese by producing a lot of CO₂?",
+      "choices": [
+        "Lactobacillus",
+        "Propionibacterium sharmanii",
+        "Acetobacter aceti",
+        "Clostridium butylicum"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=3"
+    },
+    {
+      "question": "Which alcoholic drinks are produced WITHOUT distillation of the fermented broth?",
+      "choices": [
+        "Whisky and rum",
+        "Brandy and whisky",
+        "Wine and beer",
+        "Rum and brandy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=4"
+    },
+    {
+      "question": "Who later established the full potential of Penicillin as an effective antibiotic?",
+      "choices": [
+        "Ernest Chain and Howard Florey",
+        "Fleming and Pasteur",
+        "Robert Koch and Fleming",
+        "Pasteur and Robert Koch"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=4"
+    },
+    {
+      "question": "Which fungus is used for the commercial production of citric acid?",
+      "choices": [
+        "Penicillium notatum",
+        "Trichoderma polysporum",
+        "Monascus purpureus",
+        "Aspergillus niger"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=5"
+    },
+    {
+      "question": "Statins produced by the yeast Monascus purpureus are used for what purpose?",
+      "choices": [
+        "Suppressing immunity",
+        "Lowering blood cholesterol",
+        "Dissolving blood clots",
+        "Removing oily stains"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=5"
+    },
+    {
+      "question": "In primary sewage treatment, what do all the solids that settle form?",
+      "choices": [
+        "Primary sludge",
+        "Activated sludge",
+        "Bacterial flocs",
+        "Primary effluent"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=6"
+    },
+    {
+      "question": "Indirectly, BOD is a measure of what in a water sample?",
+      "choices": [
+        "Dissolved salts",
+        "Suspended grit",
+        "Organic matter",
+        "Heavy metals"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=6"
+    },
+    {
+      "question": "Which bacterium is given as a common example of methanogens?",
+      "choices": [
+        "Azotobacter",
+        "Bacillus thuringiensis",
+        "Rhizobium",
+        "Methanobacterium"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=7"
+    },
+    {
+      "question": "Biogas technology in India was developed mainly through the efforts of which bodies?",
+      "choices": [
+        "ICMR and NCERT",
+        "IARI and KVIC",
+        "ISRO and DRDO",
+        "CSIR and NABARD"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=8"
+    },
+    {
+      "question": "Bacillus thuringiensis (Bt) is introduced as a biocontrol agent against which pests?",
+      "choices": [
+        "Butterfly caterpillars",
+        "Aphids",
+        "Mosquitoes",
+        "Root-borne fungi"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=9"
+    },
+    {
+      "question": "In mycorrhiza formed by Glomus, what does the fungal partner absorb from soil for the plant?",
+      "choices": [
+        "Nitrogen",
+        "Potassium",
+        "Phosphorus",
+        "Water only"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=10"
+    },
+    {
+      "question": "According to the Summary, microbes have treated sewage for over a century by which process?",
+      "choices": [
+        "Sequential filtration",
+        "Biogas fermentation",
+        "Chemical chlorination",
+        "Activated sludge formation"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lebo108.pdf#page=11"
+    }
+  ]
+}
