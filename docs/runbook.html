@@ -56,6 +56,9 @@ Its heading is <code>"siteTitle"</code> in <code>brand.json</code>.</p>
 <p><strong>One-time GitHub setup:</strong> Settings &rarr; Pages &rarr; Build and deployment &rarr; Source: <em>GitHub Actions</em>.
 To keep the pages in another folder, set <code>QUIZ_SITE=&lt;folder&gt;</code> in <code>.env</code> and a repository variable
 <code>PAGES_DIR</code> with the same folder (Settings &rarr; Secrets and variables &rarr; Actions &rarr; Variables).</p>
+<p><strong>If publishing fails:</strong> the workflow already retries the deploy once when GitHub hasn't registered the upload yet
+("No artifacts named github-pages were found"). If it still fails, re-run it from the Actions tab or with
+<code>gh run rerun &lt;run id&gt;</code>; nothing needs changing in the repository.</p>
 
 <h2>Maintainer's machine setup</h2>
 <p>Follow <a href="../README.md#install-once-per-computer">Install</a> in the README, then, for the issue/PR workflow in <code>CLAUDE.md</code>:</p>
