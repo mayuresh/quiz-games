@@ -24,7 +24,7 @@ or online service.
 | Folder | What it is |
 |---|---|
 | `content/` | Tools to create and check quizzes, and the quiz format (`schema.json`) |
-| `renderer/` | The video maker: a web page draws each frame, a headless browser captures it, ffmpeg makes the MP4 |
+| `renderer/` | The video maker (a web page draws each frame, a headless browser captures it, ffmpeg makes the MP4), and the maker of playable single-file quiz web pages |
 | `publisher/` | Optional: uploads videos to YouTube |
 | `examples/` | An example quiz to copy |
 | `docs/` | Guides: [writing quizzes](docs/writing-quizzes.md), [publishing to YouTube](docs/publishing-to-youtube.md) |
@@ -202,6 +202,7 @@ Run from the project folder with the environment activated.
 | Check the whole library | `python content/validate.py --all` (also refreshes the table in `library/README.md`) |
 | Preview | `python renderer/preview.py <ID> [--orientation vertical]` |
 | Render | `python renderer/render.py <ID> [--orientation vertical \| --both] [--workers N]` |
+| Web page | `python renderer/html_quiz.py <ID> ...`: one self-contained, playable `<ID>.html` in `library/output/<ID>/` (open it, or put it on GitHub Pages) |
 | Publish to YouTube | `python publisher/upload.py upload --playlist "<name>" <ID> ...` (see [the guide](docs/publishing-to-youtube.md)) |
 | Run the tests | `python -m pytest` |
 

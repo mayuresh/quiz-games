@@ -19,6 +19,7 @@ with sound built (`renderer/render.py`, `renderer/audio.py`): a video takes roug
 |---|---|---|
 | Content | `content/` | Quiz Q&A data as JSON (one file per quiz), validated by `content/schema.json`. Drafted with Claude's help, then hand-reviewed by the user. |
 | Renderer | `renderer/` | HTML/CSS/JS quiz page driven by a virtual clock (`renderFrame(t)`), captured frame-by-frame by `render.py` (Playwright for Python) and assembled to MP4 with ffmpeg. |
+| Web page | `renderer/html_quiz.py`, `renderer/html/` | Turns a quiz into one self-contained interactive HTML page (click to answer, countdown, score, review); fonts cut down with fontTools. |
 | Publisher | `publisher/` | Uploads rendered videos to the owner's YouTube channel and playlist (YouTube Data API v3); `library/uploads.csv` records every video so none is uploaded twice. |
 | Library | `library/` | **Everything owner-specific**: quizzes, `quiz-index.csv`, the quiz table (`README.md`), brand (logo, YouTube tags), `uploads.csv`, rendered videos (`output/`, git-ignored). `content/library.py` locates it (`QUIZ_LIBRARY` overrides). |
 
@@ -56,6 +57,8 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
              (opens the browser and blocks until Ctrl+C — don't run it in the foreground from Claude)
 - Render:    `.\.venv\Scripts\python.exe renderer\render.py <ID> [--orientation vertical | --both] [--workers N]`
              → `library/output/<ID>/<ID>-horizontal.mp4` (4 parallel browsers by default)
+- Web page:  `.\.venv\Scripts\python.exe renderer\html_quiz.py <ID>... [--out <folder>] [--no-logo]`
+             → `library/output/<ID>/<ID>.html`: one self-contained interactive page (opens from disk, GitHub Pages ready)
 
 - Publish:   `.\.venv\Scripts\python.exe publisher\upload.py upload --playlist "<title or id>" <ID>... [--dry-run]`
              (also `playlists`, `status`, and `adopt ... [--yes]` for videos uploaded by hand). Needs the one-time

@@ -40,6 +40,13 @@ and nothing is deployed. "Running" it means rendering a video from a quiz file.<
 the quiz table (<code>library/README.md</code>), the Quiz Quest logo and YouTube tags (<code>library/brand/</code>), <code>uploads.csv</code>,
 and rendered videos (<code>library/output/</code>, not in git). <code>QUIZ_LIBRARY</code> (shell or <code>.env</code>) points the tools at another folder.</p>
 
+<h2>Making an interactive web page</h2>
+<p><code>.\.venv\Scripts\python.exe renderer\html_quiz.py AAA-0015</code> writes <code>library/output/AAA-0015/AAA-0015.html</code>.
+Several IDs can be given at once; <code>--out &lt;folder&gt;</code> writes them elsewhere and <code>--no-logo</code> leaves the logo off.
+The file is complete on its own: double-click it to play, or copy it into a GitHub Pages repository (any folder) and open
+<code>https://&lt;user&gt;.github.io/&lt;repo&gt;/AAA-0015.html</code>. Rebuild the page after changing the quiz; never edit the HTML.
+Note the right answers are inside the page, so it suits practice, not exams.</p>
+
 <h2>Maintainer's machine setup</h2>
 <p>Follow <a href="../README.md#install-once-per-computer">Install</a> in the README, then, for the issue/PR workflow in <code>CLAUDE.md</code>:</p>
 <ol>
