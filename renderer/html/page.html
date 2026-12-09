@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="generator" content="quiz-games renderer/html_quiz.py">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<!--
+  A self-contained interactive quiz, made by renderer/html_quiz.py from {{QUIZ_ID}}.
+  Everything (styles, script, quiz data, logo, fonts) is inside this one file.
+  Edit the quiz's quiz.json and rebuild rather than editing this page.
+-->
+<main id="app">
+
+  <section id="start" class="screen card">
+    <img class="card-logo brand-logo" alt="" hidden>
+    <div class="eyebrow">Quiz time</div>
+    <h1 id="start-title"></h1>
+    <p id="start-subtitle" hidden></p>
+    <div class="rule"></div>
+    <p id="start-info" class="muted"></p>
+    <button id="start-btn" class="btn primary" type="button">Start quiz</button>
+  </section>
+
+  <section id="question" class="screen" hidden>
+    <header class="q-header">
+      <div id="counter" class="caps"></div>
+      <div id="timer" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"></circle>
+          <circle class="progress" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span id="timer-num"></span>
+      </div>
+      <div id="score-now" class="caps"></div>
+    </header>
+    <img id="q-image" alt="" hidden>
+    <h2 id="q-text"></h2>
+    <div id="choices" role="group" aria-label="Answers"></div>
+    <div id="after" hidden>
+      <p id="verdict" role="status"></p>
+      <div class="after-row">
+        <a id="source" target="_blank" rel="noopener noreferrer">Source</a>
+        <button id="next-btn" class="btn primary" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen card" hidden>
+    <img class="card-logo brand-logo" alt="" hidden>
+    <div class="eyebrow">Your score</div>
+    <div id="final-score"></div>
+    <p id="final-percent" class="muted"></p>
+    <p id="final-message"></p>
+    <div class="rule"></div>
+    <div class="end-buttons">
+      <button id="again-btn" class="btn primary" type="button">Try again</button>
+      <button id="review-btn" class="btn" type="button">Review answers</button>
+    </div>
+  </section>
+
+  <section id="review" class="screen" hidden>
+    <div class="review-head">
+      <h2>Review</h2>
+      <div id="review-score" class="caps"></div>
+    </div>
+    <ol id="review-list"></ol>
+    <div class="end-buttons">
+      <button id="review-back-btn" class="btn" type="button">Back to score</button>
+      <button id="review-again-btn" class="btn primary" type="button">Try again</button>
+    </div>
+  </section>
+
+</main>
+
+<button id="mute-btn" type="button" aria-pressed="false" title="Sound on (M to mute)">
+  <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9l5 6M21 9l-5 6"/></svg>
+  <span class="sr-only">Sound</span>
+</button>
+
+<noscript><p class="noscript">This quiz needs JavaScript turned on.</p></noscript>
+
+<script type="application/json" id="quiz-data">{{QUIZ_JSON}}</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
