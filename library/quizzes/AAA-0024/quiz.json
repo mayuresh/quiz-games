@@ -1,0 +1,420 @@
+{
+  "id": "AAA-0024",
+  "title": "Electrochemistry",
+  "subtitle": "NCERT Class 12 Chemistry · Unit 2",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lech102.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "According to the unit, batteries and fuel cells convert which form of energy into electrical energy?",
+      "choices": [
+        "Nuclear energy",
+        "Chemical energy",
+        "Light energy",
+        "Mechanical energy"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=1"
+    },
+    {
+      "question": "If the external opposing voltage on a Daniell cell is raised above 1.1 V, how does the cell then behave?",
+      "choices": [
+        "As an electrolytic cell",
+        "As a fuel cell",
+        "As a standard hydrogen electrode",
+        "As a concentration-free cell"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=2"
+    },
+    {
+      "question": "In a galvanic cell, the anode is the half-cell where which process occurs, and what is its potential sign?",
+      "choices": [
+        "Reduction; negative potential",
+        "Oxidation; positive potential",
+        "Reduction; positive potential",
+        "Oxidation; negative potential"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=3"
+    },
+    {
+      "question": "In the usual notation for a galvanic cell, what does a double vertical line (||) stand for?",
+      "choices": [
+        "A metal-solution boundary",
+        "An inert platinum wire",
+        "A salt bridge",
+        "A voltmeter"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=4"
+    },
+    {
+      "question": "By convention, what potential is assigned to the standard hydrogen electrode?",
+      "choices": [
+        "Zero, only at 298 K",
+        "Zero, at all temperatures",
+        "1.1 V at all temperatures",
+        "–0.76 V at 298 K"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=4"
+    },
+    {
+      "question": "Why does copper not dissolve in hydrochloric acid under standard conditions?",
+      "choices": [
+        "H⁺ ions cannot oxidise copper",
+        "Cl⁻ ions reduce Cu²⁺ back to Cu",
+        "Copper has a negative E°",
+        "Copper acts as an inert electrode"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=5"
+    },
+    {
+      "question": "Which species has the highest standard electrode potential and is the strongest oxidising agent?",
+      "choices": [
+        "Lithium ion, Li⁺",
+        "Chlorine gas, Cl₂",
+        "Hydrogen ion, H⁺",
+        "Fluorine gas, F₂"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=6"
+    },
+    {
+      "question": "In the Nernst equation for the electrode Mⁿ⁺/M, how is the concentration of the solid metal M treated?",
+      "choices": [
+        "It is taken as zero",
+        "It equals [Mⁿ⁺]",
+        "It is taken as unity",
+        "It equals the gas constant R"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=6"
+    },
+    {
+      "question": "In the table of standard electrode potentials, what does a negative E° for a redox couple mean?",
+      "choices": [
+        "Weaker reducing agent than H⁺/H₂",
+        "Stronger reducing agent than H⁺/H₂",
+        "Stronger oxidising agent than F₂",
+        "It cannot form a galvanic cell"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=7"
+    },
+    {
+      "question": "By the Nernst equation, how does the Daniell cell potential change if the Cu²⁺ concentration is increased?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It stays exactly the same",
+        "It drops to zero"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=8"
+    },
+    {
+      "question": "Equation 2.14, E°cell = (2.303RT/nF) log Kc, relates the standard cell potential to which quantity?",
+      "choices": [
+        "The molar conductivity",
+        "The cell constant",
+        "The degree of dissociation",
+        "The equilibrium constant"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=9"
+    },
+    {
+      "question": "Which statement about E(cell) and ΔrG of a cell reaction is correct?",
+      "choices": [
+        "Both are intensive",
+        "Both are extensive",
+        "E(cell) is intensive; ΔrG is extensive",
+        "E(cell) is extensive; ΔrG is intensive"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=10"
+    },
+    {
+      "question": "What is the SI unit of conductivity, κ?",
+      "choices": [
+        "S m² mol⁻¹",
+        "S m⁻¹",
+        "Ω m",
+        "S"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=11"
+    },
+    {
+      "question": "What special property defines a superconductor?",
+      "choices": [
+        "Zero resistivity",
+        "Zero conductivity",
+        "Conductivity like glass",
+        "Conductivity only when molten"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=12"
+    },
+    {
+      "question": "Why is direct current not used when measuring the resistance of an ionic solution?",
+      "choices": [
+        "It cannot pass through water",
+        "It makes the electrodes inert",
+        "It raises the cell constant",
+        "It changes the solution's composition"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=13"
+    },
+    {
+      "question": "The cell constant of a conductivity cell is usually found using a solution of which substance?",
+      "choices": [
+        "Acetic acid",
+        "Sodium hydroxide, NaOH",
+        "Potassium chloride, KCl",
+        "Copper sulphate, CuSO₄"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=14"
+    },
+    {
+      "question": "If κ is in S m⁻¹ and concentration in mol m⁻³, in what units is molar conductivity Λₘ expressed?",
+      "choices": [
+        "S m⁻¹",
+        "S m² mol⁻¹",
+        "S cm⁻¹ mol",
+        "Ω m mol⁻¹"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=15"
+    },
+    {
+      "question": "Why does the conductivity of an electrolyte solution always decrease on dilution?",
+      "choices": [
+        "Fewer ions per unit volume carry current",
+        "The ions become larger on dilution",
+        "The solvent becomes more viscous",
+        "The electrodes become coated"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=16"
+    },
+    {
+      "question": "Why does molar conductivity Λₘ increase as the concentration decreases?",
+      "choices": [
+        "The cell constant increases",
+        "The ions lose their charge",
+        "Conductivity κ also increases",
+        "Volume holding one mole of it increases"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=17"
+    },
+    {
+      "question": "In Λₘ = Λ°ₘ – A c½ for strong electrolytes, what does the constant A depend on?",
+      "choices": [
+        "The electrode material",
+        "The area of the electrodes",
+        "The type of electrolyte (ion charges)",
+        "The applied voltage"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=17"
+    },
+    {
+      "question": "For KCl solutions, what shape does a plot of Λₘ against c½ take?",
+      "choices": [
+        "A steeply rising curve",
+        "Nearly a straight line",
+        "A circle",
+        "A horizontal line at zero"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=18"
+    },
+    {
+      "question": "What does Kohlrausch's law of independent migration of ions state about Λ°ₘ of an electrolyte?",
+      "choices": [
+        "Sum of its cation and anion contributions",
+        "Product of its ion contributions",
+        "Equal to the cation's value alone",
+        "Difference of the ion contributions"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=19"
+    },
+    {
+      "question": "How is Λ°ₘ of a weak electrolyte such as acetic acid obtained?",
+      "choices": [
+        "Extrapolating Λₘ to zero concentration",
+        "From a Wheatstone bridge reading",
+        "From Faraday's second law",
+        "Using Kohlrausch's law"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=19"
+    },
+    {
+      "question": "For a weak electrolyte, the degree of dissociation α is approximated by which ratio?",
+      "choices": [
+        "Λ°ₘ / Λₘ",
+        "κ / Λₘ",
+        "Λₘ / Λ°ₘ",
+        "Λₘ / κ"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=20"
+    },
+    {
+      "question": "In the electrolytic purification of copper, where is the impure copper placed?",
+      "choices": [
+        "It is made the cathode",
+        "It is made the anode",
+        "It is dissolved as the electrolyte",
+        "It forms the salt bridge"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=21"
+    },
+    {
+      "question": "By Faraday's first law, the amount of reaction at an electrode is proportional to what?",
+      "choices": [
+        "Quantity of electricity passed",
+        "Equivalent weight of the substance",
+        "Standard electrode potential",
+        "Area of the electrode"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=21"
+    },
+    {
+      "question": "What name is given to the charge on one mole of electrons, about 96487 C mol⁻¹?",
+      "choices": [
+        "One coulomb (C)",
+        "One siemens (S)",
+        "One ampere (A)",
+        "One Faraday (F)"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=22"
+    },
+    {
+      "question": "In electrolysing aqueous NaCl, why is Cl₂ formed at the anode rather than O₂?",
+      "choices": [
+        "Cl⁻ has a lower E° than water",
+        "Na⁺ is oxidised first",
+        "Overpotential of oxygen",
+        "The anode is reactive copper"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=23"
+    },
+    {
+      "question": "The common dry cell used in clocks and transistors is also known by what name?",
+      "choices": [
+        "Daniell cell",
+        "Leclanché cell",
+        "Mercury cell",
+        "Nickel-cadmium cell"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=24"
+    },
+    {
+      "question": "The mercury cell is especially suited to which kind of device?",
+      "choices": [
+        "Low current devices like hearing aids",
+        "Automobiles and invertors",
+        "Spacecraft power supplies",
+        "Industrial electrolysis plants"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=24"
+    },
+    {
+      "question": "What is used as the electrolyte in the lead storage battery?",
+      "choices": [
+        "A moist paste of NH₄Cl and ZnCl₂",
+        "A paste of KOH and ZnO",
+        "Concentrated aqueous NaOH",
+        "A 38% sulphuric acid solution"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=25"
+    },
+    {
+      "question": "How does the nickel-cadmium cell compare with the lead storage cell?",
+      "choices": [
+        "Shorter life but cheaper to make",
+        "Not rechargeable at all",
+        "Longer life but costlier to make",
+        "Same life and same cost"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=26"
+    },
+    {
+      "question": "What are galvanic cells that turn the combustion energy of fuels like hydrogen into electricity called?",
+      "choices": [
+        "Dry cells",
+        "Fuel cells",
+        "Electrolytic cells",
+        "Conductivity cells"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=26"
+    },
+    {
+      "question": "In sacrificial protection against corrosion, which metals are named as the sacrificial electrode?",
+      "choices": [
+        "Mg and Zn",
+        "Au and Pt",
+        "Cu and Ag",
+        "Pb and Hg"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=27"
+    },
+    {
+      "question": "Why is hydrogen seen as an ideal alternative to carbon-based fuels in the Hydrogen Economy?",
+      "choices": [
+        "It is mined from fossil deposits",
+        "It burns to form carbon dioxide",
+        "It needs no energy to produce",
+        "Its combustion gives only water"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=28"
+    },
+    {
+      "question": "As the Summary puts it, a galvanic cell converts the chemical energy of a spontaneous redox reaction into what?",
+      "choices": [
+        "Heat only",
+        "Light energy",
+        "Electrical work",
+        "Nuclear energy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=28"
+    },
+    {
+      "question": "In an electrochemical cell, where do the oxidation and reduction of the ions take place?",
+      "choices": [
+        "Inside the salt bridge",
+        "At the electrodes",
+        "In the external wire",
+        "In the voltmeter"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech102.pdf#page=29"
+    }
+  ]
+}
