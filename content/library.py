@@ -90,6 +90,15 @@ def brand(library: Path | None = None) -> dict:
     return {key: list(data.get(key, default)) for key, default in DEFAULT_BRAND.items()}
 
 
+def site_title(library: Path | None = None) -> str:
+    """The heading of the site's home page, from brand.json's "siteTitle" (default "Quizzes")."""
+    import json
+
+    path = (library if library is not None else library_dir()) / "brand" / "brand.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return str(data.get("siteTitle") or "").strip() or "Quizzes"
+
+
 def credit(library: Path | None = None) -> str:
     """The credit line for web pages ("Created by ... All rights reserved."), from
     library/brand/brand.json's "credit". Empty when not set: pages then show no credit."""
