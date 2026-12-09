@@ -1,0 +1,363 @@
+{
+  "id": "AAA-0028",
+  "title": "Introduction to Bioprocessing",
+  "subtitle": "Fundamentals of Biochemical Engineering · Module 1",
+  "attribution": "Based on the Fundamentals of Biochemical Engineering (21BES501) course slides, MIT School of Bioengineering Sciences and Research, MIT ADT University. Slides licensed CC BY-NC-ND.",
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Per the comparison slide, under what conditions do biochemical reactions occur?",
+      "choices": [
+        "High temperature and pressure",
+        "Ambient temperature and pressure",
+        "Low temperature, high pressure",
+        "High temperature, low pressure"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 7"
+    },
+    {
+      "question": "Which of these is listed on the slides as a type of microbial culture?",
+      "choices": [
+        "Column culture",
+        "Disc culture",
+        "Stab culture",
+        "Bead culture"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 8"
+    },
+    {
+      "question": "In which pure-culture technique is the inoculum drawn across agar so it thins out the bacteria?",
+      "choices": [
+        "Pour plate technique",
+        "Using a micromanipulator",
+        "Using selective media",
+        "Streak plate technique"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 9"
+    },
+    {
+      "question": "Which macronutrient do the slides call essential for protein synthesis?",
+      "choices": [
+        "Nitrogen",
+        "Carbon",
+        "Oxygen",
+        "Phosphorus"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 10"
+    },
+    {
+      "question": "Which of these is classed on the slides as a secondary metabolite?",
+      "choices": [
+        "Amino acids",
+        "Ethanol",
+        "Lactic acid",
+        "Alkaloids"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 11"
+    },
+    {
+      "question": "Compared with a wild strain, an improved industrial strain is described as what?",
+      "choices": [
+        "Tolerant to product inhibition",
+        "Poor in genetic stability",
+        "Limited in substrates it can use",
+        "Low in substrate conversion rate"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 12"
+    },
+    {
+      "question": "What is the first step of the strain improvement technique shown?",
+      "choices": [
+        "Screening strains",
+        "Defining characteristics",
+        "Selecting host strains",
+        "Engineering host strains"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 13"
+    },
+    {
+      "question": "Besides making new products, what else are biochemical processes used for?",
+      "choices": [
+        "Metal smelting",
+        "Petroleum refining",
+        "Waste treatment",
+        "Cement production"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 14"
+    },
+    {
+      "question": "In 1897, what did Edward Buchner find could be fermented to alcohol by yeast?",
+      "choices": [
+        "Starch",
+        "Sucrose",
+        "Lactose",
+        "Cellulose"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 15"
+    },
+    {
+      "question": "Using -omics tools to select and breed optimal strains is a future step for which application?",
+      "choices": [
+        "Enhanced fermentation",
+        "Animal feed",
+        "Ingredient production",
+        "Single cell protein"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 16"
+    },
+    {
+      "question": "How do the slides define bioprocessing?",
+      "choices": [
+        "Purifying products from crude oil",
+        "Synthesis using metal catalysts only",
+        "Using living cells or enzymes to get products",
+        "Moving a process from lab to industry"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 17"
+    },
+    {
+      "question": "Which key stage of bioprocessing includes cell separation and purification?",
+      "choices": [
+        "Upstream processing",
+        "Downstream processing",
+        "Media preparation",
+        "Fermentation"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 18"
+    },
+    {
+      "question": "According to the upstream vs downstream table, what is the major event of downstream processing?",
+      "choices": [
+        "Product development",
+        "Inoculum development",
+        "Media preparation",
+        "Harvesting of the product"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 19"
+    },
+    {
+      "question": "Which of these is part of upstream processing?",
+      "choices": [
+        "Product polishing",
+        "Crystallization",
+        "Inoculum preparation",
+        "Solvent extraction"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 20"
+    },
+    {
+      "question": "How is air usually sterilised for a fermentation?",
+      "choices": [
+        "Heat sterilisation",
+        "Sedimentation",
+        "Centrifugation",
+        "Membrane filtration"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 21"
+    },
+    {
+      "question": "Where is primary screening of microbes carried out, per the slides?",
+      "choices": [
+        "In liquid media",
+        "In agar plates",
+        "In the production fermenter",
+        "In the seed fermenter"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 23"
+    },
+    {
+      "question": "Which is listed as a way to improve microbes isolated from natural sources?",
+      "choices": [
+        "Cell fusion",
+        "Sedimentation",
+        "Precipitation",
+        "Flocculation"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 24"
+    },
+    {
+      "question": "During which growth phase should seed culture be transferred onward?",
+      "choices": [
+        "Lag phase",
+        "Stationary phase",
+        "Death phase",
+        "Log phase"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 27"
+    },
+    {
+      "question": "What do buffering agents such as calcium carbonate do in a fermentation medium?",
+      "choices": [
+        "Supply nitrogen for proteins",
+        "Act as enzyme cofactors",
+        "Maintain a stable pH",
+        "Provide energy for growth"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 28"
+    },
+    {
+      "question": "On the scale-up slide, what is the focus of lab-scale work?",
+      "choices": [
+        "Cost-effectiveness",
+        "Proof of concept",
+        "Production efficiency",
+        "Regulatory compliance"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 29"
+    },
+    {
+      "question": "Which downstream stage comes just before the product goes to market?",
+      "choices": [
+        "Removal of insolubles",
+        "Product isolation",
+        "Product purification",
+        "Product polishing"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 30"
+    },
+    {
+      "question": "What is the layer of solids deposited on a filter called?",
+      "choices": [
+        "Filter cake",
+        "Raffinate",
+        "Extract",
+        "Floc"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 32"
+    },
+    {
+      "question": "In a centrifuge, where do the more dense components migrate?",
+      "choices": [
+        "Towards the axis",
+        "To the liquid surface",
+        "Away from the axis",
+        "Nowhere; they stay mixed"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 33"
+    },
+    {
+      "question": "Which of these is a mechanical method of cell disruption?",
+      "choices": [
+        "Autolysis",
+        "Sonication",
+        "Osmotic shock",
+        "Precipitation"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 34"
+    },
+    {
+      "question": "In liquid-liquid extraction, what is the feed solution depleted in solute called?",
+      "choices": [
+        "Extract",
+        "Filtrate",
+        "Eluate",
+        "Raffinate"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 35"
+    },
+    {
+      "question": "Which salt is most commonly used for precipitating proteins?",
+      "choices": [
+        "Ammonium sulfate",
+        "Sodium chloride",
+        "Calcium carbonate",
+        "Potassium phosphate"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 36"
+    },
+    {
+      "question": "In gel-filtration chromatography, which molecules leave the column first?",
+      "choices": [
+        "Smaller molecules",
+        "Charged molecules",
+        "Larger molecules",
+        "Ligand-bound molecules"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 37"
+    },
+    {
+      "question": "Ion-exchange chromatography separates molecules on the basis of what?",
+      "choices": [
+        "Their size and shape",
+        "Binding to a ligand",
+        "Their surface charges",
+        "Solubility in solvents"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 1, slide 38"
+    },
+    {
+      "question": "Affinity chromatography relies on a protein interacting with what?",
+      "choices": [
+        "Charged resin groups",
+        "Porous gel beads",
+        "An organic solvent",
+        "An immobilized ligand"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 1, slide 39"
+    },
+    {
+      "question": "Which is given as a polyhydric alcohol stabilizer in protein formulation?",
+      "choices": [
+        "Glycerol",
+        "Lactose",
+        "Polyethylene glycol",
+        "Sodium chloride"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 40"
+    },
+    {
+      "question": "Which microorganism is listed for producing citric acid?",
+      "choices": [
+        "Acetobacter",
+        "Aspergillus niger",
+        "Streptomyces",
+        "Saccharomyces"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 1, slide 42"
+    },
+    {
+      "question": "Which technologies do the slides link to better process control in future?",
+      "choices": [
+        "AI, IoT and big data",
+        "Sonication and dialysis",
+        "Clean-in-place and steam",
+        "Filtration and sedimentation"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 1, slide 45"
+    }
+  ]
+}
