@@ -1,5 +1,5 @@
-"""The site's home page (renderer/site_index.py, issue #44): every quiz page in the folder,
-grouped by subtitle, rebuilt whenever quiz pages are built."""
+"""The site's own pages (renderer/site_index.py): the home page (#44) and a page per quiz
+group (#48), all made from the quiz pages in the folder and rebuilt with them."""
 
 import json
 import re
@@ -7,8 +7,9 @@ import re
 import pytest
 
 from content.library import site_title
-from renderer.html_quiz import main as build_pages, write_if_changed, write_page
-from renderer.site_index import NO_GROUP, build_index, grouped, read_entries, split_subtitle, write_index
+from renderer.grouping import group_file, split_subtitle
+from renderer.html_quiz import main as build_pages, page_data, write_if_changed, write_page
+from renderer.site_index import build_index, groups_of, one_offs, read_entries, write_index, write_site
 from tests.renderer.conftest import SAMPLE_QUIZ
 
 
@@ -16,49 +17,69 @@ from tests.renderer.conftest import SAMPLE_QUIZ
     ("NCERT Class 12 Chemistry · Unit 9", ("NCERT Class 12 Chemistry", "Unit 9")),
     ("Physics – Chapter 2", ("Physics", "Chapter 2")),
     ("Just a subtitle", ("Just a subtitle", "")),
-    (None, (NO_GROUP, "")),
-    ("   ", (NO_GROUP, "")),
+    (None, (None, "")),
+    ("   ", (None, "")),
 ])
 def test_group_comes_from_the_subtitle(subtitle, expected):
     assert split_subtitle(subtitle) == expected
 
 
-@pytest.fixture
-def site(tmp_path):
-    """A folder of pages: chemistry units 10 and 9, a physics chapter, and one without subtitle."""
+@pytest.mark.parametrize("group, file", [
+    ("NCERT Class 12 Chemistry", "ncert-class-12-chemistry.html"),
+    ("  Maths & Science: Part 1 ", "maths-science-part-1.html"),
+    ("Index", "index-quizzes.html"),  # never the home page
+    ("!!!", "group.html"),
+    ("हिंदी फ़िल्में", "हिंदी-फ़िल्में.html"),
+])
+def test_group_page_names(group, file):
+    assert group_file(group) == file
+
+
+def _make_site(tmp_path, quizzes, logo=None):
     base = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
-    quizzes = [
-        ("TST-0001", "Biomolecules", "NCERT Chemistry · Unit 10"),
-        ("TST-0002", "Charges", "NCERT Physics · Chapter 1"),
-        ("TST-0003", "Amines", "NCERT Chemistry · Unit 9"),
-        ("TST-0004", "Films & <Songs>", None),
-    ]
     src = tmp_path / "src"
-    src.mkdir()
+    src.mkdir(exist_ok=True)
     for quiz_id, title, subtitle in quizzes:
         quiz = dict(base, id=quiz_id, title=title)
+        quiz.pop("subtitle", None)
         if subtitle:
             quiz["subtitle"] = subtitle
         path = src / f"{quiz_id}.json"
         path.write_text(json.dumps(quiz), encoding="utf-8")
-        write_page(path, tmp_path / "site")
-    (tmp_path / "site" / "notes.html").write_text("<p>not a quiz page</p>", encoding="utf-8")
+        write_page(path, tmp_path / "site", logo)
     return tmp_path / "site"
 
 
-def test_groups_and_order(site):
-    groups = grouped(read_entries(site))
-    assert [name for name, _ in groups] == ["NCERT Chemistry", "NCERT Physics", NO_GROUP]
+@pytest.fixture
+def site(tmp_path):
+    """Chemistry units 10 and 9 (a collection), physics chapter 1 alone, and a quiz without subtitle."""
+    folder = _make_site(tmp_path, [
+        ("TST-0001", "Biomolecules", "NCERT Chemistry · Unit 10"),
+        ("TST-0002", "Charges", "NCERT Physics · Chapter 1"),
+        ("TST-0003", "Amines", "NCERT Chemistry · Unit 9"),
+        ("TST-0004", "Films & <Songs>", None),
+    ])
+    (folder / "notes.html").write_text("<p>not a quiz page</p>", encoding="utf-8")
+    return folder
+
+
+def test_groups_and_one_offs(site):
+    entries = read_entries(site)
+    groups = groups_of(entries)
+    assert [g.name for g in groups] == ["NCERT Chemistry", "NCERT Physics"]
     # Unit 9 before Unit 10 (numbers in number order), whatever the IDs.
-    assert [e.detail for e in groups[0][1]] == ["Unit 9", "Unit 10"]
-    assert [e.id for e in groups[0][1]] == ["TST-0003", "TST-0001"]
+    assert [e.id for e in groups[0].entries] == ["TST-0003", "TST-0001"]
+    assert groups[0].questions == 20
+    # Alone in its group, or no group at all: linked straight from the home page.
+    assert [e.id for e in one_offs(entries, groups)] == ["TST-0002", "TST-0004"]
 
 
-def test_index_page_links_every_quiz(site, browser):
-    out = write_index(site, title="My Quizzes", credit="Made by me.")
-    assert out.name == "index.html"
-    text = out.read_text(encoding="utf-8")
-    assert sorted(re.findall(r'href="([^"]+)"', text)) == [f"TST-000{i}.html" for i in range(1, 5)]
+def test_home_page_links_collections_and_one_offs(site, browser):
+    home = write_index(site, title="My Quizzes", credit="Made by me.")
+    text = home.read_text(encoding="utf-8")
+    links = re.findall(r'href="([^"]+)"', text)
+    assert links == ["ncert-chemistry.html", "TST-0002.html", "TST-0004.html"]
+    assert "TST-0001.html" not in text  # reached through the chemistry page
     assert "notes.html" not in text
     assert "Films &amp; &lt;Songs&gt;" in text  # quiz text is escaped
     assert "{{" not in text
@@ -66,24 +87,66 @@ def test_index_page_links_every_quiz(site, browser):
     page = browser.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(out.as_uri())
-    assert page.locator(".group h2").all_inner_texts() == ["NCERT Chemistry", "NCERT Physics", NO_GROUP]
+    page.goto(home.as_uri())
     assert page.inner_text("h1") == "My Quizzes"
-    assert "4 quizzes in 3 groups" in page.inner_text(".hero")
+    assert page.locator(".group h2").all_inner_texts() == ["Quiz collections", "More quizzes"]
+    # (text_content: inner_text would give the card's CSS capitals)
+    assert "NCERT Physics · Chapter 1" in page.text_content("a[href='TST-0002.html']")
     assert page.inner_text("footer") == "Made by me."
+
+    page.click("text=NCERT Chemistry")
+    assert page.url.endswith("ncert-chemistry.html")
+    assert page.inner_text("h1") == "NCERT Chemistry"
+    assert page.locator(".card").all_inner_texts()[0].startswith("UNIT 9")
     page.click("text=Amines")
     assert page.url.endswith("TST-0003.html")
+    page.go_back()
+    page.click("text=All My Quizzes quizzes")
+    assert page.url.endswith("index.html")
     assert errors == []
     page.close()
 
 
-def test_logo_only_when_present(site, browser):
-    write_index(site, credit="")
+def test_every_named_group_gets_a_page_and_old_ones_are_removed(site):
+    home, pages = write_site(site, title="Q", credit="")
+    assert sorted(p.name for p in pages) == ["ncert-chemistry.html", "ncert-physics.html"]
+    # The physics quiz goes away: its group page goes too, but nobody else's files do.
+    (site / "TST-0002.html").unlink()
+    (site / "my-own-page.html").write_text("<p>keep me</p>", encoding="utf-8")
+    home, pages = write_site(site, title="Q", credit="")
+    assert [p.name for p in pages] == ["ncert-chemistry.html"]
+    assert not (site / "ncert-physics.html").exists()
+    assert (site / "my-own-page.html").exists() and (site / "notes.html").exists()
+
+
+def test_a_file_with_the_group_page_name_is_not_overwritten(tmp_path, capsys):
+    folder = _make_site(tmp_path, [("TST-0001", "A", "Mine · 1")])
+    (folder / "mine.html").write_text("<p>hand made</p>", encoding="utf-8")
+    write_site(folder, title="Q", credit="")
+    assert (folder / "mine.html").read_text(encoding="utf-8") == "<p>hand made</p>"
+    assert "Not writing mine.html" in capsys.readouterr().out
+
+
+def test_quiz_page_links_to_its_group_or_home():
+    quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    quiz["subtitle"] = "NCERT Class 12 Chemistry · Unit 9"
+    assert page_data(quiz, SAMPLE_QUIZ.parent)["more"] == {
+        "label": "More NCERT Class 12 Chemistry quizzes", "href": "ncert-class-12-chemistry.html"}
+    quiz.pop("subtitle")
+    assert page_data(quiz, SAMPLE_QUIZ.parent)["more"] == {"label": "More quizzes", "href": "index.html"}
+
+
+def test_score_screen_button_goes_to_the_group_page(site, browser):
+    write_site(site, title="Q", credit="")
     page = browser.new_page()
-    page.goto((site / "index.html").as_uri())
-    page.wait_for_load_state("load")
-    assert page.is_hidden(".logo")  # write_page was given no logo, so there is no logo.png
-    assert page.locator("footer").count() == 0
+    page.goto((site / "TST-0003.html").as_uri())
+    page.click("#start-btn")
+    for _ in range(10):
+        page.keyboard.press("1")
+        page.click("#next-btn")
+    assert page.inner_text("#more-link") == "More NCERT Chemistry quizzes"
+    page.click("#more-link")
+    assert page.url.endswith("ncert-chemistry.html")
     page.close()
 
 
@@ -91,7 +154,7 @@ def test_empty_folder(tmp_path):
     assert "No quizzes yet." in build_index(tmp_path)
 
 
-def test_building_pages_refreshes_the_index(tmp_path):
+def test_building_pages_refreshes_the_site(tmp_path):
     assert build_pages([str(SAMPLE_QUIZ), "--out", str(tmp_path)]) == 0
     assert 'href="TST-0001.html"' in (tmp_path / "index.html").read_text(encoding="utf-8")
 

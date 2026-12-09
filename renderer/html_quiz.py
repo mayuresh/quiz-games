@@ -4,7 +4,8 @@
     python renderer/html_quiz.py AAA-0012 AAA-0013 --out somewhere/
     python renderer/html_quiz.py --all              -> a page for every active quiz
 
-Every run also refreshes the folder's home page, index.html (renderer/site_index.py).
+Every run also refreshes the folder's home page (index.html) and its group pages
+(renderer/site_index.py). A quiz's score screen links to its group page.
 
 The page is a single file: styles, script, quiz data and fonts are all inside
 it, so it opens straight from disk (double-click) and can be put on any static
@@ -44,6 +45,7 @@ sys.path.insert(0, str(ROOT))  # so this works when run as a plain script
 from content.library import credit as library_credit, logo_path, show, site_dir  # noqa: E402
 from content.quiz_ids import is_valid_id, read_index, resolve_quiz  # noqa: E402
 from content.validate import validate_file  # noqa: E402
+from renderer.grouping import HOME_PAGE, group_file, split_subtitle  # noqa: E402
 
 TEMPLATE_DIR = ROOT / "renderer" / "html"
 FONTS_DIR = ROOT / "renderer" / "web" / "fonts"
@@ -92,6 +94,11 @@ def page_data(quiz: dict, quiz_dir: Path, with_logo: bool = True, credit: str = 
     }
     if quiz.get("subtitle"):
         data["subtitle"] = quiz["subtitle"]
+    # Where the score screen's "more quizzes" button goes: the quiz's group page
+    # (renderer/grouping.py), or the site's home page for a quiz without a group.
+    group, _ = split_subtitle(quiz.get("subtitle"))
+    data["more"] = ({"label": f"More {group} quizzes", "href": group_file(group)} if group
+                    else {"label": "More quizzes", "href": HOME_PAGE})
     if with_logo:
         data["logo"] = LOGO_NAME
     if credit:
@@ -170,7 +177,7 @@ def build_page(quiz_path: Path, with_logo: bool = True, credit: str = "") -> str
     css = (TEMPLATE_DIR / "page.css").read_text(encoding="utf-8")
     js = (TEMPLATE_DIR / "page.js").read_text(encoding="utf-8")
     # Every character that can appear on screen: the quiz, the page's own words, and digits/ASCII.
-    text = _all_text(data) + template + js + string.printable
+    text = _all_text(data) + template + js + css + string.printable
 
     description = (f"{quiz['title']}: a {len(quiz['questions'])}-question quiz"
                    + (f" on {quiz['subtitle']}" if quiz.get("subtitle") else "") + ".")
@@ -246,9 +253,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{arg}: {show(out)} ({out.stat().st_size / 1024:.0f} KB)")
 
     # Keep the home page in step with the pages now in the folder.
-    from renderer.site_index import read_entries, write_index
-    index = write_index(args.out)
-    print(f"Home page: {show(index)} ({len(read_entries(index.parent))} quizzes)")
+    from renderer.site_index import report, write_site
+    print(report(*write_site(args.out)))
     return 1 if failed else 0
 
 

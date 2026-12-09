@@ -48,6 +48,12 @@
       img.src = data.logo;
     });
   }
+  // Score screen: on to the quiz's group page (or the site's home page).
+  if (data.more) {
+    $("more-link").textContent = data.more.label;
+    $("more-link").href = data.more.href;
+    $("more-link").hidden = false;
+  }
   if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
   if (data.subtitle) { $("start-subtitle").textContent = data.subtitle; $("start-subtitle").hidden = false; }

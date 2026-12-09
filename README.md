@@ -203,7 +203,7 @@ Run from the project folder with the environment activated.
 | Check the whole library | `python content/validate.py --all` (also refreshes the table in `library/README.md`) |
 | Preview | `python renderer/preview.py <ID> [--orientation vertical]` |
 | Render | `python renderer/render.py <ID> [--orientation vertical \| --both] [--workers N]` |
-| Web page | `python renderer/html_quiz.py <ID> ...` (or `--all`), which also refreshes the home page `index.html`: one self-contained, playable `<ID>.html` in `library/site/` (open it; on GitHub it is published to GitHub Pages, see the [runbook](docs/runbook.html)) |
+| Web page | `python renderer/html_quiz.py <ID> ...` (or `--all`), which also refreshes the home page `index.html` and a page per group of quizzes (e.g. `ncert-class-12-chemistry.html`): one self-contained, playable `<ID>.html` in `library/site/` (open it; on GitHub it is published to GitHub Pages, see the [runbook](docs/runbook.html)) |
 | Publish to YouTube | `python publisher/upload.py upload --playlist "<name>" <ID> ...` (see [the guide](docs/publishing-to-youtube.md)) |
 | Run the tests | `python -m pytest` |
 

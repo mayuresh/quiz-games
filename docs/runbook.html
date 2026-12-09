@@ -47,7 +47,9 @@ elsewhere and <code>--no-logo</code> leaves the logo off. Double-click the page 
 <em>Publish quiz pages</em> workflow puts it on GitHub Pages: <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/AAA-0015.html</code>.
 Rebuild a page after changing its quiz; never edit the HTML. The right answers are inside the page, so it suits practice, not exams.</p>
 <p><code>html_quiz.py --all</code> rebuilds every active quiz. Every run also refreshes the home page, <code>library/site/index.html</code>,
-which lists all the pages in the folder grouped by subtitle (the part before " · "); <code>renderer\site_index.py</code> refreshes it alone.
+and one page per group, e.g. <code>library/site/ncert-class-12-chemistry.html</code>, to share with someone who wants only those quizzes.
+Groups come from the subtitle (the part before " · "); the home page links each group of two or more quizzes to its page and other quizzes
+directly. Changing a group's subtitle wording changes its page address, so old links stop working. <code>renderer\site_index.py</code> refreshes these pages alone.
 Its heading is <code>"siteTitle"</code> in <code>brand.json</code>.</p>
 <p>Without <code>logo.png</code> beside it, a page simply has no logo. The credit line at the bottom is <code>"credit"</code> in
 <code>library/brand/brand.json</code>; leave it out for none.</p>
