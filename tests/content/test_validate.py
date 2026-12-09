@@ -71,6 +71,24 @@ def test_missing_source_is_rejected():
     assert any("questions[0]" in e and "source" in e for e in errors)
 
 
+def test_plain_text_citation_can_replace_the_source_link():
+    # Material with no web link (issue #57): cite it as text instead.
+    q = quiz(attribution="Based on course slides, CC BY-NC-ND.")
+    del first_question(q)["source"]
+    first_question(q)["citation"] = "Biochem Engineering Module 1, slide 8"
+    assert validate_quiz(q) == []
+
+
+def test_question_needs_a_source_or_a_citation():
+    q = quiz()
+    del first_question(q)["source"]
+    assert validate_quiz(q) == [
+        "questions[0]: needs a source (web link) or a citation (where the answer can be checked)"
+    ]
+    first_question(q)["citation"] = "  "
+    assert any(e.startswith("questions[0].citation") for e in validate_quiz(q))
+
+
 def test_source_must_be_a_web_link():
     q = quiz()
     first_question(q)["source"] = "Wikipedia"

@@ -70,6 +70,8 @@ def _friendly_message(error) -> str:
         if path == ["id"]:
             return "must be a quiz ID like AAA-0001 (three capital letters, hyphen, four digits, not 0000)"
         return "must not be blank"
+    if error.validator == "anyOf" and len(path) == 2 and path[0] == "questions":
+        return "needs a source (web link) or a citation (where the answer can be checked)"
     if error.validator in ("minItems", "maxItems") and path and path[-1] == "choices":
         return f"must have exactly 4 choices (found {len(error.instance)})"
     if error.validator == "minItems" and path == ["questions"]:
@@ -90,7 +92,7 @@ def extra_checks(quiz: dict) -> list[str]:
     allowed = quiz.get("allowedSources")
     for i, q in enumerate(quiz["questions"]):
         # Exact document match (fragment such as #page=3 removed), so look-alike URLs don't pass.
-        if allowed is not None and q["source"].split("#", 1)[0] not in allowed:
+        if allowed is not None and "source" in q and q["source"].split("#", 1)[0] not in allowed:
             errors.append(
                 f"questions[{i}].source: not one of this quiz's allowedSources ({q['source']})"
             )

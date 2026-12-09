@@ -73,6 +73,8 @@ h1, h2, #q-text { text-wrap: balance; }
 .rule { width: 96px; height: 7px; border-radius: 4px; background: var(--accent); margin: 32px auto; }
 .muted { color: var(--muted); }
 #start-info { margin: 0 0 32px; font-size: clamp(16px, 2.4vw, 22px); font-weight: 600; }
+#start-attribution { margin: 28px auto 0; max-width: 40em; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.citation { font-size: 15px; color: var(--muted); font-weight: 600; }
 .caps { font-size: clamp(13px, 1.8vw, 18px); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .caps b { color: var(--text); font-weight: 800; }
 
@@ -293,6 +295,7 @@ a:hover { color: var(--text); }
     <div class="rule"></div>
     <p id="start-info" class="muted"></p>
     <button id="start-btn" class="btn primary" type="button">Start quiz</button>
+    <p id="start-attribution" hidden></p>
   </section>
 
   <section id="question" class="screen" hidden>
@@ -314,6 +317,7 @@ a:hover { color: var(--text); }
       <p id="verdict" role="status"></p>
       <div class="after-row">
         <a id="source" target="_blank" rel="noopener noreferrer">Source</a>
+        <span id="citation" class="citation" hidden></span>
         <button id="next-btn" class="btn primary" type="button">Next</button>
       </div>
     </div>
@@ -395,6 +399,7 @@ a:hover { color: var(--text); }
     after: $("after"),
     verdict: $("verdict"),
     source: $("source"),
+    citation: $("citation"),
     next: $("next-btn"),
     mute: $("mute-btn"),
   };
@@ -418,6 +423,7 @@ a:hover { color: var(--text); }
   if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
   if (data.subtitle) { $("start-subtitle").textContent = data.subtitle; $("start-subtitle").hidden = false; }
+  if (data.attribution) { $("start-attribution").textContent = data.attribution; $("start-attribution").hidden = false; }
   $("start-info").textContent =
     `${total} ${total === 1 ? "question" : "questions"} · ${COUNTDOWN} seconds each`;
 
@@ -599,6 +605,9 @@ a:hover { color: var(--text); }
     el.verdict.className = right ? "good" : "bad";
     if (q.source) { el.source.href = q.source; el.source.hidden = false; }
     else { el.source.hidden = true; }
+    // No web link: say where the answer can be checked, as plain text.
+    el.citation.textContent = q.source || !q.citation ? "" : `Source: ${q.citation}`;
+    el.citation.hidden = !el.citation.textContent;
     el.next.textContent = i + 1 < total ? "Next question" : "See your score";
     el.after.hidden = false;
     updateScoreNow();
@@ -668,6 +677,11 @@ a:hover { color: var(--text); }
         a.rel = "noopener noreferrer";
         a.textContent = "Source";
         li.append(a);
+      } else if (q.citation) {
+        const p = document.createElement("p");
+        p.className = "r-note";
+        p.textContent = `Source: ${q.citation}`;
+        li.append(p);
       }
       list.append(li);
     });

@@ -1,0 +1,374 @@
+{
+  "id": "AAA-0029",
+  "title": "Growth Kinetics, Bioreactors & Sensors",
+  "subtitle": "Fundamentals of Biochemical Engineering · Module 2",
+  "attribution": "Based on the Fundamentals of Biochemical Engineering (21BES501) course slides, MIT School of Bioengineering Sciences and Research, MIT ADT University. Slides licensed CC BY-NC-ND.",
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "According to the slides, what can microbes do that enzymes cannot?",
+      "choices": [
+        "Act on only one specific substrate",
+        "Adapt to changing substrate sources",
+        "Work only at one particular pH",
+        "React with only the substrate present"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 4"
+    },
+    {
+      "question": "In which growth phase does the growth rate equal the death rate because nutrients run out?",
+      "choices": [
+        "Stationary phase",
+        "Lag phase",
+        "Log phase",
+        "Death phase"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 5"
+    },
+    {
+      "question": "The Monod equation links the specific growth rate to which quantity?",
+      "choices": [
+        "Number of dead cells",
+        "Dissolved oxygen in the broth",
+        "Concentration of an essential substrate",
+        "Rate of product formation"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 7"
+    },
+    {
+      "question": "In the Monod model, how is the half-saturation constant Ks defined?",
+      "choices": [
+        "Maximum growth rate of the culture",
+        "Cell mass formed per substrate used",
+        "Substrate level at which growth stops",
+        "Substrate level giving half of μmax"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 8"
+    },
+    {
+      "question": "When substrate concentration is far above Ks, how does Monod growth behave?",
+      "choices": [
+        "First order in substrate",
+        "Zero order, at about μmax",
+        "Growth stops completely",
+        "Death rate exceeds growth"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 9"
+    },
+    {
+      "question": "Where is first-order Monod growth (S much lower than Ks) more typically expected?",
+      "choices": [
+        "Pure culture at the start of a batch",
+        "A reactor with excess substrate",
+        "A flask with high nutrient levels",
+        "Natural settings with limited nutrients"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 10"
+    },
+    {
+      "question": "What does the cell yield coefficient Y express?",
+      "choices": [
+        "Substrate used per unit time",
+        "Cells lost per unit time",
+        "Product formed per cell",
+        "Cell mass made per substrate used"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 11"
+    },
+    {
+      "question": "Why is microbial growth described as an autocatalytic reaction?",
+      "choices": [
+        "Growth rate depends on cell concentration",
+        "Enzymes are added from outside",
+        "Products inhibit further growth",
+        "Cells regenerate the substrate"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 12"
+    },
+    {
+      "question": "Antibiotics such as penicillin are examples of which kind of metabolite?",
+      "choices": [
+        "Primary, formed during growth",
+        "Growth-associated metabolite",
+        "Secondary, formed in stationary phase",
+        "Metabolite needed for cell growth"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 13"
+    },
+    {
+      "question": "In kinetic models, how does an unstructured, unsegregated model treat the cell population?",
+      "choices": [
+        "As heterogeneous individual cells",
+        "As one component, like a solute",
+        "As a multi-component average cell",
+        "As cells with cell-to-cell differences"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 14"
+    },
+    {
+      "question": "What marks non-growth-associated product formation?",
+      "choices": [
+        "Product forms after growth slows",
+        "Product forms only in lag phase",
+        "Product rate equals growth rate",
+        "Product forms only in log phase"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 15"
+    },
+    {
+      "question": "Which product is given as an example of mixed growth-associated kinetics?",
+      "choices": [
+        "Ethanol",
+        "Penicillin",
+        "Lactic acid",
+        "Citric acid"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 17"
+    },
+    {
+      "question": "As a way to control metabolite production, what does metabolic engineering involve?",
+      "choices": [
+        "Adjusting the oxygen supply",
+        "Genetic manipulation of pathways",
+        "Keeping pH optimal for enzymes",
+        "Regulating substrate feed rates"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 18"
+    },
+    {
+      "question": "Packed bed, bubble column and airlift reactors are grouped by which characteristic?",
+      "choices": [
+        "Mode of operation",
+        "Geometric configuration",
+        "Contacting patterns between phases",
+        "Material of construction"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 20"
+    },
+    {
+      "question": "How does a fed-batch reactor operate?",
+      "choices": [
+        "Limiting reactant added; no product out",
+        "Feed and product flow continuously",
+        "Nothing is added or removed in a run",
+        "Product removed, but no feed added"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 22"
+    },
+    {
+      "question": "Why might a cascade of CSTRs be used?",
+      "choices": [
+        "For higher conversion of reactant",
+        "To lower oxygen transfer",
+        "To avoid mixing the contents",
+        "To remove the need for feed"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 23"
+    },
+    {
+      "question": "What kind of mixing occurs in a tubular (plug flow) reactor?",
+      "choices": [
+        "Axial mixing only",
+        "Both axial and radial mixing",
+        "No mixing of any kind",
+        "Radial mixing only"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 24"
+    },
+    {
+      "question": "Why are the catalytic pellets in a packed bed reactor larger than 1 cm?",
+      "choices": [
+        "To raise the reaction temperature",
+        "To keep the particles suspended",
+        "To avoid excessive pressure drop",
+        "To improve light penetration"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 25"
+    },
+    {
+      "question": "In a fluidized bed reactor, what keeps the fine solid particles suspended?",
+      "choices": [
+        "A draft tube in the vessel",
+        "An upward flowing fluid",
+        "A mechanical impeller",
+        "A packed support grid"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 26"
+    },
+    {
+      "question": "In a bubble column reactor, where does the reaction take place?",
+      "choices": [
+        "In the gas phase",
+        "On the vessel walls",
+        "Inside the sparger",
+        "In the liquid phase"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 27"
+    },
+    {
+      "question": "What feature sets an airlift bioreactor apart from a bubble column reactor?",
+      "choices": [
+        "A draft tube",
+        "A gas sparger",
+        "A packed bed",
+        "A cooling jacket"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 28"
+    },
+    {
+      "question": "In a trickle bed reactor, how is the liquid reactant fed?",
+      "choices": [
+        "From the bottom, as bubbles",
+        "From the top, wetting the pellets",
+        "Through a central draft tube",
+        "Through ceramic membranes"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 30"
+    },
+    {
+      "question": "Which is listed as an application of the membrane reactor?",
+      "choices": [
+        "Chlorination of olefins",
+        "Haber process",
+        "Fermentation of beverages",
+        "Production of MAb"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 31"
+    },
+    {
+      "question": "Which reactor material is listed for small scale processes?",
+      "choices": [
+        "Concrete",
+        "Wood",
+        "Borosilicate glass",
+        "Epoxy-coated mild steel"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 33"
+    },
+    {
+      "question": "In the general reactor balance, what is true for steady-state operation?",
+      "choices": [
+        "Input equals zero",
+        "Generation equals zero",
+        "Output equals zero",
+        "Rate of accumulation is zero"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 34"
+    },
+    {
+      "question": "Which is a modeling assumption made for the fed-batch reactor?",
+      "choices": [
+        "The reactor is perfectly mixed",
+        "Liquid density changes with time",
+        "Heat effects are very large",
+        "Only the lag phase matters"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 37"
+    },
+    {
+      "question": "What does the space time (τ) of a CSTR represent?",
+      "choices": [
+        "Time for the cells to double",
+        "Time to process one reactor of feed",
+        "Time spent in the lag phase",
+        "Time to sterilize the reactor"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 42"
+    },
+    {
+      "question": "To minimize space time for the A → B reaction shown, which arrangement is recommended?",
+      "choices": [
+        "PFR followed by CSTR",
+        "Two CSTRs in parallel",
+        "CSTR followed by PFR",
+        "A single batch reactor"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 45"
+    },
+    {
+      "question": "How does the module describe a biosensor?",
+      "choices": [
+        "Biological part with a physicochemical detector",
+        "Metal probe that senses only pressure",
+        "Float that tracks the liquid level",
+        "Turbine that measures fluid flow"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 2, slide 48"
+    },
+    {
+      "question": "In a biosensor, which component turns the biological interaction into a measurable signal?",
+      "choices": [
+        "Biorecognition element",
+        "Signal processor",
+        "Analyte",
+        "Transducer"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 2, slide 50"
+    },
+    {
+      "question": "Which sensor is named on the slides for measuring dissolved oxygen?",
+      "choices": [
+        "Glass electrode",
+        "Thermocouple",
+        "Clark-type electrode",
+        "Infrared sensor"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 51"
+    },
+    {
+      "question": "Piezoelectric biosensors detect a biological interaction through changes in what?",
+      "choices": [
+        "Light absorbance",
+        "Current or potential",
+        "Mass or mechanical energy",
+        "Fluorescence"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 2, slide 52"
+    },
+    {
+      "question": "Which is listed as a limitation of biosensors?",
+      "choices": [
+        "No real-time monitoring",
+        "Limited lifespan of the bio component",
+        "Low specificity",
+        "Too large to carry around"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 2, slide 53"
+    }
+  ]
+}

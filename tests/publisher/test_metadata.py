@@ -37,6 +37,12 @@ def test_description_counts_questions_and_lists_sources():
     assert "https://example.org/book.pdf" in d
 
 
+def test_description_carries_the_attribution():
+    q = quiz(attribution="Based on Example Course slides (CC BY-NC-ND).")
+    assert "Based on Example Course slides (CC BY-NC-ND)." in metadata.description(q)
+    assert "Based on" not in metadata.description(quiz())
+
+
 BRAND = {"tags": ["quiz", "My Channel"], "hashtags": ["#quiz", "#MyChannel"]}
 
 

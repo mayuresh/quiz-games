@@ -140,6 +140,33 @@ def test_local_image_is_put_inside_the_page(tmp_path):
         html_quiz.page_data(quiz, tmp_path)
 
 
+def test_citation_and_attribution_show_as_plain_text(tmp_path, quiz_page):
+    # Material with no web link (issue #57): the answer's citation is shown as text, not a link,
+    # and the material's credit is on the start screen.
+    quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    quiz["attribution"] = "Based on Example Course slides (CC BY-NC-ND)."
+    for i, q in enumerate(quiz["questions"]):
+        del q["source"]
+        q["citation"] = f"Module 1, slide {i + 3}"
+    path = tmp_path / quiz["id"] / "quiz.json"  # a quiz lives in a folder named after its ID
+    path.parent.mkdir()
+    path.write_text(json.dumps(quiz), encoding="utf-8")
+    page = quiz_page(file=write_page(path, tmp_path / "site", None, CREDIT))
+    assert page.inner_text("#start-attribution") == quiz["attribution"]
+    page.click("#start-btn")
+    click_answer(page, correct_index(page, 0))
+    assert page.is_hidden("#source")
+    assert page.inner_text("#citation") == "Source: Module 1, slide 3"
+    for i in range(10):
+        if i:
+            click_answer(page, correct_index(page, i))
+        page.click("#next-btn")
+    page.click("#review-btn")
+    assert page.locator(".r-item a.r-note").count() == 0
+    assert page.locator(".r-item p.r-note").first.inner_text() == "Source: Module 1, slide 3"
+    assert page.errors == []
+
+
 def test_command_line(tmp_path, capsys):
     assert main([str(SAMPLE_QUIZ), "--out", str(tmp_path), "--no-logo"]) == 0
     assert (tmp_path / "TST-0001.html").exists()

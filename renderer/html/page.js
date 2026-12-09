@@ -34,6 +34,7 @@
     after: $("after"),
     verdict: $("verdict"),
     source: $("source"),
+    citation: $("citation"),
     next: $("next-btn"),
     mute: $("mute-btn"),
   };
@@ -57,6 +58,7 @@
   if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
   if (data.subtitle) { $("start-subtitle").textContent = data.subtitle; $("start-subtitle").hidden = false; }
+  if (data.attribution) { $("start-attribution").textContent = data.attribution; $("start-attribution").hidden = false; }
   $("start-info").textContent =
     `${total} ${total === 1 ? "question" : "questions"} · ${COUNTDOWN} seconds each`;
 
@@ -238,6 +240,9 @@
     el.verdict.className = right ? "good" : "bad";
     if (q.source) { el.source.href = q.source; el.source.hidden = false; }
     else { el.source.hidden = true; }
+    // No web link: say where the answer can be checked, as plain text.
+    el.citation.textContent = q.source || !q.citation ? "" : `Source: ${q.citation}`;
+    el.citation.hidden = !el.citation.textContent;
     el.next.textContent = i + 1 < total ? "Next question" : "See your score";
     el.after.hidden = false;
     updateScoreNow();
@@ -307,6 +312,11 @@
         a.rel = "noopener noreferrer";
         a.textContent = "Source";
         li.append(a);
+      } else if (q.citation) {
+        const p = document.createElement("p");
+        p.className = "r-note";
+        p.textContent = `Source: ${q.citation}`;
+        li.append(p);
       }
       list.append(li);
     });

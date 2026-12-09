@@ -1,0 +1,363 @@
+{
+  "id": "AAA-0030",
+  "title": "Sterilization",
+  "subtitle": "Fundamentals of Biochemical Engineering · Module 3",
+  "attribution": "Based on the Fundamentals of Biochemical Engineering (21BES501) course slides, MIT School of Bioengineering Sciences and Research, MIT ADT University. Slides licensed CC BY-NC-ND.",
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Why is contamination a serious problem in the fermentation industry?",
+      "choices": [
+        "Much larger scale of operation",
+        "Higher price of steam supply",
+        "Shortage of trained operators",
+        "Very short fermentation times"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 4"
+    },
+    {
+      "question": "On the slide of physical sterilization methods, which one is listed under dry heat sterilization?",
+      "choices": [
+        "Pascalization",
+        "Incineration",
+        "Solar disinfection",
+        "Ultraviolet radiation"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 5"
+    },
+    {
+      "question": "What is an advantage of sterilizing the medium in a separate cooker?",
+      "choices": [
+        "Much simpler pipework overall",
+        "Cheaper to build than a fermenter",
+        "One cooker serves several fermenters",
+        "No loss if the cooker breaks down"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 6"
+    },
+    {
+      "question": "How does asepsis differ from sterilization?",
+      "choices": [
+        "It destroys all microbes and spores",
+        "It relies only on dry heat",
+        "It applies only to culture media",
+        "It prevents entry of pathogens"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 7"
+    },
+    {
+      "question": "Dry heat sterilization in a hot air oven is commonly used for which kind of items?",
+      "choices": [
+        "Glassware, metal objects, powders",
+        "Heat-sensitive plastic devices",
+        "Liquid culture media",
+        "Endoscopes and rubber tubes"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 8"
+    },
+    {
+      "question": "How does an absorbed UV photon damage the DNA of an organism?",
+      "choices": [
+        "Nitration of the phosphate backbone",
+        "Dimerizing adjacent thymine bases",
+        "Alkylation of amino groups",
+        "Cross-linking of proteins"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 9"
+    },
+    {
+      "question": "Nanofiltration membranes selectively separate ions and molecules on the basis of what?",
+      "choices": [
+        "Density and colour",
+        "Viscosity and pH",
+        "Size and charge",
+        "Boiling point and mass"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 11"
+    },
+    {
+      "question": "On the chemical sterilization slide, which agent is listed under liquid sterilization?",
+      "choices": [
+        "Ozone",
+        "Formaldehyde",
+        "Nitrogen dioxide",
+        "Glutaraldehyde"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 12"
+    },
+    {
+      "question": "What does disinfection achieve, as opposed to full sterilization?",
+      "choices": [
+        "Lowers microbial load to safe levels",
+        "Destroys all bacterial spores",
+        "Removes all suspended particles",
+        "Kills every known virus"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 13"
+    },
+    {
+      "question": "Why is the use of formaldehyde gas often limited to paper and cotton fabrics?",
+      "choices": [
+        "Its strong smell",
+        "Its low penetrating power",
+        "Its high boiling point",
+        "Its narrow biocidal spectrum"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 14"
+    },
+    {
+      "question": "Ethylene oxide is thought to kill microbes mainly through which action?",
+      "choices": [
+        "Oxidation of membrane lipids",
+        "Dimerizing thymine bases",
+        "Alkylating groups on proteins",
+        "Nitration of the DNA backbone"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 15"
+    },
+    {
+      "question": "Why is direct aeration not needed after sterilizing with nitrogen dioxide?",
+      "choices": [
+        "It is made on-site",
+        "It turns into oxygen",
+        "It acts only at 121°C",
+        "No gas condenses on the surface"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 16"
+    },
+    {
+      "question": "What advantage does hydrogen peroxide sterilization have over ethylene oxide?",
+      "choices": [
+        "Much shorter cycle time",
+        "Better material compatibility",
+        "Deeper penetration",
+        "Fewer health risks"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 17"
+    },
+    {
+      "question": "How does glutaraldehyde act on microbes?",
+      "choices": [
+        "Oxidizing organic compounds",
+        "Cross-linking microbial proteins",
+        "Alkylating nucleic acids",
+        "Dimerizing thymine bases"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 18"
+    },
+    {
+      "question": "Why is passing air over electrically heated elements no longer used to sterilize air?",
+      "choices": [
+        "It damages air filters",
+        "It adds moisture to air",
+        "It is quite expensive",
+        "It works too slowly"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 19"
+    },
+    {
+      "question": "According to the slides, membrane cartridge filters are made of which materials?",
+      "choices": [
+        "Glass wool or glass fibre",
+        "Stainless steel mesh",
+        "Cotton and paper",
+        "Cellulose ester or nylon"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 20"
+    },
+    {
+      "question": "Which temperature range do the slides call the temperature danger zone for microbes?",
+      "choices": [
+        "4°C to 60°C",
+        "Below 4°C",
+        "Above 121°C",
+        "60°C to 100°C"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 21"
+    },
+    {
+      "question": "What are the three stages a batch sterilization system goes through?",
+      "choices": [
+        "Filtering, heating, aerating",
+        "Heating, holding, cooling",
+        "Mixing, sparging, draining",
+        "Heating, filtering, storing"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 22"
+    },
+    {
+      "question": "Which is a disadvantage of batch sterilization listed on the slides?",
+      "choices": [
+        "High risk of contamination",
+        "Precipitation of calcium salts",
+        "Damage to the culture media",
+        "Starch media become viscous"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 23"
+    },
+    {
+      "question": "What does the D-value (decimal reduction time) of a microorganism measure?",
+      "choices": [
+        "Temperature rise to cut D tenfold",
+        "Time to kill every spore present",
+        "Time to heat the medium to 121°C",
+        "Time to cut the population by 90%"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 25"
+    },
+    {
+      "question": "In the table of D values, what does a higher D value indicate about an organism?",
+      "choices": [
+        "Greater thermal resistance",
+        "Lower heat resistance",
+        "Faster cell growth",
+        "Smaller cell size"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 27"
+    },
+    {
+      "question": "For shelf-stable food, the F value is generally set to what?",
+      "choices": [
+        "1D at 100°C",
+        "12D at 121°C",
+        "6D at 72°C",
+        "12D at 60°C"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 28"
+    },
+    {
+      "question": "According to the slides, what is the Z value for C. botulinum?",
+      "choices": [
+        "6.5°C",
+        "20°C",
+        "10°C",
+        "121°C"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 29"
+    },
+    {
+      "question": "What does the Z value represent?",
+      "choices": [
+        "Time to kill a set number of cells",
+        "Fraction of cells surviving heat",
+        "Time to heat medium to 121°C",
+        "Temperature change to cut D tenfold"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 30"
+    },
+    {
+      "question": "A batch sterilization process should be designed around which organism in the medium?",
+      "choices": [
+        "The most heat-resistant one",
+        "The fastest-growing one",
+        "The intended production strain",
+        "The smallest bacterium present"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 32"
+    },
+    {
+      "question": "The Del factor is a measure of what?",
+      "choices": [
+        "Rate of heat transfer to broth",
+        "Fractional drop in viable cells",
+        "Nutrient left in the medium",
+        "Purity of the injected steam"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 35"
+    },
+    {
+      "question": "Which two types of continuous sterilizer are named on the slides?",
+      "choices": [
+        "Hot air oven and autoclave",
+        "Depth and membrane filter",
+        "Steam injection and heat exchanger",
+        "Flash cooler and vacuum"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 37"
+    },
+    {
+      "question": "Why should a continuous sterilizer be designed to minimize dead zones?",
+      "choices": [
+        "To raise the flow rate",
+        "To let solids settle out",
+        "To cut steam consumption",
+        "So all material gets equal heat"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 38"
+    },
+    {
+      "question": "Continuous sterilization is typically carried out under which conditions?",
+      "choices": [
+        "140°C for 30-120 seconds",
+        "121°C for 20-60 minutes",
+        "160°C for about two hours",
+        "60°C for about half an hour"
+      ],
+      "correctIndex": 0,
+      "citation": "Biochem Engineering Module 3, slide 41"
+    },
+    {
+      "question": "Which kind of culture medium may become too viscous during continuous sterilization?",
+      "choices": [
+        "Mineral salt media",
+        "Starch-containing media",
+        "Protein-free media",
+        "Sugar-free media"
+      ],
+      "correctIndex": 1,
+      "citation": "Biochem Engineering Module 3, slide 43"
+    },
+    {
+      "question": "A drawback of the direct heat exchanger (steam injection) is that it requires what?",
+      "choices": [
+        "Long heating-up times",
+        "High capital cost",
+        "Clean, additive-free steam",
+        "Solids-free media"
+      ],
+      "correctIndex": 2,
+      "citation": "Biochem Engineering Module 3, slide 45"
+    },
+    {
+      "question": "Why are indirect plate heat exchangers useful only for completely soluble media?",
+      "choices": [
+        "Plates corrode in starch media",
+        "Gaskets fail above 100°C",
+        "Steam mixes into the medium",
+        "Suspended solids may block them"
+      ],
+      "correctIndex": 3,
+      "citation": "Biochem Engineering Module 3, slide 47"
+    }
+  ]
+}
