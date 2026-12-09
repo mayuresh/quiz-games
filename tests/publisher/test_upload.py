@@ -101,8 +101,8 @@ def test_missing_playlist_is_an_error_unless_created(lib):
 
 # ----- retries -----------------------------------------------------------------------------
 
-def http_error(code):
-    return HttpError(httplib2.Response({"status": code}), b"{}")
+def http_error(code, content=b"{}"):
+    return HttpError(httplib2.Response({"status": code}), content)
 
 
 def test_upload_retries_server_errors(tmp_path, monkeypatch):
@@ -123,6 +123,14 @@ def test_upload_gives_up_on_client_errors_and_persistent_failures(tmp_path, monk
         youtube.upload_video(FakeYouTube(upload_steps=[http_error(403)]), f, {})
     with pytest.raises(PublishError, match="kept failing"):
         youtube.upload_video(FakeYouTube(upload_steps=[http_error(500)] * 3), f, {}, tries=2)
+
+
+def test_daily_upload_limit_is_explained(tmp_path):
+    f = tmp_path / "v.mp4"
+    f.write_bytes(b"x")
+    limit = http_error(400, b'{"error": {"errors": [{"reason": "uploadLimitExceeded"}]}}')
+    with pytest.raises(PublishError, match="daily upload limit.*24 hours"):
+        youtube.upload_video(FakeYouTube(upload_steps=[limit]), f, {})
 
 
 # ----- adopting videos uploaded by hand ----------------------------------------------------

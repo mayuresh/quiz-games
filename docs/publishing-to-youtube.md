@@ -64,6 +64,10 @@ ambiguous, nothing is saved.
 ## Limits and problems
 
 - YouTube allows about **100 uploads a day** per Google Cloud project, and about 200 playlist additions a day.
+- **"daily upload limit for your channel is reached"** (YouTube's `uploadLimitExceeded`): YouTube caps how many
+  videos a channel may upload in a day, and the cap can be low for new or unverified channels (verifying your
+  phone number at [youtube.com/verify](https://www.youtube.com/verify) can help). Wait about 24 hours and run the
+  same command again; videos already uploaded are skipped.
 - **`No OAuth client file`**: do the one-time setup; the file must be at `secrets/youtube-client-secret.json`.
 - **`invalid_grant` or "token has been expired or revoked"**: while your Google app is in testing,
   sign-ins last about 7 days. Delete `secrets/youtube-token.json` and run `python publisher/upload.py playlists`
