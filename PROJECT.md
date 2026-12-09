@@ -82,7 +82,7 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Trivia accuracy matters: every question needs a `source` link, and the owner checks every answer before rendering. Quizzes are edited as JSON only.
 - Quiz IDs (`AAA-1234`, sequential, never reused): each quiz lives in `library/quizzes/<ID>/` (`quiz.json` + `README.md`)
   and is listed in `library/quiz-index.csv`. To delete a quiz, remove its folder and set its index status to `retired` —
-  never delete the row. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
+  never delete the row; also delete its page `library/site/<ID>.html` and run `renderer\site_index.py`. To rename, change the title in both `quiz.json` and the index (the validator flags mismatches).
   The ID never appears in the video. Everything produced for a quiz carries its ID.
 - The system is topic-agnostic and owner-agnostic: never hardcode a particular quiz, subject, logo or channel in the tools;
   owner material goes in `library/` only. Tests run against `tests/fixtures/library` (set in `tests/conftest.py`), never the real
