@@ -18,7 +18,7 @@ wrong), and gets a score and a review at the end. See docs/requirements.html.
 
 The page template lives in renderer/html/ (page.html, page.css, page.js).
 The bundled fonts are cut down to just the letters the quiz uses (fontTools),
-which keeps a page under 200 KB instead of about 4 MB.
+which keeps a page around 100 KB instead of about 4 MB.
 """
 
 from __future__ import annotations
@@ -101,17 +101,19 @@ def subset_font(path: Path, text: str) -> bytes | None:
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
-    font = TTFont(path)
+    # recalcTimestamp=False: the same quiz always gives the same bytes, so rebuilt pages
+    # in the site folder only show up as changed in git when something really changed.
+    font = TTFont(path, recalcTimestamp=False)
     cmap = font.getBestCmap()
     chars = "".join(sorted({c for c in text if ord(c) in cmap}))
     if not chars.strip():
         return None
     options = subset.Options()
-    options.flavor = "woff"
     options.layout_features = ["*"]
     subsetter = subset.Subsetter(options)
     subsetter.populate(text=chars)
     subsetter.subset(font)
+    font.flavor = "woff"  # zlib-compressed
     out = io.BytesIO()
     font.save(out)
     return out.getvalue()

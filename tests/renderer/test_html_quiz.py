@@ -74,6 +74,21 @@ def test_fonts_are_cut_down_to_the_quiz_letters(page_file):
     assert page_file.stat().st_size < 250_000
 
 
+def test_fonts_are_compressed_woff(page_file):
+    import base64
+    data = re.search(r"data:font/woff;base64,([A-Za-z0-9+/=]+)", page_file.read_text(encoding="utf-8"))
+    assert base64.b64decode(data.group(1))[:4] == b"wOFF"
+
+
+def test_same_quiz_gives_the_same_page_every_time(monkeypatch):
+    # Pages are kept in git: a rebuild must not change anything when the quiz hasn't,
+    # even when it happens later (fontTools would otherwise stamp the time into the font).
+    from fontTools.ttLib.tables import _h_e_a_d
+    first = build_page(SAMPLE_QUIZ, credit=CREDIT)
+    monkeypatch.setattr(_h_e_a_d, "timestampNow", lambda: 4_000_000_000)
+    assert build_page(SAMPLE_QUIZ, credit=CREDIT) == first
+
+
 def test_fallback_font_only_when_the_quiz_needs_it(tmp_path):
     quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
     plain = tmp_path / "plain.json"
