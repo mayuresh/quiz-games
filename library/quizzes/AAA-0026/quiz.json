@@ -1,0 +1,409 @@
+{
+  "id": "AAA-0026",
+  "title": "The d- and f-Block Elements",
+  "subtitle": "NCERT Class 12 Chemistry · Unit 4",
+  "allowedSources": [
+    "https://ncert.nic.in/textbook/pdf/lech104.pdf"
+  ],
+  "settings": {
+    "countdownSeconds": 5
+  },
+  "questions": [
+    {
+      "question": "Which groups of the periodic table make up the d-block?",
+      "choices": [
+        "Groups 1–2",
+        "Groups 13–18",
+        "Groups 3–12",
+        "Groups 2–11"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=1"
+    },
+    {
+      "question": "Why are zinc, cadmium and mercury not regarded as transition metals?",
+      "choices": [
+        "They have no d electrons at all",
+        "They have a full d¹⁰ configuration",
+        "They are radioactive elements",
+        "They show many oxidation states"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=1"
+    },
+    {
+      "question": "What is the ground-state outer electronic configuration of chromium?",
+      "choices": [
+        "3d⁴ 4s²",
+        "3d⁶ 4s⁰",
+        "3d³ 4s²",
+        "3d⁵ 4s¹"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=2"
+    },
+    {
+      "question": "Why are d orbitals more influenced by an atom's surroundings than s and p orbitals?",
+      "choices": [
+        "They protrude more to the periphery",
+        "They are buried deep inside the atom",
+        "They are always completely filled",
+        "They hold no electrons in metals"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=3"
+    },
+    {
+      "question": "Which transition metals are the exceptions to being very hard with low volatility?",
+      "choices": [
+        "Fe, Co and Ni",
+        "Cr, Mo and W",
+        "Zn, Cd and Hg",
+        "Cu, Ag and Au"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=4"
+    },
+    {
+      "question": "Metals with a very high enthalpy of atomisation tend to be:",
+      "choices": [
+        "highly reactive with acids",
+        "strong reducing agents",
+        "easily oxidised in air",
+        "noble in their reactions"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=5"
+    },
+    {
+      "question": "Across a transition series, ions of the same charge get smaller mainly because:",
+      "choices": [
+        "ineffective shielding by d electrons",
+        "the nuclear charge falls",
+        "electrons enter s orbitals",
+        "the atomic mass decreases"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=5"
+    },
+    {
+      "question": "From titanium to copper, the density of the metals generally:",
+      "choices": [
+        "decreases steadily",
+        "stays the same",
+        "rises, then falls to zero",
+        "increases"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=6"
+    },
+    {
+      "question": "The steady rise in 2nd and 3rd ionisation enthalpies breaks at Mn²⁺ and Fe³⁺ because both ions have:",
+      "choices": [
+        "a d⁵ configuration",
+        "a d¹⁰ configuration",
+        "no d electrons",
+        "a d⁴ configuration"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=7"
+    },
+    {
+      "question": "Why is it difficult to get oxidation states above +2 for copper, nickel and zinc?",
+      "choices": [
+        "Their atoms have no 4s electrons",
+        "Their first ionisation enthalpy is low",
+        "They cannot form any oxides",
+        "Their third ionisation enthalpies are high"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=8"
+    },
+    {
+      "question": "Which 3d element exhibits every oxidation state from +2 to +7?",
+      "choices": [
+        "Chromium",
+        "Manganese",
+        "Iron",
+        "Vanadium"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=9"
+    },
+    {
+      "question": "The variable oxidation states of a transition element usually differ from each other by:",
+      "choices": [
+        "two units",
+        "unity (one)",
+        "three units",
+        "four units"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=9"
+    },
+    {
+      "question": "Which acids are able to react with copper metal?",
+      "choices": [
+        "Only dilute non-oxidising acids",
+        "Any acid, liberating hydrogen",
+        "No acid reacts with copper",
+        "Oxidising acids such as nitric acid"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=10"
+    },
+    {
+      "question": "The low E°(M³⁺/M²⁺) value of scandium reflects the stability of Sc³⁺, which has:",
+      "choices": [
+        "a half-filled d⁵ configuration",
+        "a noble gas configuration",
+        "one unpaired d electron",
+        "a filled d¹⁰ configuration"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=11"
+    },
+    {
+      "question": "The highest Mn fluoride is MnF₄ but the highest oxide is Mn₂O₇. Oxygen's superiority is explained by:",
+      "choices": [
+        "its larger atomic size",
+        "its lower electronegativity",
+        "its ability to form multiple bonds",
+        "its higher lattice energy"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=12"
+    },
+    {
+      "question": "How do paramagnetic substances behave when a magnetic field is applied?",
+      "choices": [
+        "They are attracted by the field",
+        "They are repelled by the field",
+        "They are not affected at all",
+        "They lose all unpaired electrons"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=13"
+    },
+    {
+      "question": "For first-series compounds, why can the orbital contribution to the magnetic moment be ignored?",
+      "choices": [
+        "It is far larger than spin",
+        "It is effectively quenched",
+        "It cancels the spin part",
+        "It applies only to metals"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=14"
+    },
+    {
+      "question": "The colour seen for a transition metal ion corresponds to:",
+      "choices": [
+        "the light the ion emits on heating",
+        "the colour of the metal itself",
+        "the complementary colour of light absorbed",
+        "the colour of the ligand alone"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=15"
+    },
+    {
+      "question": "Transition metals form many complexes because of small ion size, high ionic charge and:",
+      "choices": [
+        "their very low melting points",
+        "the absence of unpaired electrons",
+        "their large atomic radii",
+        "availability of d orbitals for bonding"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=16"
+    },
+    {
+      "question": "The catalytic activity of transition metals is ascribed to their ability to:",
+      "choices": [
+        "adopt multiple oxidation states",
+        "remain in one oxidation state",
+        "repel reactant molecules",
+        "raise the activation energy"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=16"
+    },
+    {
+      "question": "Compared with the pure metals, interstitial compounds have:",
+      "choices": [
+        "lower melting points",
+        "higher melting points",
+        "no metallic conductivity",
+        "high chemical reactivity"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=16"
+    },
+    {
+      "question": "Brass, an alloy of industrial importance, is made of copper and:",
+      "choices": [
+        "tin",
+        "nickel",
+        "zinc",
+        "iron"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=16"
+    },
+    {
+      "question": "Chromates for making dichromates are obtained by fusing chromite ore with which substance in air?",
+      "choices": [
+        "Sodium or potassium carbonate",
+        "Potassium chloride",
+        "Dilute sulphuric acid",
+        "Potassium nitrate"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=17"
+    },
+    {
+      "question": "Chromate and dichromate ions interconvert in aqueous solution depending on:",
+      "choices": [
+        "the temperature only",
+        "the pH of the solution",
+        "the colour of the light",
+        "the pressure of oxygen"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=18"
+    },
+    {
+      "question": "Why is the permanganate ion diamagnetic, while the green manganate ion is paramagnetic?",
+      "choices": [
+        "Permanganate has two unpaired electrons",
+        "Manganate has no unpaired electron",
+        "Permanganate is not tetrahedral",
+        "Permanganate has no unpaired electron"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=19"
+    },
+    {
+      "question": "Why are permanganate titrations unsatisfactory in the presence of hydrochloric acid?",
+      "choices": [
+        "HCl is oxidised to chlorine",
+        "HCl reduces Mn²⁺ to Mn",
+        "HCl makes KMnO₄ insoluble",
+        "HCl turns the solution green"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=20"
+    },
+    {
+      "question": "Why is lanthanum usually included in discussions of the lanthanoids?",
+      "choices": [
+        "It is radioactive like them",
+        "It closely resembles the lanthanoids",
+        "It has a filled 4f subshell",
+        "It is the last f-block element"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=20"
+    },
+    {
+      "question": "What is the most stable oxidation state of all the lanthanoids?",
+      "choices": [
+        "+2",
+        "+4",
+        "+1",
+        "+3 (tripositive ions)"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=21"
+    },
+    {
+      "question": "Why do zirconium and hafnium occur together in nature and prove hard to separate?",
+      "choices": [
+        "Both are radioactive",
+        "Both show only the +2 state",
+        "Their radii are almost identical",
+        "Both have filled 4f subshells"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=21"
+    },
+    {
+      "question": "Eu²⁺, which readily changes to the common +3 state, behaves as a:",
+      "choices": [
+        "strong reducing agent",
+        "strong oxidising agent",
+        "noble, unreactive ion",
+        "colourless catalyst"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=21"
+    },
+    {
+      "question": "With increasing atomic number, the chemical behaviour of the lanthanoids becomes more like that of:",
+      "choices": [
+        "calcium",
+        "aluminium",
+        "sodium",
+        "copper"
+      ],
+      "correctIndex": 1,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=22"
+    },
+    {
+      "question": "Mischmetall used in magnesium-based alloys goes into making:",
+      "choices": [
+        "television screen phosphors",
+        "dry battery cells",
+        "bullets, shells and lighter flint",
+        "coins for collectors"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=23"
+    },
+    {
+      "question": "The actinoid contraction is greater from element to element than the lanthanoid one because of:",
+      "choices": [
+        "poor shielding by 5f electrons",
+        "strong shielding by 5f electrons",
+        "the filling of 6s orbitals",
+        "radioactive decay"
+      ],
+      "correctIndex": 0,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=24"
+    },
+    {
+      "question": "Compared with those of the lanthanoids, the magnetic properties of the actinoids are:",
+      "choices": [
+        "simpler",
+        "identical",
+        "more complex",
+        "absent altogether"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=25"
+    },
+    {
+      "question": "According to the summary, which ore is used to prepare potassium permanganate?",
+      "choices": [
+        "Chromite ore",
+        "Iron oxide ore",
+        "Mischmetall",
+        "Pyrolusite ore (MnO₂)"
+      ],
+      "correctIndex": 3,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=26"
+    },
+    {
+      "question": "The summary notes that studying the actinoids is difficult partly because many of them are:",
+      "choices": [
+        "gases at room temperature",
+        "unreactive noble metals",
+        "radioactive",
+        "colourless"
+      ],
+      "correctIndex": 2,
+      "source": "https://ncert.nic.in/textbook/pdf/lech104.pdf#page=27"
+    }
+  ]
+}
