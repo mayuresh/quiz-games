@@ -2,7 +2,8 @@
  * Interactive quiz page (built into one HTML file by renderer/html_quiz.py).
  *
  * Flow: start -> one question at a time -> score -> optional review.
- *   - Each question has a countdown (the quiz's countdownSeconds); running out counts as wrong.
+ *   - Each question has a countdown (data.countdownSeconds, 10 s on the site); running out counts
+ *     as wrong. ?countdown=N in the page address overrides it for that visit (3 to 60 s).
  *   - Answer choices are shuffled on every attempt; questions keep their written order.
  *   - Keys: 1-4 or A-D answer, Enter / Space goes on, M mutes.
  * The countdown only advances while the page is visible, so switching tabs pauses it.
@@ -16,7 +17,17 @@
   const data = JSON.parse($("quiz-data").textContent);
   const questions = data.questions;
   const total = questions.length;
-  const COUNTDOWN = data.countdownSeconds;
+  const COUNTDOWN_MIN = 3, COUNTDOWN_MAX = 60; // same range as settings.countdownSeconds
+  const COUNTDOWN = countdownFromAddress() || data.countdownSeconds;
+
+  // ?countdown=N (whole seconds, COUNTDOWN_MIN..COUNTDOWN_MAX); anything else is ignored.
+  function countdownFromAddress() {
+    let raw = null;
+    try { raw = new URLSearchParams(window.location.search).get("countdown"); } catch (e) { return 0; }
+    if (raw === null || !/^\s*\d+\s*$/.test(raw)) return 0;
+    const n = Number(raw);
+    return n >= COUNTDOWN_MIN && n <= COUNTDOWN_MAX ? n : 0;
+  }
   const RING = 2 * Math.PI * 52; // matches r="52" in the timer's SVG
   const LETTERS = "ABCD";
   const MUTE_KEY = "quiz-games:muted";

@@ -17,8 +17,8 @@ it is there (this script copies the library's logo beside the pages), so a
 folder of pages downloads the logo once. The library's credit line
 (brand.json "credit", e.g. "Created by ... All rights reserved.") is always
 shown at the bottom. The player clicks an answer, sees right or
-wrong at once, has the quiz's countdown per question (running out counts as
-wrong), and gets a score and a review at the end. See docs/requirements.html.
+wrong at once, has a countdown per question (WEB_COUNTDOWN seconds, or ?countdown=N
+in the address; running out counts as wrong), and gets a score and a review at the end. See docs/requirements.html.
 
 The page template lives in renderer/html/ (page.html, page.css, page.js).
 The bundled fonts are cut down to just the letters the quiz uses (fontTools),
@@ -51,7 +51,10 @@ TEMPLATE_DIR = ROOT / "renderer" / "html"
 FONTS_DIR = ROOT / "renderer" / "web" / "fonts"
 MAIN_FONT = ("Montserrat", FONTS_DIR / "Montserrat-Variable.ttf", "100 900")
 FALLBACK_FONT = ("Noto Sans", FONTS_DIR / "NotoSans-Variable.ttf", "100 900")
-DEFAULT_COUNTDOWN = 10  # same default as the video (renderer/web/timeline.js)
+# Seconds per question on every web page (issue #65). A quiz's settings.countdownSeconds sets the
+# video's countdown only. Anyone can override this per visit with ?countdown=N in the page address
+# (page.js accepts COUNTDOWN_MIN to COUNTDOWN_MAX, the same range the quiz schema allows).
+WEB_COUNTDOWN = 10
 LOGO_NAME = "logo.png"  # the page looks for this file in its own folder
 
 
@@ -91,7 +94,7 @@ def page_data(quiz: dict, quiz_dir: Path, with_logo: bool = True, credit: str = 
     data = {
         "id": quiz["id"],
         "title": quiz["title"],
-        "countdownSeconds": (quiz.get("settings") or {}).get("countdownSeconds") or DEFAULT_COUNTDOWN,
+        "countdownSeconds": WEB_COUNTDOWN,
         "questions": questions,
     }
     if quiz.get("subtitle"):
