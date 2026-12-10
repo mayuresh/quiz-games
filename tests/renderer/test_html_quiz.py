@@ -31,13 +31,13 @@ def quiz_page(browser, page_file):
     """quiz_page(width, height) -> the built page, opened from disk, with a fake clock."""
     pages = []
 
-    def _open(width=1280, height=800, file=None):
+    def _open(width=1280, height=800, file=None, query=""):
         page = browser.new_page(viewport={"width": width, "height": height})
         pages.append(page)
         page.errors = []
         page.on("pageerror", lambda e: page.errors.append(str(e)))
         page.clock.install()
-        page.goto((file or page_file).as_uri())
+        page.goto((file or page_file).as_uri() + query)
         return page
 
     yield _open
@@ -238,6 +238,31 @@ def test_wrong_answer_is_red_and_shows_the_right_one(quiz_page):
     assert "correct" in page.get_attribute(f".choice[data-index='{right}']", "class")
     assert page.inner_text("#verdict") == "Not quite"
     assert page.evaluate("QuizPage.score()") == 0
+
+
+def test_web_countdown_is_the_site_setting_not_the_quiz_setting(tmp_path):
+    # Issue #65: every web page gives WEB_COUNTDOWN seconds; the quiz's own countdownSeconds
+    # (5 s for the NCERT sets) is for the video only.
+    quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    quiz.setdefault("settings", {})["countdownSeconds"] = 5
+    assert html_quiz.page_data(quiz, tmp_path)["countdownSeconds"] == html_quiz.WEB_COUNTDOWN == 10
+
+
+def test_countdown_can_be_changed_in_the_page_address(quiz_page):
+    page = quiz_page(query="?countdown=20")
+    assert "20 seconds each" in page.inner_text("#start-info")
+    page.click("#start-btn")
+    page.clock.run_for(19_000)
+    assert page.is_hidden("#after"), "still answering at 19 s of a 20 s countdown"
+    page.clock.run_for(1500)
+    assert page.inner_text("#verdict") == "Time's up!"
+
+
+@pytest.mark.parametrize("value", ["2", "61", "abc", "7.5", ""])
+def test_a_bad_countdown_in_the_address_is_ignored(quiz_page, value):
+    page = quiz_page(query=f"?countdown={value}")
+    assert "10 seconds each" in page.inner_text("#start-info")
+    assert page.errors == []
 
 
 def test_running_out_of_time_counts_as_wrong(quiz_page):

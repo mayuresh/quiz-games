@@ -235,7 +235,7 @@ hand; always create quizzes with `new_quiz.py`.
   `--bg` the background). Change a value, refresh the preview, then run the tests, which check that
   every question still fits on screen.
 - **Logo size and position:** `--logo-size` and `--logo-margin` in `renderer/web/style.css`.
-- **Countdown length:** per quiz, in `quiz.json` (`settings.countdownSeconds`, 3–60, default 10).
+- **Countdown length:** for videos, per quiz in `quiz.json` (`settings.countdownSeconds`, 3–60, default 10). Web pages give 10 s to every quiz (`WEB_COUNTDOWN` in `renderer/html_quiz.py`); add `?countdown=N` (3–60) to a page's address to change it for that visit, e.g. `AAA-0031.html?countdown=20`.
 
 ---
 

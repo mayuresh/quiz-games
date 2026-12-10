@@ -43,7 +43,7 @@ A full version is in [`examples/example-quiz.json`](../examples/example-quiz.jso
 | `id` | yes | The quiz's ID, e.g. `AAA-0001`. Written by `new_quiz.py` and must match the folder name. Never shown in the video. Don't change it |
 | `title` | yes | Shown large on the opening card. Keep it under about 40 characters |
 | `subtitle` | no | Shown smaller under the title, e.g. `"NCERT Class 12 Physics · Chapter 1"`. Under about 50 characters |
-| `settings.countdownSeconds` | no | Seconds to answer each question, 3 to 60. Default 10 |
+| `settings.countdownSeconds` | no | Seconds to answer each question in the video, 3 to 60. Default 10. Web pages always give 10 s (change it per visit with `?countdown=N` in the page address) |
 | `allowedSources` | no | A list of web addresses. If present, every question's `source` must be one of them (see [Single-source quizzes](#single-source-quizzes)) |
 | `attribution` | no | Credit for the material the quiz is based on, e.g. `"Based on the Fundamentals of Biochemical Engineering course slides, MIT ADT University (CC BY-NC-ND 4.0)."`. Shown on the quiz's web page and in the YouTube description |
 | `questions` | yes | The list of questions, in the order they are shown. At least one |

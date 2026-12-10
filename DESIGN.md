@@ -149,6 +149,7 @@ Not a standalone autonomous scraper. Topic-agnostic: any subject works (film, as
 26. Module 3, `publisher/`: uploads rendered videos to the owner's YouTube channel (public, not made for kids, Education) and adds them to a playlist. `library/uploads.csv` (in git) records every video so none is uploaded twice; videos uploaded by hand are "adopted" into the log after the owner confirms the matches. OAuth secrets live in git-ignored `secrets/`. (Issue #35)
 27. Owner-specific material lives only in `library/` (quizzes, index, quiz table, brand, upload log, videos); `QUIZ_LIBRARY` can point elsewhere. Tools and tests work with any library or none; tests use `tests/fixtures/library`. Video tags/hashtags come from `library/brand/brand.json`. Relative question images resolve beside `quiz.json`. User guides are Markdown (README, `docs/*.md`) so GitHub displays them, and nothing requires Claude. MIT licence, excluding the Quiz Quest name and logo. (Issue #37)
 28. Material without a public web link (e.g. the owner's course slides, kept out of git in `reference-docs/`) is cited per question with a plain-text `citation` instead of a `source` link, and credited with the quiz's `attribution`. (Issue #57)
+29. The web pages' countdown is a site-wide 10 s (`WEB_COUNTDOWN`), independent of the quiz's `countdownSeconds`, which sets the video's. A visitor or link can change it with `?countdown=N` (3–60 whole seconds); anything else is ignored. (Issue #65)
 
 ## Open items
 None.

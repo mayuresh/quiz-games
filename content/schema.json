@@ -39,7 +39,7 @@
       "additionalProperties": false,
       "properties": {
         "countdownSeconds": {
-          "description": "Seconds per question countdown. Defaults to 10 when omitted.",
+          "description": "Seconds per question countdown in the video. Defaults to 10 when omitted. Web pages use their own 10 s (or ?countdown=N).",
           "type": "integer",
           "minimum": 3,
           "maximum": 60,
