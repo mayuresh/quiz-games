@@ -139,6 +139,7 @@ def _page(*, title: str, generator: str, eyebrow: str, heading: str, summary: st
           sections: str, nav: str, credit: str) -> str:
     template = (TEMPLATE_DIR / "index.html").read_text(encoding="utf-8")
     css = (TEMPLATE_DIR / "index.css").read_text(encoding="utf-8")
+    remote_js = (TEMPLATE_DIR / "remote.js").read_text(encoding="utf-8")  # TV remote + ?tv=1 (issue #63)
     footer = f"<footer>{esc(credit)}</footer>" if credit else ""
     visible = html.unescape(re.sub(r"<[^>]+>", " ", sections + nav))
     shown_text = visible + eyebrow + heading + summary + credit + template + string.printable
@@ -153,6 +154,7 @@ def _page(*, title: str, generator: str, eyebrow: str, heading: str, summary: st
         "NAV": nav,
         "SECTIONS": sections,
         "CREDIT": footer,
+        "JS": remote_js,
     }
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: values[m.group(1)], template)
 

@@ -174,3 +174,40 @@ def test_site_title_from_brand(tmp_path):
     (tmp_path / "brand").mkdir()
     (tmp_path / "brand" / "brand.json").write_text('{"siteTitle": "Fun Facts"}', encoding="utf-8")
     assert site_title(tmp_path) == "Fun Facts"
+
+
+# ----- TV remote and TV mode (issue #63) ------------------------------------------------------
+
+def test_list_pages_work_with_a_tv_remote(site, browser):
+    home = write_index(site, title="My Quizzes")
+    page = browser.new_page(viewport={"width": 1920, "height": 1080})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    # Without ?tv=1: links unchanged, arrows still move between cards.
+    page.goto(home.as_uri())
+    assert page.get_attribute("a.card", "href") == "ncert-chemistry.html"
+    page.keyboard.press("ArrowDown")
+    assert page.evaluate("document.activeElement.getAttribute('href')") == "ncert-chemistry.html"
+
+    # With ?tv=1: TV layout, focus starts on the first card, links keep TV mode.
+    page.goto(home.as_uri() + "?tv=1")
+    assert page.evaluate("document.documentElement.classList.contains('tv')")
+    assert page.evaluate("document.activeElement.getAttribute('href')") == "ncert-chemistry.html?tv=1"
+    hrefs = page.eval_on_selector_all("a.card", "els => els.map(a => a.getAttribute('href'))")
+    assert hrefs == ["ncert-chemistry.html?tv=1", "TST-0002.html?tv=1", "TST-0004.html?tv=1"]
+    page.keyboard.press("ArrowDown")  # collections row -> the more-quizzes row
+    assert page.evaluate("document.activeElement.getAttribute('href')") == "TST-0002.html?tv=1"
+    page.keyboard.press("ArrowRight")
+    assert page.evaluate("document.activeElement.getAttribute('href')") == "TST-0004.html?tv=1"
+    page.keyboard.press("ArrowUp")
+    assert page.evaluate("document.activeElement.getAttribute('href')") == "ncert-chemistry.html?tv=1"
+
+    page.keyboard.press("Enter")  # OK opens the group page, still in TV mode
+    page.wait_for_url("**/ncert-chemistry.html?tv=1")
+    assert page.evaluate("document.documentElement.classList.contains('tv')")
+    page.keyboard.press("Enter")  # first quiz in the group (Unit 9)
+    page.wait_for_url("**/TST-0003.html?tv=1")
+    assert page.evaluate("document.documentElement.classList.contains('tv')")
+    assert errors == []
+    page.close()

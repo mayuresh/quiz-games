@@ -20,7 +20,7 @@ shown at the bottom. The player clicks an answer, sees right or
 wrong at once, has a countdown per question (WEB_COUNTDOWN seconds, or ?countdown=N
 in the address; running out counts as wrong), and gets a score and a review at the end. See docs/requirements.html.
 
-The page template lives in renderer/html/ (page.html, page.css, page.js).
+The page template lives in renderer/html/ (page.html, page.css, page.js, and remote.js for TV remotes and ?tv=1).
 The bundled fonts are cut down to just the letters the quiz uses (fontTools),
 which keeps a page around 100 KB instead of about 4 MB.
 """
@@ -183,6 +183,7 @@ def build_page(quiz_path: Path, with_logo: bool = True, credit: str = "") -> str
     template = (TEMPLATE_DIR / "page.html").read_text(encoding="utf-8")
     css = (TEMPLATE_DIR / "page.css").read_text(encoding="utf-8")
     js = (TEMPLATE_DIR / "page.js").read_text(encoding="utf-8")
+    remote_js = (TEMPLATE_DIR / "remote.js").read_text(encoding="utf-8")
     # Every character that can appear on screen: the quiz, the page's own words, and digits/ASCII.
     text = _all_text(data) + template + js + css + string.printable
 
@@ -194,6 +195,7 @@ def build_page(quiz_path: Path, with_logo: bool = True, credit: str = "") -> str
         "QUIZ_ID": html.escape(quiz["id"]),
         "CSS": font_faces(text) + "\n" + css,
         "JS": js,
+        "REMOTE_JS": remote_js,
         "QUIZ_JSON": _script_json(data),
     }
     # One pass, so text inside the quiz can never be mistaken for a {{PLACEHOLDER}}.

@@ -72,6 +72,7 @@ h1, h2, #q-text { text-wrap: balance; }
 #start-subtitle { margin: 18px 0 0; font-size: clamp(18px, 3vw, 30px); font-weight: 700; opacity: 0.85; }
 .rule { width: 96px; height: 7px; border-radius: 4px; background: var(--accent); margin: 32px auto; }
 .muted { color: var(--muted); }
+.start-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 #start-info { margin: 0 0 32px; font-size: clamp(16px, 2.4vw, 22px); font-weight: 600; }
 #start-attribution { margin: 28px auto 0; max-width: 40em; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .citation { font-size: 15px; color: var(--muted); font-weight: 600; }
@@ -182,6 +183,8 @@ h1, h2, #q-text { text-wrap: balance; }
   font-size: 20px;
   font-weight: 800;
 }
+/* The remote's (or keyboard's) current choice: easy to spot from across the room. */
+.choice:not(:disabled):focus-visible { border-color: var(--accent); background: var(--tile-hover); }
 .choice.correct { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .choice.correct .letter { background: var(--on-accent); color: var(--accent); }
 .choice.wrong { background: rgba(255, 107, 74, 0.16); border-color: var(--urgent); }
@@ -269,6 +272,52 @@ a:hover { color: var(--text); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .noscript { text-align: center; padding: 40px; color: var(--urgent); }
 
+/* ---------- TV mode (?tv=1, see remote.js): sized to the screen's height for a 10-foot view ---------- */
+/* Margins of about 5% leave room for TVs that crop the picture's edges (overscan). */
+
+.tv body { cursor: none; }
+.tv #app { max-width: none; padding: 5vh 6vw 2vh; min-height: 94vh; }
+.tv #credit { padding: 0 6vw 2vh; font-size: 1.8vh; }
+.tv .card { padding: 2vh 0; }
+.tv .card-logo { width: 22vh; margin-bottom: 3vh; }
+.tv .eyebrow { font-size: 3vh; margin-bottom: 2vh; }
+.tv #start-title { font-size: 10vh; }
+.tv #start-subtitle { font-size: 4.2vh; margin-top: 2vh; }
+.tv .rule { width: 12vh; height: 0.9vh; margin: 4vh auto; }
+.tv #start-info { font-size: 3.4vh; margin-bottom: 4vh; }
+.tv #start-attribution { font-size: 2.1vh; margin-top: 3vh; }
+.tv .start-buttons, .tv .end-buttons { gap: 2.4vw; }
+.tv .btn { font-size: 3.4vh; padding: 1.8vh 3.6vw; border-width: 0.45vh; }
+.tv .btn:focus-visible, .tv .choice:focus-visible, .tv #mute-btn:focus-visible, .tv a:focus-visible {
+  outline: 0.6vh solid #fff;
+  outline-offset: 0.6vh;
+}
+.tv .btn:focus-visible, .tv .choice:not(:disabled):focus-visible { transform: scale(1.03); }
+.tv .caps { font-size: 3vh; }
+.tv .q-header { margin-bottom: 2vh; padding: 0 10vh; } /* clear of the sound button */
+.tv #timer { width: 13vh; }
+.tv #timer-num { font-size: 5.4vh; }
+.tv #q-image { max-height: 28vh; margin-bottom: 2vh; }
+.tv #q-text { font-size: 5.4vh; margin: 1vh 0 3.5vh; }
+.tv #choices { grid-template-columns: 1fr 1fr; gap: 2.4vh 2vw; }
+.tv .choice { min-height: 12vh; padding: 1.6vh 1.8vw; gap: 1.6vw; font-size: 3.8vh; border-width: 0.45vh; border-radius: 2.4vh; }
+.tv .letter { width: 6.4vh; height: 6.4vh; font-size: 3.2vh; }
+.tv #after { margin-top: 2.5vh; }
+.tv #verdict { font-size: 5vh; margin-bottom: 2vh; }
+.tv .citation { font-size: 2.4vh; }
+.tv #final-score { font-size: 20vh; }
+.tv #final-percent { font-size: 3.6vh; margin-top: 2vh; }
+.tv #final-message { font-size: 4.4vh; margin-top: 2.4vh; }
+.tv .more-link { font-size: 3vh; margin-top: 4vh; }
+.tv .review-head h2 { font-size: 5.5vh; }
+.tv #review-list { gap: 2.2vh; margin: 3vh 0 4vh; }
+.tv .r-item { padding: 2.4vh 2vw; border-radius: 2.2vh; }
+.tv .r-item h3 { font-size: 3.4vh; margin-bottom: 1.6vh; }
+.tv .r-tag { font-size: 2vh; }
+.tv .r-choices li { font-size: 2.8vh; padding: 1vh 1.2vw; }
+.tv .r-note { font-size: 2.2vh; }
+.tv #mute-btn { top: 4vh; right: 3vw; width: 7vh; height: 7vh; padding: 1.4vh; border-width: 0.3vh; }
+
 @media (prefers-reduced-motion: no-preference) {
   .screen { animation: fade-in 0.35s ease-out; }
   .choice.correct { animation: pop 0.3s ease-out; }
@@ -294,7 +343,10 @@ a:hover { color: var(--text); }
     <p id="start-subtitle" hidden></p>
     <div class="rule"></div>
     <p id="start-info" class="muted"></p>
-    <button id="start-btn" class="btn primary" type="button">Start quiz</button>
+    <div class="start-buttons">
+      <button id="start-btn" class="btn primary" type="button">Play quiz</button>
+      <button id="watch-btn" class="btn" type="button" title="Hands-free: answers are shown and it moves on by itself">Watch</button>
+    </div>
     <p id="start-attribution" hidden></p>
   </section>
 
@@ -333,6 +385,7 @@ a:hover { color: var(--text); }
     <div class="end-buttons">
       <button id="again-btn" class="btn primary" type="button">Try again</button>
       <button id="review-btn" class="btn" type="button">Review answers</button>
+      <button id="watch-again-btn" class="btn" type="button" hidden>Watch again</button>
     </div>
     <a id="more-link" class="more-link" hidden></a>
   </section>
@@ -364,13 +417,145 @@ a:hover { color: var(--text); }
 <script type="application/json" id="quiz-data">{"id":"AAA-0011","title":"Electromagnetic Waves","countdownSeconds":10,"questions":[{"question":"Maxwell found an inconsistency in which law while studying a charging capacitor?","choices":["Gauss's law for magnetism","Faraday's law of induction","Ampere's circuital law","Lorentz force formula"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=1"},{"question":"Displacement current arises from what?","choices":["A time-varying electric field","Charges flowing in a conductor","A steady magnetic field","Magnetic monopoles"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"},{"question":"Between the plates of a charging capacitor, which current is present?","choices":["Only conduction current","Both, in equal amounts","Neither current","Only displacement current"],"correctIndex":3,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=4"},{"question":"Why are the laws of electricity and magnetism still not perfectly symmetrical?","choices":["Displacement current is always zero","No magnetic monopoles are known","Electric fields never change in time","EM waves need a material medium"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=4"},{"question":"Which of these radiates electromagnetic waves?","choices":["A stationary charge","An accelerated charge","A charge in uniform motion","A steady current"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"},{"question":"A charge oscillates with frequency ν. What is the frequency of the EM wave it produces?","choices":["2ν","ν/2","Zero","ν"],"correctIndex":3,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"},{"question":"Why couldn't an ac circuit oscillating at yellow-light frequency test Maxwell's prediction?","choices":["Circuits can't reach such frequencies","Light needs a material medium","Accelerated charges do not radiate","Yellow light has no magnetic field"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=5"},{"question":"Who first produced and detected EM waves in the laboratory, in 1887?","choices":["James Clerk Maxwell","Guglielmo Marconi","Heinrich Hertz","Jagdish Chandra Bose"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"},{"question":"Jagdish Chandra Bose produced EM waves of which wavelength range?","choices":["700 nm to 400 nm","A few metres","10 nm to 10⁻⁴ nm","25 mm to 5 mm"],"correctIndex":3,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=6"},{"question":"Whose experiment marks the beginning of communication using EM waves?","choices":["Guglielmo Marconi","Heinrich Hertz","Jagdish Chandra Bose","James Clerk Maxwell"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=6"},{"question":"In an EM wave, how are E and B oriented?","choices":["Parallel to each other","Perpendicular to each other and to travel","Both along the direction of travel","E along travel, B perpendicular to it"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"},{"question":"Which expression gives the speed of EM waves in vacuum?","choices":["c = √(μ₀ε₀)","c = 1/(μ₀ε₀)","c = 1/√(μ₀ε₀)","c = √(μ₀/ε₀)"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"},{"question":"How are the field amplitudes E₀ and B₀ of an EM wave related?","choices":["B₀ = E₀·c","B₀ = E₀/c","B₀ = c/E₀","B₀ = E₀"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=12"},{"question":"How do EM waves differ from the other waves studied before?","choices":["No material medium vibrates","They cannot carry energy","Their speed depends on wavelength","They travel only through glass"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=7"},{"question":"The well-known constant speed of EM waves in vacuum is used to define a standard of what?","choices":["Mass","Charge","Temperature","Length"],"correctIndex":3,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=7"},{"question":"The FM radio band extends over which range?","choices":["530 kHz to 1710 kHz","54 MHz to 890 MHz","88 MHz to 108 MHz","500 kHz to 1000 MHz"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=9"},{"question":"A microwave oven's frequency is chosen to match the resonant frequency of which molecules?","choices":["Water","Carbon dioxide","Ammonia","Ozone"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=9"},{"question":"Which waves are sometimes called heat waves?","choices":["Microwaves","Infrared waves","Ultraviolet rays","Gamma rays"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"},{"question":"Visible light spans roughly which wavelength range?","choices":["400 nm to 0.6 nm","25 mm to 5 mm","10 nm to 10⁻⁴ nm","700 nm to 400 nm"],"correctIndex":3,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"},{"question":"Why can't you get sunburnt through a glass window?","choices":["Glass absorbs infrared","Glass blocks only X-rays","Ordinary glass absorbs UV","Glass reflects visible light"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=10"},{"question":"A common way to generate X-rays is to:","choices":["Hit a metal target with fast electrons","Heat a body until it glows","Use a klystron or magnetron","Run current in conducting wires"],"correctIndex":0,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=11"},{"question":"Gamma rays are emitted by:","choices":["Hot bodies and molecules","Klystrons and Gunn diodes","Radioactive nuclei","Welding arcs"],"correctIndex":2,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=11"},{"question":"What is the basic difference between types of EM waves?","choices":["Speed in vacuum","Wavelength or frequency","Angle between E and B","Need for a medium"],"correctIndex":1,"source":"https://ncert.nic.in/textbook/pdf/leph108.pdf#page=13"}],"subtitle":"NCERT Class 12 Physics · Chapter 8","more":{"label":"More NCERT Class 12 Physics quizzes","href":"ncert-class-12-physics.html"},"logo":"logo.png","credit":"Created by Quiz Quest. All rights reserved."}</script>
 <script>
 /*
+ * TV remote support, shared by the quiz pages and the site's list pages (issue #63).
+ * Built into each page by renderer/html_quiz.py and renderer/site_index.py, before the page's own script.
+ *
+ *   - Arrow keys (a TV remote's D-pad) move the focus to the nearest button or link in that
+ *     direction; OK / Enter then presses it (the browser does that part). Works on every device.
+ *     With nothing focused, the first arrow press focuses the first button or link on screen.
+ *     A target far off screen (e.g. the buttons below a long review list) scrolls the page
+ *     part of the way instead of jumping, so everything in between can still be read.
+ *   - ?tv=1 in the page address turns on TV mode: the <html> element gets class "tv" (10-foot
+ *     layout in the page's CSS), and links to other pages of the site keep ?tv=1.
+ *
+ * window.QuizRemote = { tv, move(direction) } for the page script and the automated tests.
+ */
+(function () {
+  "use strict";
+
+  const tv = (function () {
+    try { return new URLSearchParams(window.location.search).get("tv") === "1"; } catch (e) { return false; }
+  })();
+  if (tv) document.documentElement.classList.add("tv");
+
+  // Links within the site (relative, no scheme) carry ?tv=1 so TV mode survives moving between pages.
+  function keepTvInLinks(root) {
+    if (!tv) return;
+    (root || document).querySelectorAll("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href || href.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//")) return;
+      if (/[?&]tv=1(&|#|$)/.test(href)) return;
+      const hash = href.indexOf("#");
+      const path = hash < 0 ? href : href.slice(0, hash);
+      const frag = hash < 0 ? "" : href.slice(hash);
+      a.setAttribute("href", path + (path.includes("?") ? "&" : "?") + "tv=1" + frag);
+    });
+  }
+
+  const FOCUSABLE = "a[href], button, [tabindex]:not([tabindex='-1'])";
+
+  function visible(el) {
+    if (el.disabled || el.getClientRects().length === 0) return false;
+    const style = getComputedStyle(el);
+    return style.visibility !== "hidden" && style.display !== "none";
+  }
+
+  function targets() {
+    return Array.from(document.querySelectorAll(FOCUSABLE)).filter(visible);
+  }
+
+  const DIRS = {
+    ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+    Up: "up", Down: "down", Left: "left", Right: "right", // older browsers' key names
+  };
+
+  // Score a candidate: distance along the direction, plus a heavy penalty for being off to the side.
+  function score(from, to, dir) {
+    const fx = (from.left + from.right) / 2, fy = (from.top + from.bottom) / 2;
+    const tx = (to.left + to.right) / 2, ty = (to.top + to.bottom) / 2;
+    let ahead, gap, side;
+    if (dir === "down" || dir === "up") {
+      ahead = dir === "down" ? ty - fy : fy - ty;
+      gap = dir === "down" ? to.top - from.bottom : from.top - to.bottom;
+      side = Math.max(0, Math.abs(tx - fx) - (from.width + to.width) / 2);
+      side += Math.abs(tx - fx) * 0.1;
+    } else {
+      ahead = dir === "right" ? tx - fx : fx - tx;
+      gap = dir === "right" ? to.left - from.right : from.left - to.right;
+      side = Math.max(0, Math.abs(ty - fy) - (from.height + to.height) / 2);
+      side += Math.abs(ty - fy) * 0.1;
+    }
+    if (ahead <= 1) return null; // not in that direction
+    return Math.max(0, gap) + side * 3;
+  }
+
+  function focusOn(el) {
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  // Move the focus one step in `dir` ("up", "down", "left", "right"). Returns true if it did something.
+  function move(dir) {
+    const all = targets();
+    if (!all.length) return false;
+    const current = document.activeElement;
+    if (!current || !all.includes(current)) {
+      // Nothing focused yet: start at the first button or link that is on screen.
+      const onScreen = all.find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      });
+      focusOn(onScreen || all[0]);
+      return true;
+    }
+    const from = current.getBoundingClientRect();
+    let best = null, bestScore = Infinity;
+    all.forEach((el) => {
+      if (el === current) return;
+      const s = score(from, el.getBoundingClientRect(), dir);
+      if (s !== null && s < bestScore) { best = el; bestScore = s; }
+    });
+    const h = window.innerHeight;
+    if (best && (dir === "up" || dir === "down")) {
+      const r = best.getBoundingClientRect();
+      const far = dir === "down" ? r.top > h * 1.5 : r.bottom < -h * 0.5;
+      if (far) { window.scrollBy(0, (dir === "down" ? 1 : -1) * h * 0.6); return true; }
+    }
+    if (best) { focusOn(best); return true; }
+    return false;
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const dir = DIRS[e.key];
+    if (!dir) return;
+    if (move(dir)) e.preventDefault();
+  });
+
+  keepTvInLinks();
+  // List pages in TV mode: start on the first quiz card, so the remote has somewhere to begin.
+  // (The quiz page focuses its own Play button.)
+  if (tv) {
+    const first = document.querySelector("a.card");
+    if (first) first.focus({ preventScroll: true });
+  }
+  window.QuizRemote = { tv, move, keepTvInLinks };
+})();
+
+</script>
+<script>
+/*
  * Interactive quiz page (built into one HTML file by renderer/html_quiz.py).
  *
  * Flow: start -> one question at a time -> score -> optional review.
  *   - Each question has a countdown (data.countdownSeconds, 10 s on the site); running out counts
  *     as wrong. ?countdown=N in the page address overrides it for that visit (3 to 60 s).
  *   - Answer choices are shuffled on every attempt; questions keep their written order.
- *   - Keys: 1-4 or A-D answer, Enter / Space goes on, M mutes.
+ *   - Keys: 1-4 or A-D answer, Enter / Space goes on, M mutes. Arrow keys / a TV remote's D-pad
+ *     move between the buttons and OK presses one (remote.js, which also handles ?tv=1).
+ *   - Watch mode (the Watch button, or ?watch=1 to start straight away): hands-free, like the
+ *     videos. Each countdown runs out, the answer is shown for WATCH_REVEAL seconds, then the next
+ *     question comes up by itself. Nothing is scored.
  * The countdown only advances while the page is visible, so switching tabs pauses it.
  *
  * window.QuizPage exposes the state for the automated tests.
@@ -393,6 +578,11 @@ a:hover { color: var(--text); }
     const n = Number(raw);
     return n >= COUNTDOWN_MIN && n <= COUNTDOWN_MAX ? n : 0;
   }
+  const WATCH_REVEAL = 4; // seconds the answer stays up in watch mode before moving on
+  const TV = !!(window.QuizRemote && window.QuizRemote.tv);
+  const WATCH_ON_LOAD = (function () {
+    try { return new URLSearchParams(window.location.search).get("watch") === "1"; } catch (e) { return false; }
+  })();
   const RING = 2 * Math.PI * 52; // matches r="52" in the timer's SVG
   const LETTERS = "ABCD";
   const MUTE_KEY = "quiz-games:muted";
@@ -430,6 +620,7 @@ a:hover { color: var(--text); }
     $("more-link").textContent = data.more.label;
     $("more-link").href = data.more.href;
     $("more-link").hidden = false;
+    if (window.QuizRemote) window.QuizRemote.keepTvInLinks($("end"));
   }
   if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
@@ -440,8 +631,9 @@ a:hover { color: var(--text); }
 
   // ----- state ---------------------------------------------------------------------
 
-  let state = null; // { index, order: [[shown->original]], answers: [original index | -1 timeout] }
+  let state = null; // { index, order: [[shown->original]], answers: [original index | -1 timeout], watch }
   let elapsed = 0;  // seconds spent on the current question
+  let held = 0;     // watch mode: seconds the current answer has been shown
   let lastFrame = null;
   let rafId = null;
   let answered = false;
@@ -519,10 +711,10 @@ a:hover { color: var(--text); }
 
   // ----- quiz flow -----------------------------------------------------------------------
 
-  function startQuiz() {
+  function startQuiz(watch) {
     const ctx = ensureAudio();
     if (ctx && ctx.state === "suspended") ctx.resume();
-    state = { index: 0, order: questions.map((q) => shuffled(q.choices.length)), answers: [] };
+    state = { index: 0, order: questions.map((q) => shuffled(q.choices.length)), answers: [], watch: !!watch };
     show("question");
     showQuestion();
   }
@@ -554,6 +746,7 @@ a:hover { color: var(--text); }
       text.textContent = q.choices[original];
       btn.append(letter, text);
       btn.addEventListener("click", () => answer(original));
+      btn.disabled = state.watch; // watching: nobody answers
       el.choices.append(btn);
     });
 
@@ -571,16 +764,24 @@ a:hover { color: var(--text); }
 
   function updateScoreNow() {
     el.scoreNow.innerHTML = "";
+    if (state.watch) { el.scoreNow.textContent = "Watching"; return; }
     const b = document.createElement("b");
     b.textContent = String(score());
     el.scoreNow.append("Score ", b);
   }
 
   function frame(now) {
-    if (answered) return;
     // A long gap means the tab was hidden; don't count that time against the player.
     const dt = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, 0.25);
     lastFrame = now;
+    if (answered) {
+      // Only watch mode keeps the clock going after the reveal: on to the next question.
+      if (!state.watch) return;
+      held += dt;
+      if (held >= WATCH_REVEAL) { next(); return; }
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
     elapsed += dt;
     const second = Math.floor(elapsed);
     if (second > lastTick && elapsed < COUNTDOWN) { lastTick = second; play("tick"); }
@@ -598,11 +799,12 @@ a:hover { color: var(--text); }
 
   function answer(original) {
     if (answered) return;
+    if (state.watch && original !== -1) return; // watching: only the countdown reveals the answer
     answered = true;
     cancelAnimationFrame(rafId);
     const i = state.index;
     const q = questions[i];
-    state.answers[i] = original;
+    if (!state.watch) state.answers[i] = original;
     const right = original === q.correctIndex;
 
     el.choices.querySelectorAll(".choice").forEach((btn) => {
@@ -612,19 +814,26 @@ a:hover { color: var(--text); }
       btn.classList.toggle("wrong", idx === original && !right);
       btn.classList.toggle("dim", idx !== q.correctIndex && idx !== original);
     });
-    el.verdict.textContent = right ? "Correct!" : original === -1 ? "Time's up!" : "Not quite";
-    el.verdict.className = right ? "good" : "bad";
-    if (q.source) { el.source.href = q.source; el.source.hidden = false; }
+    if (state.watch) {
+      el.verdict.textContent = `Answer: ${LETTERS[state.order[i].indexOf(q.correctIndex)]}`;
+      el.verdict.className = "good";
+    } else {
+      el.verdict.textContent = right ? "Correct!" : original === -1 ? "Time's up!" : "Not quite";
+      el.verdict.className = right ? "good" : "bad";
+    }
+    // A TV can't usefully open a web page from here, so TV mode leaves the link out.
+    if (q.source && !TV) { el.source.href = q.source; el.source.hidden = false; }
     else { el.source.hidden = true; }
     // No web link: say where the answer can be checked, as plain text.
-    el.citation.textContent = q.source || !q.citation ? "" : `Source: ${q.citation}`;
+    el.citation.textContent = (q.source && !TV) || !q.citation ? "" : `Source: ${q.citation}`;
     el.citation.hidden = !el.citation.textContent;
     el.next.textContent = i + 1 < total ? "Next question" : "See your score";
     el.after.hidden = false;
     updateScoreNow();
-    play(right ? "correct" : "wrong");
+    play(state.watch || right ? "correct" : "wrong");
     el.next.focus({ preventScroll: true });
     el.after.scrollIntoView({ block: "nearest" });
+    if (state.watch) { held = 0; rafId = requestAnimationFrame(frame); }
   }
 
   function next() {
@@ -638,6 +847,20 @@ a:hover { color: var(--text); }
   }
 
   function showEnd() {
+    cancelAnimationFrame(rafId);
+    const watched = state.watch;
+    document.querySelector("#end .eyebrow").textContent = watched ? "Quiz complete" : "Your score";
+    $("final-score").hidden = watched;
+    $("final-percent").hidden = watched;
+    $("review-btn").hidden = watched;
+    $("watch-again-btn").hidden = !watched;
+    $("again-btn").textContent = watched ? "Play it yourself" : "Try again";
+    if (watched) {
+      $("final-message").textContent = `That was all ${total} ${total === 1 ? "question" : "questions"}. Play it yourself to get a score!`;
+      show("end");
+      $("again-btn").focus({ preventScroll: true });
+      return;
+    }
     const s = score();
     const pct = Math.round((100 * s) / total);
     const big = $("final-score");
@@ -680,7 +903,7 @@ a:hover { color: var(--text); }
         ul.append(c);
       });
       li.append(h, ul);
-      if (q.source) {
+      if (q.source && !TV) {
         const a = document.createElement("a");
         a.className = "r-note";
         a.href = q.source;
@@ -701,10 +924,12 @@ a:hover { color: var(--text); }
 
   // ----- controls -------------------------------------------------------------------------
 
-  $("start-btn").addEventListener("click", startQuiz);
+  $("start-btn").addEventListener("click", () => startQuiz(false));
+  $("watch-btn").addEventListener("click", () => startQuiz(true));
+  $("watch-again-btn").addEventListener("click", () => startQuiz(true));
   el.next.addEventListener("click", next);
-  $("again-btn").addEventListener("click", startQuiz);
-  $("review-again-btn").addEventListener("click", startQuiz);
+  $("again-btn").addEventListener("click", () => startQuiz(false));
+  $("review-again-btn").addEventListener("click", () => startQuiz(false));
   $("review-btn").addEventListener("click", showReview);
   $("review-back-btn").addEventListener("click", () => show("end"));
   el.mute.addEventListener("click", () => { ensureAudio(); setMuted(!muted); });
@@ -716,15 +941,29 @@ a:hover { color: var(--text); }
     if (key === "m") { ensureAudio(); setMuted(!muted); return; }
     if ($("question").hidden || !state) return;
     if (!answered) {
+      if (state.watch) return;
       let shown = "1234".indexOf(key);
       if (shown < 0) shown = "abcd".indexOf(key);
       const order = state.order[state.index];
       if (shown >= 0 && shown < order.length) { e.preventDefault(); answer(order[shown]); }
-    } else if ((key === "enter" || key === " ") && document.activeElement !== el.source) {
+    } else if ((key === "enter" || key === " ") &&
+               (document.activeElement === el.next || !document.activeElement || document.activeElement === document.body)) {
+      // Enter goes on, unless the remote has moved to another button (then OK presses that one).
       e.preventDefault();
       next();
     }
   });
+
+  // Sound can only start after a click or key press; ?watch=1 starts before either, so the first one turns it on.
+  function wakeAudio() {
+    const ctx = ensureAudio();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  }
+  document.addEventListener("keydown", wakeAudio, { once: true });
+  document.addEventListener("pointerdown", wakeAudio, { once: true });
+
+  if (WATCH_ON_LOAD) startQuiz(true);
+  else if (TV) $("start-btn").focus({ preventScroll: true }); // the remote starts on Play
 
   window.QuizPage = {
     get state() { return state; },

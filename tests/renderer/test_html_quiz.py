@@ -357,3 +357,147 @@ def test_fits_phone_and_desktop_without_sideways_scrolling(quiz_page, size):
     mute = page.locator("#mute-btn").bounding_box()
     score = page.locator("#score-now").bounding_box()
     assert mute["y"] + mute["height"] <= score["y"] or mute["x"] >= score["x"] + score["width"]
+
+
+# ----- TV remote, TV mode and watch mode (issue #63) -----------------------------------------
+
+WATCH_REVEAL_MS = 4_000  # page.js WATCH_REVEAL
+
+
+def focused_id(page):
+    return page.evaluate("document.activeElement && (document.activeElement.id || document.activeElement.dataset.index)")
+
+
+def test_remote_arrows_pick_an_answer_and_ok_goes_on(quiz_page):
+    page = quiz_page()
+    page.click("#start-btn")
+    order = page.evaluate("QuizPage.state.order[0]")  # shown position -> original index
+    page.keyboard.press("Enter")  # nothing focused yet: a stray OK must not answer
+    assert page.is_hidden("#after")
+    page.keyboard.press("ArrowRight")  # first press: focus lands on choice A
+    assert focused_id(page) == str(order[0])
+    page.keyboard.press("ArrowRight")  # A -> B (2 x 2 grid)
+    assert focused_id(page) == str(order[1])
+    page.keyboard.press("ArrowDown")   # B -> D
+    assert focused_id(page) == str(order[3])
+    page.keyboard.press("ArrowLeft")   # D -> C
+    assert focused_id(page) == str(order[2])
+    page.keyboard.press("Enter")       # OK answers with the focused choice
+    assert page.evaluate("QuizPage.state.answers[0]") == order[2]
+    assert focused_id(page) == "next-btn"
+    page.keyboard.press("Enter")
+    assert page.evaluate("QuizPage.state.index") == 1
+
+
+def test_ok_presses_the_button_the_remote_is_on(quiz_page):
+    # After an answer, Enter normally goes on; if the remote has moved to the sound button,
+    # OK must press that instead of skipping the question.
+    page = quiz_page()
+    page.click("#start-btn")
+    page.keyboard.press("a")
+    page.focus("#mute-btn")
+    page.keyboard.press("Enter")
+    assert page.evaluate("QuizPage.muted") is True
+    assert page.evaluate("QuizPage.state.index") == 0
+
+
+def test_start_screen_remote_moves_between_play_and_watch(quiz_page):
+    page = quiz_page()
+    page.keyboard.press("ArrowDown")
+    assert focused_id(page) == "start-btn"
+    page.keyboard.press("ArrowRight")
+    assert focused_id(page) == "watch-btn"
+    page.keyboard.press("ArrowLeft")
+    assert focused_id(page) == "start-btn"
+
+
+def test_tv_mode_from_the_address(quiz_page):
+    page = quiz_page(1920, 1080, query="?tv=1")
+    assert page.evaluate("document.documentElement.classList.contains('tv')")
+    assert focused_id(page) == "start-btn"  # the remote starts on Play
+    page.keyboard.press("Enter")
+    assert page.is_visible("#question")
+    # 10-foot text: much bigger than the same screen without ?tv=1.
+    tv_size = page.evaluate("parseFloat(getComputedStyle(document.querySelector('#q-text')).fontSize)")
+    plain = quiz_page(1920, 1080)
+    plain.click("#start-btn")
+    plain_size = plain.evaluate("parseFloat(getComputedStyle(document.querySelector('#q-text')).fontSize)")
+    assert tv_size > plain_size * 1.2
+    # A TV can't open the source page usefully, so the link is left out.
+    page.keyboard.press("a")
+    assert page.is_hidden("#source")
+    assert page.errors == []
+
+
+@pytest.mark.parametrize("size", [(1920, 1080), (960, 540)])
+def test_tv_question_fits_the_screen_without_scrolling(quiz_page, size):
+    page = quiz_page(*size, query="?tv=1")
+    page.keyboard.press("Enter")
+    page.keyboard.press("a")  # with the answer and Next button showing
+    assert page.evaluate("document.documentElement.scrollHeight <= innerHeight + 1")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    mute = page.locator("#mute-btn").bounding_box()
+    score = page.locator("#score-now").bounding_box()
+    assert mute["y"] + mute["height"] <= score["y"] or mute["x"] >= score["x"] + score["width"]
+
+
+def test_tv_mode_is_kept_on_links_to_other_pages(tmp_path, browser):
+    # A quiz in a group: its score screen links to the group page.
+    quiz = json.loads(SAMPLE_QUIZ.read_text(encoding="utf-8"))
+    quiz["subtitle"] = "NCERT Physics · Chapter 1"
+    path = tmp_path / "q.json"
+    path.write_text(json.dumps(quiz), encoding="utf-8")
+    out = write_page(path, tmp_path / "site", None)
+    page = browser.new_page()
+    page.goto(out.as_uri() + "?tv=1")
+    assert page.get_attribute("#more-link", "href") == "ncert-physics.html?tv=1"
+    page.goto(out.as_uri())
+    assert page.get_attribute("#more-link", "href") == "ncert-physics.html"
+    page.close()
+
+
+def test_watch_mode_reveals_and_moves_on_by_itself(quiz_page):
+    page = quiz_page()
+    page.click("#watch-btn")
+    assert page.is_visible("#question")
+    assert page.inner_text("#score-now").upper() == "WATCHING"
+    assert page.is_disabled(".choice")
+    page.keyboard.press("1")  # nobody answers while watching
+    assert page.is_hidden("#after")
+    page.clock.run_for(COUNTDOWN_MS + 500)
+    right = correct_index(page, 0)
+    shown = page.evaluate("QuizPage.state.order[0]").index(right)
+    assert page.inner_text("#verdict") == f"Answer: {'ABCD'[shown]}"
+    assert "correct" in page.get_attribute(f".choice[data-index='{right}']", "class")
+    assert page.evaluate("QuizPage.state.index") == 0
+    page.clock.run_for(WATCH_REVEAL_MS)
+    assert page.evaluate("QuizPage.state.index") == 1, "moved on by itself"
+    assert page.is_hidden("#after")
+    assert page.evaluate("QuizPage.state.answers.length") == 0
+    assert page.errors == []
+
+
+def test_watch_mode_ok_skips_ahead_and_ends_without_a_score(quiz_page):
+    page = quiz_page()
+    page.click("#watch-btn")
+    for i in range(10):
+        page.clock.run_for(COUNTDOWN_MS + 200)
+        assert page.is_visible("#after")
+        page.keyboard.press("Enter")  # don't wait for the reveal to time out
+    assert page.is_visible("#end")
+    assert page.inner_text("#end .eyebrow").upper() == "QUIZ COMPLETE"
+    assert page.is_hidden("#final-score")
+    assert page.is_hidden("#review-btn")
+    assert page.is_visible("#watch-again-btn")
+    page.click("#again-btn")  # "Play it yourself"
+    assert page.is_visible("#question")
+    assert page.evaluate("QuizPage.state.watch") is False
+    assert page.is_enabled(".choice")
+    assert page.errors == []
+
+
+def test_watch_mode_straight_from_the_address(quiz_page):
+    page = quiz_page(query="?watch=1&tv=1")
+    assert page.is_visible("#question")
+    assert page.evaluate("QuizPage.state.watch") is True
+    assert page.evaluate("document.documentElement.classList.contains('tv')")

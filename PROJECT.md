@@ -60,7 +60,8 @@ All Python runs in the project virtual environment `.venv` (git-ignored). Claude
 - Web page:  `.\.venv\Scripts\python.exe renderer\html_quiz.py <ID>... | --all [--out <folder>] [--no-logo]`
              (also refreshes the site home page `index.html` and one page per subtitle group, e.g. `ncert-class-12-chemistry.html`;
              `renderer\site_index.py` does only that)
-             → `library/site/<ID>.html` (+ shared `logo.png`): one self-contained interactive page. The site folder (`QUIZ_SITE`)
+             → `library/site/<ID>.html` (+ shared `logo.png`): one self-contained interactive page. TV remote (arrows + OK) works on
+             every page; `?tv=1` gives the 10-foot TV layout, `?watch=1` hands-free watch mode (`renderer/html/remote.js`, issue #63). The site folder (`QUIZ_SITE`)
              is committed and published to GitHub Pages by `.github/workflows/pages.yml` (repo variable `PAGES_DIR`).
 
 - Publish:   `.\.venv\Scripts\python.exe publisher\upload.py upload --playlist "<title or id>" <ID>... [--dry-run]`
