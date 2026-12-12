@@ -26,7 +26,10 @@
     <p id="start-subtitle" hidden></p>
     <div class="rule"></div>
     <p id="start-info" class="muted"></p>
-    <button id="start-btn" class="btn primary" type="button">Start quiz</button>
+    <div class="start-buttons">
+      <button id="start-btn" class="btn primary" type="button">Play quiz</button>
+      <button id="watch-btn" class="btn" type="button" title="Hands-free: answers are shown and it moves on by itself">Watch</button>
+    </div>
     <p id="start-attribution" hidden></p>
   </section>
 
@@ -65,6 +68,7 @@
     <div class="end-buttons">
       <button id="again-btn" class="btn primary" type="button">Try again</button>
       <button id="review-btn" class="btn" type="button">Review answers</button>
+      <button id="watch-again-btn" class="btn" type="button" hidden>Watch again</button>
     </div>
     <a id="more-link" class="more-link" hidden></a>
   </section>
@@ -94,6 +98,9 @@
 <noscript><p class="noscript">This quiz needs JavaScript turned on.</p></noscript>
 
 <script type="application/json" id="quiz-data">{{QUIZ_JSON}}</script>
+<script>
+{{REMOTE_JS}}
+</script>
 <script>
 {{JS}}
 </script>

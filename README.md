@@ -236,6 +236,7 @@ hand; always create quizzes with `new_quiz.py`.
   every question still fits on screen.
 - **Logo size and position:** `--logo-size` and `--logo-margin` in `renderer/web/style.css`.
 - **Countdown length:** for videos, per quiz in `quiz.json` (`settings.countdownSeconds`, 3–60, default 10). Web pages give 10 s to every quiz (`WEB_COUNTDOWN` in `renderer/html_quiz.py`); add `?countdown=N` (3–60) to a page's address to change it for that visit, e.g. `AAA-0031.html?countdown=20`.
+- **On a TV:** add `?tv=1` to the address for the big-screen layout (e.g. the site's home page `…/?tv=1`); a TV remote's arrows and OK work on every page. **Watch** on a quiz's start screen (or `?watch=1`) plays it hands-free like the videos.
 
 ---
 

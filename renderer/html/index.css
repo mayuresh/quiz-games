@@ -66,7 +66,7 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 68px); font-weight: 900; line-height
   text-decoration: none;
 }
 .card:hover { background: var(--tile-hover); border-color: var(--accent); }
-.card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-color: var(--accent); background: var(--tile-hover); }
 .card-detail { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .card-title { font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; line-height: 1.2; }
 .card-meta { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -83,3 +83,28 @@ h1 { margin: 0; font-size: clamp(36px, 7vw, 68px); font-weight: 900; line-height
 .empty { text-align: center; margin-top: 40px; }
 
 footer { padding: 8px 16px 24px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); opacity: 0.8; }
+
+/* ---------- TV mode (?tv=1, see remote.js): sized to the screen's height for a 10-foot view ---------- */
+
+.tv body { cursor: none; }
+.tv main { max-width: none; padding: 5vh 6vw 3vh; }
+.tv .logo { width: 16vh; margin-bottom: 2vh; }
+.tv .eyebrow { font-size: 2.6vh; margin-bottom: 1.4vh; }
+.tv h1 { font-size: 8vh; }
+.tv .hero p { font-size: 3vh; margin-top: 1.6vh; }
+.tv .rule { width: 12vh; height: 0.9vh; margin-top: 3vh; }
+.tv .group { margin-top: 5vh; }
+.tv .group-head { padding-bottom: 1.2vh; margin-bottom: 2.4vh; border-bottom-width: 0.3vh; }
+.tv .group h2 { font-size: 4.4vh; }
+.tv .group-count { font-size: 2.2vh; }
+.tv .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4vh 1.6vw; }
+.tv .card { gap: 1vh; padding: 2.4vh 1.6vw; border-width: 0.4vh; border-radius: 2.2vh; }
+.tv .card:focus-visible { outline: 0.6vh solid #fff; outline-offset: 0.5vh; transform: scale(1.03); }
+.tv .card-detail { font-size: 2vh; }
+.tv .card-title { font-size: 3.2vh; }
+.tv .card.collection .card-title { font-size: 3.8vh; }
+.tv .card-meta { font-size: 2.2vh; padding-top: 1vh; }
+.tv .nav { margin-bottom: 1vh; }
+.tv .nav a { font-size: 2.6vh; }
+.tv .nav a:focus-visible { outline: 0.5vh solid #fff; outline-offset: 0.5vh; }
+.tv footer { font-size: 1.8vh; padding: 1vh 6vw 3vh; }
