@@ -5,7 +5,11 @@
  *   - Each question has a countdown (data.countdownSeconds, 10 s on the site); running out counts
  *     as wrong. ?countdown=N in the page address overrides it for that visit (3 to 60 s).
  *   - Answer choices are shuffled on every attempt; questions keep their written order.
- *   - Keys: 1-4 or A-D answer, Enter / Space goes on, M mutes.
+ *   - Keys: 1-4 or A-D answer, Enter / Space goes on, M mutes. Arrow keys / a TV remote's D-pad
+ *     move between the buttons and OK presses one (remote.js, which also handles ?tv=1).
+ *   - Watch mode (the Watch button, or ?watch=1 to start straight away): hands-free, like the
+ *     videos. Each countdown runs out, the answer is shown for WATCH_REVEAL seconds, then the next
+ *     question comes up by itself. Nothing is scored.
  * The countdown only advances while the page is visible, so switching tabs pauses it.
  *
  * window.QuizPage exposes the state for the automated tests.
@@ -28,6 +32,11 @@
     const n = Number(raw);
     return n >= COUNTDOWN_MIN && n <= COUNTDOWN_MAX ? n : 0;
   }
+  const WATCH_REVEAL = 4; // seconds the answer stays up in watch mode before moving on
+  const TV = !!(window.QuizRemote && window.QuizRemote.tv);
+  const WATCH_ON_LOAD = (function () {
+    try { return new URLSearchParams(window.location.search).get("watch") === "1"; } catch (e) { return false; }
+  })();
   const RING = 2 * Math.PI * 52; // matches r="52" in the timer's SVG
   const LETTERS = "ABCD";
   const MUTE_KEY = "quiz-games:muted";
@@ -65,6 +74,7 @@
     $("more-link").textContent = data.more.label;
     $("more-link").href = data.more.href;
     $("more-link").hidden = false;
+    if (window.QuizRemote) window.QuizRemote.keepTvInLinks($("end"));
   }
   if (data.credit) { $("credit").textContent = data.credit; $("credit").hidden = false; }
   $("start-title").textContent = data.title;
@@ -75,8 +85,9 @@
 
   // ----- state ---------------------------------------------------------------------
 
-  let state = null; // { index, order: [[shown->original]], answers: [original index | -1 timeout] }
+  let state = null; // { index, order: [[shown->original]], answers: [original index | -1 timeout], watch }
   let elapsed = 0;  // seconds spent on the current question
+  let held = 0;     // watch mode: seconds the current answer has been shown
   let lastFrame = null;
   let rafId = null;
   let answered = false;
@@ -154,10 +165,10 @@
 
   // ----- quiz flow -----------------------------------------------------------------------
 
-  function startQuiz() {
+  function startQuiz(watch) {
     const ctx = ensureAudio();
     if (ctx && ctx.state === "suspended") ctx.resume();
-    state = { index: 0, order: questions.map((q) => shuffled(q.choices.length)), answers: [] };
+    state = { index: 0, order: questions.map((q) => shuffled(q.choices.length)), answers: [], watch: !!watch };
     show("question");
     showQuestion();
   }
@@ -189,6 +200,7 @@
       text.textContent = q.choices[original];
       btn.append(letter, text);
       btn.addEventListener("click", () => answer(original));
+      btn.disabled = state.watch; // watching: nobody answers
       el.choices.append(btn);
     });
 
@@ -206,16 +218,24 @@
 
   function updateScoreNow() {
     el.scoreNow.innerHTML = "";
+    if (state.watch) { el.scoreNow.textContent = "Watching"; return; }
     const b = document.createElement("b");
     b.textContent = String(score());
     el.scoreNow.append("Score ", b);
   }
 
   function frame(now) {
-    if (answered) return;
     // A long gap means the tab was hidden; don't count that time against the player.
     const dt = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, 0.25);
     lastFrame = now;
+    if (answered) {
+      // Only watch mode keeps the clock going after the reveal: on to the next question.
+      if (!state.watch) return;
+      held += dt;
+      if (held >= WATCH_REVEAL) { next(); return; }
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
     elapsed += dt;
     const second = Math.floor(elapsed);
     if (second > lastTick && elapsed < COUNTDOWN) { lastTick = second; play("tick"); }
@@ -233,11 +253,12 @@
 
   function answer(original) {
     if (answered) return;
+    if (state.watch && original !== -1) return; // watching: only the countdown reveals the answer
     answered = true;
     cancelAnimationFrame(rafId);
     const i = state.index;
     const q = questions[i];
-    state.answers[i] = original;
+    if (!state.watch) state.answers[i] = original;
     const right = original === q.correctIndex;
 
     el.choices.querySelectorAll(".choice").forEach((btn) => {
@@ -247,19 +268,26 @@
       btn.classList.toggle("wrong", idx === original && !right);
       btn.classList.toggle("dim", idx !== q.correctIndex && idx !== original);
     });
-    el.verdict.textContent = right ? "Correct!" : original === -1 ? "Time's up!" : "Not quite";
-    el.verdict.className = right ? "good" : "bad";
-    if (q.source) { el.source.href = q.source; el.source.hidden = false; }
+    if (state.watch) {
+      el.verdict.textContent = `Answer: ${LETTERS[state.order[i].indexOf(q.correctIndex)]}`;
+      el.verdict.className = "good";
+    } else {
+      el.verdict.textContent = right ? "Correct!" : original === -1 ? "Time's up!" : "Not quite";
+      el.verdict.className = right ? "good" : "bad";
+    }
+    // A TV can't usefully open a web page from here, so TV mode leaves the link out.
+    if (q.source && !TV) { el.source.href = q.source; el.source.hidden = false; }
     else { el.source.hidden = true; }
     // No web link: say where the answer can be checked, as plain text.
-    el.citation.textContent = q.source || !q.citation ? "" : `Source: ${q.citation}`;
+    el.citation.textContent = (q.source && !TV) || !q.citation ? "" : `Source: ${q.citation}`;
     el.citation.hidden = !el.citation.textContent;
     el.next.textContent = i + 1 < total ? "Next question" : "See your score";
     el.after.hidden = false;
     updateScoreNow();
-    play(right ? "correct" : "wrong");
+    play(state.watch || right ? "correct" : "wrong");
     el.next.focus({ preventScroll: true });
     el.after.scrollIntoView({ block: "nearest" });
+    if (state.watch) { held = 0; rafId = requestAnimationFrame(frame); }
   }
 
   function next() {
@@ -273,6 +301,20 @@
   }
 
   function showEnd() {
+    cancelAnimationFrame(rafId);
+    const watched = state.watch;
+    document.querySelector("#end .eyebrow").textContent = watched ? "Quiz complete" : "Your score";
+    $("final-score").hidden = watched;
+    $("final-percent").hidden = watched;
+    $("review-btn").hidden = watched;
+    $("watch-again-btn").hidden = !watched;
+    $("again-btn").textContent = watched ? "Play it yourself" : "Try again";
+    if (watched) {
+      $("final-message").textContent = `That was all ${total} ${total === 1 ? "question" : "questions"}. Play it yourself to get a score!`;
+      show("end");
+      $("again-btn").focus({ preventScroll: true });
+      return;
+    }
     const s = score();
     const pct = Math.round((100 * s) / total);
     const big = $("final-score");
@@ -315,7 +357,7 @@
         ul.append(c);
       });
       li.append(h, ul);
-      if (q.source) {
+      if (q.source && !TV) {
         const a = document.createElement("a");
         a.className = "r-note";
         a.href = q.source;
@@ -336,10 +378,12 @@
 
   // ----- controls -------------------------------------------------------------------------
 
-  $("start-btn").addEventListener("click", startQuiz);
+  $("start-btn").addEventListener("click", () => startQuiz(false));
+  $("watch-btn").addEventListener("click", () => startQuiz(true));
+  $("watch-again-btn").addEventListener("click", () => startQuiz(true));
   el.next.addEventListener("click", next);
-  $("again-btn").addEventListener("click", startQuiz);
-  $("review-again-btn").addEventListener("click", startQuiz);
+  $("again-btn").addEventListener("click", () => startQuiz(false));
+  $("review-again-btn").addEventListener("click", () => startQuiz(false));
   $("review-btn").addEventListener("click", showReview);
   $("review-back-btn").addEventListener("click", () => show("end"));
   el.mute.addEventListener("click", () => { ensureAudio(); setMuted(!muted); });
@@ -351,15 +395,29 @@
     if (key === "m") { ensureAudio(); setMuted(!muted); return; }
     if ($("question").hidden || !state) return;
     if (!answered) {
+      if (state.watch) return;
       let shown = "1234".indexOf(key);
       if (shown < 0) shown = "abcd".indexOf(key);
       const order = state.order[state.index];
       if (shown >= 0 && shown < order.length) { e.preventDefault(); answer(order[shown]); }
-    } else if ((key === "enter" || key === " ") && document.activeElement !== el.source) {
+    } else if ((key === "enter" || key === " ") &&
+               (document.activeElement === el.next || !document.activeElement || document.activeElement === document.body)) {
+      // Enter goes on, unless the remote has moved to another button (then OK presses that one).
       e.preventDefault();
       next();
     }
   });
+
+  // Sound can only start after a click or key press; ?watch=1 starts before either, so the first one turns it on.
+  function wakeAudio() {
+    const ctx = ensureAudio();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+  }
+  document.addEventListener("keydown", wakeAudio, { once: true });
+  document.addEventListener("pointerdown", wakeAudio, { once: true });
+
+  if (WATCH_ON_LOAD) startQuiz(true);
+  else if (TV) $("start-btn").focus({ preventScroll: true }); // the remote starts on Play
 
   window.QuizPage = {
     get state() { return state; },

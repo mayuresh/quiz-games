@@ -61,6 +61,7 @@ h1, h2, #q-text { text-wrap: balance; }
 #start-subtitle { margin: 18px 0 0; font-size: clamp(18px, 3vw, 30px); font-weight: 700; opacity: 0.85; }
 .rule { width: 96px; height: 7px; border-radius: 4px; background: var(--accent); margin: 32px auto; }
 .muted { color: var(--muted); }
+.start-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 #start-info { margin: 0 0 32px; font-size: clamp(16px, 2.4vw, 22px); font-weight: 600; }
 #start-attribution { margin: 28px auto 0; max-width: 40em; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .citation { font-size: 15px; color: var(--muted); font-weight: 600; }
@@ -171,6 +172,8 @@ h1, h2, #q-text { text-wrap: balance; }
   font-size: 20px;
   font-weight: 800;
 }
+/* The remote's (or keyboard's) current choice: easy to spot from across the room. */
+.choice:not(:disabled):focus-visible { border-color: var(--accent); background: var(--tile-hover); }
 .choice.correct { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .choice.correct .letter { background: var(--on-accent); color: var(--accent); }
 .choice.wrong { background: rgba(255, 107, 74, 0.16); border-color: var(--urgent); }
@@ -257,6 +260,52 @@ a:hover { color: var(--text); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .noscript { text-align: center; padding: 40px; color: var(--urgent); }
+
+/* ---------- TV mode (?tv=1, see remote.js): sized to the screen's height for a 10-foot view ---------- */
+/* Margins of about 5% leave room for TVs that crop the picture's edges (overscan). */
+
+.tv body { cursor: none; }
+.tv #app { max-width: none; padding: 5vh 6vw 2vh; min-height: 94vh; }
+.tv #credit { padding: 0 6vw 2vh; font-size: 1.8vh; }
+.tv .card { padding: 2vh 0; }
+.tv .card-logo { width: 22vh; margin-bottom: 3vh; }
+.tv .eyebrow { font-size: 3vh; margin-bottom: 2vh; }
+.tv #start-title { font-size: 10vh; }
+.tv #start-subtitle { font-size: 4.2vh; margin-top: 2vh; }
+.tv .rule { width: 12vh; height: 0.9vh; margin: 4vh auto; }
+.tv #start-info { font-size: 3.4vh; margin-bottom: 4vh; }
+.tv #start-attribution { font-size: 2.1vh; margin-top: 3vh; }
+.tv .start-buttons, .tv .end-buttons { gap: 2.4vw; }
+.tv .btn { font-size: 3.4vh; padding: 1.8vh 3.6vw; border-width: 0.45vh; }
+.tv .btn:focus-visible, .tv .choice:focus-visible, .tv #mute-btn:focus-visible, .tv a:focus-visible {
+  outline: 0.6vh solid #fff;
+  outline-offset: 0.6vh;
+}
+.tv .btn:focus-visible, .tv .choice:not(:disabled):focus-visible { transform: scale(1.03); }
+.tv .caps { font-size: 3vh; }
+.tv .q-header { margin-bottom: 2vh; padding: 0 10vh; } /* clear of the sound button */
+.tv #timer { width: 13vh; }
+.tv #timer-num { font-size: 5.4vh; }
+.tv #q-image { max-height: 28vh; margin-bottom: 2vh; }
+.tv #q-text { font-size: 5.4vh; margin: 1vh 0 3.5vh; }
+.tv #choices { grid-template-columns: 1fr 1fr; gap: 2.4vh 2vw; }
+.tv .choice { min-height: 12vh; padding: 1.6vh 1.8vw; gap: 1.6vw; font-size: 3.8vh; border-width: 0.45vh; border-radius: 2.4vh; }
+.tv .letter { width: 6.4vh; height: 6.4vh; font-size: 3.2vh; }
+.tv #after { margin-top: 2.5vh; }
+.tv #verdict { font-size: 5vh; margin-bottom: 2vh; }
+.tv .citation { font-size: 2.4vh; }
+.tv #final-score { font-size: 20vh; }
+.tv #final-percent { font-size: 3.6vh; margin-top: 2vh; }
+.tv #final-message { font-size: 4.4vh; margin-top: 2.4vh; }
+.tv .more-link { font-size: 3vh; margin-top: 4vh; }
+.tv .review-head h2 { font-size: 5.5vh; }
+.tv #review-list { gap: 2.2vh; margin: 3vh 0 4vh; }
+.tv .r-item { padding: 2.4vh 2vw; border-radius: 2.2vh; }
+.tv .r-item h3 { font-size: 3.4vh; margin-bottom: 1.6vh; }
+.tv .r-tag { font-size: 2vh; }
+.tv .r-choices li { font-size: 2.8vh; padding: 1vh 1.2vw; }
+.tv .r-note { font-size: 2.2vh; }
+.tv #mute-btn { top: 4vh; right: 3vw; width: 7vh; height: 7vh; padding: 1.4vh; border-width: 0.3vh; }
 
 @media (prefers-reduced-motion: no-preference) {
   .screen { animation: fade-in 0.35s ease-out; }
