@@ -1,0 +1,142 @@
+{
+  "id": "AAA-0045",
+  "title": "Filmfare Best Film Winners of the 1970s",
+  "subtitle": "Filmfare Awards · Best Film, 1970–1979",
+  "allowedSources": [
+    "https://en.wikipedia.org/wiki/17th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/18th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/19th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/20th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/21st_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/22nd_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/23rd_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/24th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/25th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/26th_Filmfare_Awards"
+  ],
+  "settings": {
+    "countdownSeconds": 10
+  },
+  "questions": [
+    {
+      "question": "Which film won Best Film at the 1970 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Ittefaq",
+        "Jeene Ki Raah",
+        "Aashirwad",
+        "Aradhana"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/17th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1971 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Pehchaan",
+        "Johny Mera Naam",
+        "Khilona",
+        "Do Raaste"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/18th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1972 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Mera Naam Joker",
+        "Anand",
+        "Haathi Mere Saathi",
+        "Naya Zamana"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/19th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1973 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Be-Imaan",
+        "Seeta Aur Geeta",
+        "Pakeezah",
+        "Anubhav"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/20th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1974 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Koshish",
+        "Zanjeer",
+        "Anuraag",
+        "Bobby"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/21st_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1975 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Ankur",
+        "Kora Kagaz",
+        "Roti Kapda Aur Makaan",
+        "Rajnigandha"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/22nd_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1976 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Sanyasi",
+        "Deewaar",
+        "Amanush",
+        "Aandhi"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/23rd_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1977 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Tapasya",
+        "Chhoti Si Baat",
+        "Kabhi Kabhie",
+        "Mausam"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/24th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1978 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Swami",
+        "Gharaonda",
+        "Amar Akbar Anthony",
+        "Bhumika"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/25th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1979 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Ankhiyon Ke Jharokhon Se",
+        "Trishul",
+        "Main Tulsi Tere Aangan Ki",
+        "Shatranj Ke Khilari"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/26th_Filmfare_Awards"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "AAA-0044",
+  "title": "Filmfare Best Film Winners of the 1960s",
+  "subtitle": "Filmfare Awards · Best Film, 1960–1969",
+  "allowedSources": [
+    "https://en.wikipedia.org/wiki/7th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/8th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/9th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/10th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/11th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/12th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/13th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/14th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/15th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/16th_Filmfare_Awards"
+  ],
+  "settings": {
+    "countdownSeconds": 10
+  },
+  "questions": [
+    {
+      "question": "Which film won Best Film at the 1960 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Chhoti Bahen",
+        "Anari",
+        "Kaagaz Ke Phool",
+        "Sujata"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/7th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1961 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Mughal-e-Azam",
+        "Masoom",
+        "Parakh",
+        "Chaudhvin Ka Chand"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/8th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1962 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Gunga Jumna",
+        "Kanoon",
+        "Junglee",
+        "Jis Desh Men Ganga Behti Hai"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/9th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1963 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Professor",
+        "Bees Saal Baad",
+        "Sahib Bibi Aur Ghulam",
+        "Rakhi"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/10th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1964 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Dil Ek Mandir",
+        "Mere Mehboob",
+        "Bandini",
+        "Gumrah"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/11th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1965 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Sangam",
+        "Woh Kaun Thi?",
+        "Shehar Aur Sapna",
+        "Dosti"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/12th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1966 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Himalaya Ki God Mein",
+        "Haqeeqat",
+        "Jab Jab Phool Khile",
+        "Waqt"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/13th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1967 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Anupama",
+        "Mamta",
+        "Guide",
+        "Teesri Manzil"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/14th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1968 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Milan",
+        "Upkar",
+        "Mehrban",
+        "Ram Aur Shyam"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/15th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1969 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Ankhen",
+        "Neel Kamal",
+        "Padosan",
+        "Brahmachari"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/16th_Filmfare_Awards"
+    }
+  ]
+}
