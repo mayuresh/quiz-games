@@ -1,0 +1,142 @@
+{
+  "id": "AAA-0047",
+  "title": "Filmfare Best Film Winners of the 1990s",
+  "subtitle": "Filmfare Awards · Best Film, 1990–1999",
+  "allowedSources": [
+    "https://en.wikipedia.org/wiki/35th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/36th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/37th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/38th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/39th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/40th_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/41st_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/42nd_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/43rd_Filmfare_Awards",
+    "https://en.wikipedia.org/wiki/44th_Filmfare_Awards"
+  ],
+  "settings": {
+    "countdownSeconds": 10
+  },
+  "questions": [
+    {
+      "question": "Which film won Best Film at the 1990 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Ram Lakhan",
+        "Parinda",
+        "Chandni",
+        "Maine Pyar Kiya"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/35th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1991 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Pratibandh",
+        "Agneepath",
+        "Ghayal",
+        "Dil"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/36th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1992 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Lamhe",
+        "Dil Hai Ki Manta Nahin",
+        "Saudagar",
+        "Henna"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/37th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1993 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Jo Jeeta Wohi Sikandar",
+        "Deewana",
+        "Khuda Gawah",
+        "Beta"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/38th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1994 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Aankhen",
+        "Hum Hain Rahi Pyar Ke",
+        "Khalnayak",
+        "Baazigar"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/39th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1995 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Hum Aapke Hain Koun..!",
+        "1942: A Love Story",
+        "Andaz Apna Apna",
+        "Mohra"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/40th_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1996 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Akele Hum Akele Tum",
+        "Dilwale Dulhania Le Jayenge",
+        "Karan Arjun",
+        "Rangeela"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/41st_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1997 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Raja Hindustani",
+        "Maachis",
+        "Khamoshi: The Musical",
+        "Agni Sakshi"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/42nd_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1998 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Pardes",
+        "Gupt",
+        "Dil To Pagal Hai",
+        "Border"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/43rd_Filmfare_Awards"
+    },
+    {
+      "question": "Which film won Best Film at the 1999 Filmfare Awards?",
+      "image": null,
+      "choices": [
+        "Satya",
+        "Kuch Kuch Hota Hai",
+        "Pyaar To Hona Hi Tha",
+        "Pyaar Kiya To Darna Kya"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/44th_Filmfare_Awards"
+    }
+  ]
+}
