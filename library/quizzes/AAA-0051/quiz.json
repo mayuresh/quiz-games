@@ -1,0 +1,272 @@
+{
+  "id": "AAA-0051",
+  "title": "Who Directed Bollywood's Biggest Hits?",
+  "settings": {
+    "countdownSeconds": 10
+  },
+  "questions": [
+    {
+      "question": "No. 20: who directed Dhoom 3 (2013)?",
+      "image": null,
+      "choices": [
+        "Siddharth Anand",
+        "Vijay Krishna Acharya",
+        "Kabir Khan",
+        "Sanjay Gadhvi"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Dhoom_3"
+    },
+    {
+      "question": "No. 19: who directed Tiger Zinda Hai (2017)?",
+      "image": null,
+      "choices": [
+        "Maneesh Sharma",
+        "Siddharth Anand",
+        "Ali Abbas Zafar",
+        "Kabir Khan"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Tiger_Zinda_Hai"
+    },
+    {
+      "question": "No. 18: who directed Drishyam: The Conclusion (2026)?",
+      "image": null,
+      "choices": [
+        "Abhishek Pathak",
+        "Nishikant Kamat",
+        "Neeraj Pandey",
+        "Anees Bazmee"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Drishyam:_The_Conclusion"
+    },
+    {
+      "question": "No. 17: who directed Padmaavat (2018)?",
+      "image": null,
+      "choices": [
+        "Sanjay Leela Bhansali",
+        "Ashutosh Gowariker",
+        "Karan Johar",
+        "Om Raut"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Padmaavat"
+    },
+    {
+      "question": "Joint No. 15: who directed Saiyaara (2025)?",
+      "image": null,
+      "choices": [
+        "Mohit Suri",
+        "Karan Johar",
+        "Imtiaz Ali",
+        "Ayan Mukerji"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Saiyaara_(film)"
+    },
+    {
+      "question": "Joint No. 15: who directed Sanju (2018)?",
+      "image": null,
+      "choices": [
+        "Imtiaz Ali",
+        "Zoya Akhtar",
+        "Karan Johar",
+        "Rajkumar Hirani"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Sanju"
+    },
+    {
+      "question": "No. 14: who directed Sultan (2016)?",
+      "image": null,
+      "choices": [
+        "Rohit Shetty",
+        "Kabir Khan",
+        "Ali Abbas Zafar",
+        "Nitesh Tiwari"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Sultan_(2016_film)"
+    },
+    {
+      "question": "No. 13: who directed Gadar 2 (2023)?",
+      "image": null,
+      "choices": [
+        "Anil Sharma",
+        "Rohit Shetty",
+        "J. P. Dutta",
+        "Anees Bazmee"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Gadar_2"
+    },
+    {
+      "question": "No. 12: who directed PK (2014)?",
+      "image": null,
+      "choices": [
+        "Imtiaz Ali",
+        "Rajkumar Hirani",
+        "Nitesh Tiwari",
+        "Vijay Krishna Acharya"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/PK_(film)"
+    },
+    {
+      "question": "No. 11: who directed Chhaava (2025)?",
+      "image": null,
+      "choices": [
+        "Sanjay Leela Bhansali",
+        "Ashutosh Gowariker",
+        "Om Raut",
+        "Laxman Utekar"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Chhaava"
+    },
+    {
+      "question": "No. 10: who directed Secret Superstar (2017)?",
+      "image": null,
+      "choices": [
+        "Nitesh Tiwari",
+        "Rajkumar Hirani",
+        "Advait Chandan",
+        "Kiran Rao"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Secret_Superstar"
+    },
+    {
+      "question": "No. 9: who directed Stree 2 (2024)?",
+      "image": null,
+      "choices": [
+        "Laxman Utekar",
+        "Mohit Suri",
+        "Anees Bazmee",
+        "Amar Kaushik"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Stree_2"
+    },
+    {
+      "question": "No. 8: who directed Animal (2023)?",
+      "image": null,
+      "choices": [
+        "Sandeep Reddy Vanga",
+        "Anurag Kashyap",
+        "Aditya Dhar",
+        "Atlee"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Animal_(2023_Indian_film)"
+    },
+    {
+      "question": "No. 7: who directed Bajrangi Bhaijaan (2015)?",
+      "image": null,
+      "choices": [
+        "Rohit Shetty",
+        "Ali Abbas Zafar",
+        "Rajkumar Hirani",
+        "Kabir Khan"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Bajrangi_Bhaijaan"
+    },
+    {
+      "question": "No. 6: who directed Pathaan (2023)?",
+      "image": null,
+      "choices": [
+        "Kabir Khan",
+        "Atlee",
+        "Siddharth Anand",
+        "Ali Abbas Zafar"
+      ],
+      "correctIndex": 2,
+      "source": "https://en.wikipedia.org/wiki/Pathaan_(film)"
+    },
+    {
+      "question": "No. 5: who directed Jawan (2023)?",
+      "image": null,
+      "choices": [
+        "Rohit Shetty",
+        "Sandeep Reddy Vanga",
+        "Siddharth Anand",
+        "Atlee"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Jawan_(film)"
+    },
+    {
+      "question": "No. 4: who directed Dhurandhar (2025)?",
+      "image": null,
+      "choices": [
+        "Aditya Dhar",
+        "Sandeep Reddy Vanga",
+        "Laxman Utekar",
+        "Rohit Shetty"
+      ],
+      "correctIndex": 0,
+      "source": "https://en.wikipedia.org/wiki/Dhurandhar"
+    },
+    {
+      "question": "No. 3: who directed Dhurandhar: The Revenge (2026)?",
+      "image": null,
+      "choices": [
+        "Kabir Khan",
+        "Siddharth Anand",
+        "Ali Abbas Zafar",
+        "Aditya Dhar"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Dhurandhar:_The_Revenge"
+    },
+    {
+      "question": "No. 2: who directed Ramayana (2026)?",
+      "image": null,
+      "choices": [
+        "Ayan Mukerji",
+        "Sanjay Leela Bhansali",
+        "Om Raut",
+        "Nitesh Tiwari"
+      ],
+      "correctIndex": 3,
+      "source": "https://en.wikipedia.org/wiki/Ramayana_(2026_film)"
+    },
+    {
+      "question": "No. 1: who directed Dangal (2016)?",
+      "image": null,
+      "choices": [
+        "Rajkumar Hirani",
+        "Nitesh Tiwari",
+        "Kabir Khan",
+        "Ali Abbas Zafar"
+      ],
+      "correctIndex": 1,
+      "source": "https://en.wikipedia.org/wiki/Dangal_(2016_film)"
+    }
+  ],
+  "subtitle": "Bollywood Box Office · Top 20 Hindi films",
+  "allowedSources": [
+    "https://en.wikipedia.org/wiki/Dhoom_3",
+    "https://en.wikipedia.org/wiki/Tiger_Zinda_Hai",
+    "https://en.wikipedia.org/wiki/Drishyam:_The_Conclusion",
+    "https://en.wikipedia.org/wiki/Padmaavat",
+    "https://en.wikipedia.org/wiki/Saiyaara_(film)",
+    "https://en.wikipedia.org/wiki/Sanju",
+    "https://en.wikipedia.org/wiki/Sultan_(2016_film)",
+    "https://en.wikipedia.org/wiki/Gadar_2",
+    "https://en.wikipedia.org/wiki/PK_(film)",
+    "https://en.wikipedia.org/wiki/Chhaava",
+    "https://en.wikipedia.org/wiki/Secret_Superstar",
+    "https://en.wikipedia.org/wiki/Stree_2",
+    "https://en.wikipedia.org/wiki/Animal_(2023_Indian_film)",
+    "https://en.wikipedia.org/wiki/Bajrangi_Bhaijaan",
+    "https://en.wikipedia.org/wiki/Pathaan_(film)",
+    "https://en.wikipedia.org/wiki/Jawan_(film)",
+    "https://en.wikipedia.org/wiki/Dhurandhar",
+    "https://en.wikipedia.org/wiki/Dhurandhar:_The_Revenge",
+    "https://en.wikipedia.org/wiki/Ramayana_(2026_film)",
+    "https://en.wikipedia.org/wiki/Dangal_(2016_film)"
+  ]
+}
